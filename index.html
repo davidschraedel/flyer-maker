@@ -894,6 +894,7 @@
             height: 15px;
             pointer-events: none;
         }
+
         .lock-btn:hover {
             opacity: 1;
             border-color: var(--acc) !important;
@@ -1172,11 +1173,13 @@
         </symbol>
         <symbol id="lock-open" viewBox="0 0 24 24">
             <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
-            <path d="M8 11V7a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M8 11V7a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" />
         </symbol>
         <symbol id="lock-closed" viewBox="0 0 24 24">
             <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
-            <path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" />
         </symbol>
     </svg>
 
@@ -1213,7 +1216,18 @@
                             <label class="format-label" for="fmt-select">Document Format</label>
                             <span class="format-badge" id="format-badge">Flyer</span>
                         </div>
-                        <select id="fmt-select" aria-label="Document format selector" style="margin-bottom:6px;"></select>
+                        <select id="fmt-select" aria-label="Document format selector"
+                            style="margin-bottom:6px;"></select>
+                        <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+                            <button type="button" class="btn-micro" id="fmt-prev" title="Previous document format"
+                                aria-label="Previous document format"
+                                style="padding:7px 11px; font-size:15px; line-height:1;">&#8249;</button>
+                            <select id="fmt-select" aria-label="Document format selector"
+                                style="flex:1; min-width:0; margin:0;"></select>
+                            <button type="button" class="btn-micro" id="fmt-next" title="Next document format"
+                                aria-label="Next document format"
+                                style="padding:7px 11px; font-size:15px; line-height:1;">&#8250;</button>
+                        </div>
                         <div class="format-desc" id="format-desc">Classic flowing flyer with Title, Info, and Details
                             blocks.</div>
                     </div>
@@ -1230,7 +1244,8 @@
                 <details id="sec-look" open>
                     <summary>Look</summary>
                     <label>Style preset<select id="st"></select></label>
-                    <div id="cine-controls" style="display:none; padding:8px 10px; margin:6px 0; border:1px solid var(--border-subtle); border-radius:6px; background:var(--surface-2);">
+                    <div id="cine-controls"
+                        style="display:none; padding:8px 10px; margin:6px 0; border:1px solid var(--border-subtle); border-radius:6px; background:var(--surface-2);">
                         <label style="margin:0;">Cinematic era
                             <select id="cine-variant">
                                 <option value="space">Late-70s Space Opera</option>
@@ -1239,7 +1254,8 @@
                             </select>
                         </label>
                     </div>
-                    <div id="stick-controls" style="display:none; padding:8px 10px; margin:6px 0; border:1px solid var(--border-subtle); border-radius:6px; background:var(--surface-2);">
+                    <div id="stick-controls"
+                        style="display:none; padding:8px 10px; margin:6px 0; border:1px solid var(--border-subtle); border-radius:6px; background:var(--surface-2);">
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
                             <label style="margin:0;">Held prop
                                 <select id="stick-prop">
@@ -1256,9 +1272,12 @@
                                 </select>
                             </label>
                         </div>
-                        <label style="margin-top:6px;">Prop scale<input type="range" id="stick-prop-scale" min="0.65" max="1.45" step="0.05" value="1"></label>
-                        <label>Figure size<input type="range" id="stick-fig-size" min="0.65" max="1.45" step="0.05" value="1"></label>
-                        <div style="display:grid; grid-template-columns:1fr auto; gap:6px; align-items:end; margin-top:4px;">
+                        <label style="margin-top:6px;">Prop scale<input type="range" id="stick-prop-scale" min="0.65"
+                                max="1.45" step="0.05" value="1"></label>
+                        <label>Figure size<input type="range" id="stick-fig-size" min="0.65" max="1.45" step="0.05"
+                                value="1"></label>
+                        <div
+                            style="display:grid; grid-template-columns:1fr auto; gap:6px; align-items:end; margin-top:4px;">
                             <label style="margin:0;">Head cutout
                                 <select id="stick-head-shape">
                                     <option value="circle">Circle</option>
@@ -1266,9 +1285,11 @@
                                     <option value="blob">Organic blob</option>
                                 </select>
                             </label>
-                            <button type="button" class="btn-micro" id="stick-rot-dice" title="Randomize prop tilt">Tilt dice</button>
+                            <button type="button" class="btn-micro" id="stick-rot-dice" title="Randomize prop tilt">Tilt
+                                dice</button>
                         </div>
-                        <label style="margin:6px 0 0; display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                        <label
+                            style="margin:6px 0 0; display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
                             <input type="checkbox" id="stick-head-border" checked> White sticker border on head
                         </label>
                     </div>
@@ -1302,10 +1323,13 @@
                         <div class="shuffle-item"><span>Scatter &amp; tilt</span><i data-d="jit"></i></div>
                         <div class="shuffle-item"><span>Background decor</span><i data-d="bg"></i></div>
                     </div>
-                    <div class="seed-row" title="Seed for background decor &amp; texture (changed by the Background decor dice)">
+                    <div class="seed-row"
+                        title="Seed for background decor &amp; texture (changed by the Background decor dice)">
                         <span>Background seed:</span>
-                        <input type="number" id="seed-input" min="1" max="999999" step="1" aria-label="Background decor seed">
-                        <button type="button" class="btn-micro" id="seed-copy" title="Copy background seed">Copy</button>
+                        <input type="number" id="seed-input" min="1" max="999999" step="1"
+                            aria-label="Background decor seed">
+                        <button type="button" class="btn-micro" id="seed-copy"
+                            title="Copy background seed">Copy</button>
                     </div>
                 </details>
 
@@ -1446,8 +1470,10 @@
                                         <option value="pa">Paper</option>
                                     </select>
                                 </label>
-                                <label id="pos-decor-text-wrap" style="margin:0;font-size:12px;display:none;">Stamp / Sticker text
-                                    <input type="text" id="pos-decor-text" maxlength="18" placeholder="RSVP" style="margin-top:3px;">
+                                <label id="pos-decor-text-wrap" style="margin:0;font-size:12px;display:none;">Stamp /
+                                    Sticker text
+                                    <input type="text" id="pos-decor-text" maxlength="18" placeholder="RSVP"
+                                        style="margin-top:3px;">
                                 </label>
                             </div>
                         </div>
@@ -3612,7 +3638,7 @@
         }
 
         function drawDocFormat(fmt, ctx) {
-            const { c, W, H, pa, a, b, f, tf, bf, F, wrap, PH, S, bx, blk, layerDrawers, baseDim, titleScale, bodyScale } = ctx;
+            const { c, W, H, pa, a, b, f, tf, bf, F, wrap, PH, S, bx, blk, layerDrawers, baseDim, titleScale, bodyScale, drawExtraPhotos } = ctx;
             const mx = W * 0.08, mw = W * 0.84;
 
             const drawPerf = (x1, y1, x2, y2) => {
@@ -3698,29 +3724,59 @@
                 layerDrawers['q_tabs'] = () => {
                     drawPerf(0, splitY, W, splitY);
                     const tabs = 6, tw = W / tabs;
-                    const tabTxt = [f.rsvp || f.host || 'RSVP', [f.date, f.time].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+                    const lineA = (f.rsvp || f.host || 'RSVP').slice(0, 22);
+                    const lineB = [f.date, f.time].filter(Boolean).join(' ').slice(0, 22);
                     for (let i = 0; i < tabs; i++) {
-                        if (i > 0) drawPerf(i * tw, splitY, i * tw, H);
+                        if (i > 0) {
+                            drawPerf(i * tw, splitY, i * tw, H - 14);
+                            // Scissor-cut triangular notch at bottom edge between tabs
+                            c.save(); c.fillStyle = a; c.globalAlpha = 0.22;
+                            c.beginPath(); c.moveTo(i * tw - 5, H); c.lineTo(i * tw, H - 12); c.lineTo(i * tw + 5, H); c.closePath(); c.fill();
+                            c.restore();
+                        }
                         c.save();
                         c.translate(i * tw + tw / 2, splitY + (H - splitY) / 2);
                         c.rotate(-PI / 2);
-                        F(700, Math.max(9, Math.min(13, tw * 0.13)), bf);
+                        F(700, Math.max(9, Math.min(12.5, tw * 0.11)), bf);
                         c.fillStyle = i % 2 === 0 ? a : b;
                         c.textAlign = 'center'; c.textBaseline = 'middle';
-                        c.fillText(tabTxt.slice(0, 34), 0, 0);
+                        c.fillText(lineA, 0, -7);
+                        if (lineB) {
+                            F(500, Math.max(8, Math.min(10.5, tw * 0.095)), bf);
+                            c.fillStyle = a;
+                            c.fillText(lineB, 0, 8);
+                        }
                         c.restore();
                     }
                 };
             } else if (fmt === 'redacted') {
-                drawHeaderBar(mx, H * 0.06, mw, 34, 'CLASSIFIED DOSSIER // EYES ONLY', 'TOP SECRET');
+                // Dossier folder tab at top-left + diagonal rubber stamp watermark
+                layerDrawers['bg'] = () => {
+                    c.save();
+                    c.strokeStyle = a; c.lineWidth = 2;
+                    c.beginPath();
+                    c.moveTo(mx, H * 0.08); c.lineTo(mx + 14, H * 0.045); c.lineTo(mx + 180, H * 0.045); c.lineTo(mx + 196, H * 0.08);
+                    c.lineTo(mx + mw, H * 0.08); c.lineTo(mx + mw, H * 0.94); c.lineTo(mx, H * 0.94); c.closePath();
+                    c.stroke();
+                    F(700, 10, 'Space Mono'); c.fillStyle = b;
+                    c.fillText('DOSSIER #418', mx + 24, H * 0.056);
+                    // Diagonal CLASSIFIED stamp
+                    c.translate(W * 0.72, H * 0.22);
+                    c.rotate(-0.24);
+                    c.strokeStyle = b; c.globalAlpha = 0.28; c.lineWidth = 3;
+                    c.strokeRect(-72, -18, 144, 36);
+                    F(800, 18, 'Space Mono'); c.fillStyle = b; c.textAlign = 'center'; c.textBaseline = 'middle';
+                    c.fillText('CLASSIFIED', 0, 1);
+                    c.restore();
+                };
                 blk('t', () => {
-                    let tSz = Math.min(38, baseDim * 0.058 * titleScale);
+                    let tSz = Math.min(36, baseDim * 0.054 * titleScale);
                     F(800, tSz, 'Space Mono', 't');
-                    const lines = wrap((f.title || 'CASE FILE').toUpperCase(), mw);
+                    const lines = wrap((f.title || 'CASE FILE').toUpperCase(), mw - 32);
                     let y = 0; c.fillStyle = a;
                     lines.forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
                     return y;
-                }, mx, H * 0.14, mw, 90, 0);
+                }, mx + 16, H * 0.12, mw - 32, 85, 0);
                 blk('i', () => {
                     let y = 0;
                     const rows = [['AGENT:', f.host], ['DATE/TIME:', [f.date, f.time].filter(Boolean).join(' · ')], ['SITE:', f.venue], ['COORDS:', f.addr || '[REDACTED]']];
@@ -3730,136 +3786,191 @@
                         c.fillStyle = b; c.fillText(k, 0, y);
                         const kw = c.measureText(k + ' ').width;
                         if (v.includes('[REDACTED]')) {
-                            c.fillStyle = a; c.fillRect(kw, y - 2, mw * 0.36, baseDim * 0.03);
-                            c.fillStyle = b; c.fillText(' (RSVP TO UNLOCK)', kw + mw * 0.37, y);
+                            c.fillStyle = a; c.fillRect(kw, y - 2, mw * 0.34, baseDim * 0.03);
+                            c.fillStyle = b; c.fillText(' (RSVP TO UNLOCK)', kw + mw * 0.35, y);
                         } else {
                             c.fillStyle = a; c.fillText(v, kw, y);
                         }
                         y += baseDim * 0.042;
                     });
                     return y;
-                }, mx, H * 0.30, mw, 130, 0);
+                }, mx + 16, H * 0.28, mw - 32, 130, 0);
                 blk('m', () => {
                     let y = 0;
                     F(500, Math.max(11, baseDim * 0.025 * bodyScale), 'Space Mono', 'm');
                     c.fillStyle = a;
                     [f.sell, ...detailLines, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach((it, idx) => {
-                        wrap(it, mw).forEach(l => {
+                        wrap(it, mw - 32).forEach(l => {
                             c.fillText(l, 0, y);
-                            if (idx === 1) { c.fillRect(mw * 0.58, y, mw * 0.22, baseDim * 0.026); }
+                            if (idx === 1) { c.fillRect(mw * 0.52, y - 1, mw * 0.26, baseDim * 0.026); }
                             y += baseDim * 0.036;
                         });
                         y += 6;
                     });
                     return y;
-                }, mx, H * 0.52, mw, H * 0.40, 0);
+                }, mx + 16, H * 0.50, mw - 32, H * 0.40, 0);
             } else if (fmt === 'library') {
-                c.save(); c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(mx, H * 0.06, mw, H * 0.88); c.restore();
-                drawHeaderBar(mx, H * 0.06, mw, 36, 'PUBLIC LIBRARY CHECKOUT CARD', 'NO. 641.5');
+                const cx0 = W * 0.14, cw = W * 0.72, cy0 = H * 0.06, ch = H * 0.88;
+                const pocketY = H * 0.72;
+                layerDrawers['bg'] = () => {
+                    c.save();
+                    // Outer card
+                    c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(cx0, cy0, cw, ch);
+                    // Book pocket sleeve at bottom with curved thumb notch
+                    c.fillStyle = b; c.globalAlpha = 0.14;
+                    c.beginPath();
+                    c.moveTo(cx0, pocketY);
+                    c.lineTo(W * 0.5 - 38, pocketY);
+                    c.arc(W * 0.5, pocketY, 38, PI, 0, true);
+                    c.lineTo(cx0 + cw, pocketY);
+                    c.lineTo(cx0 + cw, cy0 + ch);
+                    c.lineTo(cx0, cy0 + ch);
+                    c.closePath();
+                    c.fill();
+                    c.globalAlpha = 0.7; c.strokeStyle = a; c.lineWidth = 2; c.stroke();
+                    c.restore();
+                };
+                drawHeaderBar(cx0, cy0, cw, 34, 'LIBRARY CHECKOUT CARD', '641.5');
                 blk('t', () => {
-                    let tSz = Math.min(34, baseDim * 0.052 * titleScale);
+                    let tSz = Math.min(30, baseDim * 0.048 * titleScale);
                     F(700, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0;
-                    wrap(f.title || 'UNTITLED', mw - 24).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
-                    F(500, 14, 'Space Mono', 't'); c.fillStyle = b;
+                    wrap(f.title || 'UNTITLED', cw - 28).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
+                    F(500, 12, 'Space Mono', 't'); c.fillStyle = b;
                     c.fillText('AUTHOR: ' + (f.host || 'Host'), 0, y + 4);
-                    return y + 26;
-                }, mx + 12, H * 0.13, mw - 24, 90, 0);
+                    return y + 24;
+                }, cx0 + 14, cy0 + 46, cw - 28, 86, 0);
                 blk('m', () => {
                     const rows = detailLines.length ? detailLines : [infoLine, f.sell, f.perks, f.rsvp].filter(Boolean);
-                    const rowH = Math.min(44, (H * 0.52) / Math.max(4, rows.length + 1));
+                    const rowH = Math.min(40, (H * 0.42) / Math.max(4, rows.length + 1));
                     c.save();
                     c.strokeStyle = b; c.lineWidth = 1.5;
-                    c.beginPath(); c.moveTo(0, 0); c.lineTo(mw - 24, 0); c.stroke();
-                    F(700, 11, 'Space Mono', 'm'); c.fillStyle = b;
-                    c.fillText('DATE DUE', 4, 8); c.fillText('BORROWER / MILESTONE', mw * 0.30, 8);
-                    let y = 28;
-                    rows.slice(0, 8).forEach(rTxt => {
-                        c.strokeStyle = a; c.globalAlpha = 0.3;
-                        c.beginPath(); c.moveTo(0, y); c.lineTo(mw - 24, y); c.stroke();
+                    c.beginPath(); c.moveTo(0, 0); c.lineTo(cw - 28, 0);
+                    c.moveTo((cw - 28) * 0.28, 0); c.lineTo((cw - 28) * 0.28, rows.slice(0, 7).length * rowH + 28);
+                    c.stroke();
+                    F(700, 10, 'Space Mono', 'm'); c.fillStyle = b;
+                    c.fillText('DATE DUE', 4, 8); c.fillText('BORROWER / MILESTONE', (cw - 28) * 0.31, 8);
+                    let y = 26;
+                    rows.slice(0, 7).forEach((rTxt, idx) => {
+                        c.strokeStyle = a; c.globalAlpha = 0.28;
+                        c.beginPath(); c.moveTo(0, y); c.lineTo(cw - 28, y); c.stroke();
                         c.globalAlpha = 1;
-                        F(600, 12, 'Space Mono', 'm'); c.fillStyle = b;
-                        c.fillText((f.date || 'NOV 14').slice(0, 11).toUpperCase(), 4, y + 8);
+                        c.save();
+                        c.translate(36, y + 14);
+                        c.rotate((idx % 2 === 0 ? -0.05 : 0.04));
+                        F(700, 11, 'Space Mono', 'm'); c.fillStyle = b;
+                        c.fillText((f.date || 'NOV 14').slice(0, 10).toUpperCase(), -32, -6);
+                        c.restore();
                         F(500, 12, bf, 'm'); c.fillStyle = a;
-                        c.fillText(rTxt.slice(0, 44), mw * 0.30, y + 8);
+                        c.fillText(rTxt.slice(0, 38), (cw - 28) * 0.31, y + 8);
                         y += rowH;
                     });
                     c.restore();
-                    return y + 12;
-                }, mx + 12, H * 0.30, mw - 24, H * 0.50, 0);
+                    return y + 10;
+                }, cx0 + 14, cy0 + 148, cw - 28, H * 0.44, 0);
                 blk('i', () => {
-                    F(600, 12, 'Space Mono', 'i'); c.fillStyle = a;
+                    F(600, 11, 'Space Mono', 'i'); c.fillStyle = a;
                     const foot = [infoLine, f.rsvp].filter(Boolean).join(' · ');
-                    let y = 0; wrap(foot, mw - 24).forEach(l => { c.fillText(l, 0, y); y += 18; });
+                    let y = 0; wrap(foot, cw - 36).forEach(l => { c.fillText(l, 0, y); y += 17; });
                     return y;
-                }, mx + 12, H * 0.84, mw - 24, 60, 0);
+                }, (W - (cw - 36)) / 2, pocketY + 44, cw - 36, 70, 1);
             } else if (fmt === 'racebib') {
                 c.save();
                 c.strokeStyle = a; c.lineWidth = 3; c.strokeRect(mx, H * 0.08, mw, H * 0.84);
                 [[mx + 18, H * 0.11], [mx + mw - 18, H * 0.11], [mx + 18, H * 0.89], [mx + mw - 18, H * 0.89]].forEach(([gx, gy]) => {
-                    c.beginPath(); c.arc(gx, gy, 7, 0, PI * 2); c.stroke();
+                    c.beginPath(); c.arc(gx, gy, 8, 0, PI * 2); c.stroke();
+                    c.beginPath(); c.arc(gx, gy, 3.5, 0, PI * 2); c.fillStyle = b; c.fill();
                 });
                 c.restore();
-                drawHeaderBar(mx, H * 0.15, mw, 40, (f.title || '5K FUN RUN').toUpperCase(), (f.date || '').toUpperCase());
+                drawHeaderBar(mx, H * 0.15, mw, 42, (f.title || '5K FUN RUN').toUpperCase(), (f.date || '').toUpperCase());
                 blk('t', () => {
                     const bibNum = (f.host || '0418').replace(/[^0-9A-Za-z#-]/g, '').slice(0, 6) || '0418';
-                    const numSz = Math.min(150, baseDim * 0.24 * titleScale);
-                    F(900, numSz, tf, 't'); c.fillStyle = a;
+                    const numSz = Math.min(156, baseDim * 0.25 * titleScale);
+                    F(900, numSz, tf, 't');
+                    c.save();
+                    c.fillStyle = b; c.globalAlpha = 0.25; c.fillText(bibNum, 4, 4);
+                    c.restore();
+                    c.fillStyle = a;
                     c.fillText(bibNum, 0, 0);
                     return numSz;
-                }, (W - (mw)) / 2, H * 0.30, mw, 170, 1);
+                }, (W - (mw)) / 2, H * 0.28, mw, 170, 1);
                 blk('i', () => {
                     let y = 0;
                     F(700, 14, bf, 'i'); c.fillStyle = b;
-                    wrap(f.sell || infoLine, mw - 32).forEach(l => { c.fillText(l, 0, y); y += 20; });
+                    wrap(f.sell || infoLine, mw - 36).forEach(l => { c.fillText(l, 0, y); y += 20; });
                     F(500, 12, bf, 'i'); c.fillStyle = a;
-                    wrap([infoLine, ...detailLines, f.perks, f.rsvp].filter(Boolean).join(' · '), mw - 32).forEach(l => { c.fillText(l, 0, y + 6); y += 18; });
+                    wrap([infoLine, ...detailLines, f.perks, f.rsvp].filter(Boolean).join(' · '), mw - 36).forEach(l => { c.fillText(l, 0, y + 6); y += 18; });
                     return y + 10;
-                }, (W - (mw - 32)) / 2, H * 0.58, mw - 32, 120, 1);
-                // Elevation profile squiggle at bottom
+                }, (W - (mw - 36)) / 2, H * 0.56, mw - 36, 120, 1);
+                // Shaded area elevation profile with mile ticks at bottom
                 layerDrawers['elev'] = () => {
-                    c.save(); c.strokeStyle = b; c.lineWidth = 2.5; c.beginPath();
-                    const ey = H * 0.84, ew = mw - 60, ex = mx + 30;
-                    for (let i = 0; i <= 24; i++) {
-                        const px = ex + (ew * i) / 24;
-                        const py = ey - Math.abs(Math.sin(i * 0.55) * 24 + Math.cos(i * 1.1) * 10);
-                        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+                    c.save();
+                    const ey = H * 0.87, ew = mw - 64, ex = mx + 32;
+                    c.beginPath(); c.moveTo(ex, ey);
+                    for (let i = 0; i <= 32; i++) {
+                        const px = ex + (ew * i) / 32;
+                        const py = ey - Math.abs(Math.sin(i * 0.42) * 28 + Math.cos(i * 0.9) * 12);
+                        c.lineTo(px, py);
                     }
-                    c.stroke(); c.restore();
+                    c.lineTo(ex + ew, ey); c.closePath();
+                    c.fillStyle = b; c.globalAlpha = 0.18; c.fill();
+                    c.globalAlpha = 1; c.strokeStyle = b; c.lineWidth = 2.5; c.stroke();
+                    F(700, 9, 'Space Mono'); c.fillStyle = a; c.textAlign = 'center';
+                    ['START', 'MI 1', 'MI 2', 'FINISH'].forEach((lbl, idx) => {
+                        c.fillText(lbl, ex + (ew * idx) / 3, ey + 11);
+                    });
+                    c.restore();
                 };
             } else if (fmt === 'streetclosure') {
                 c.save();
                 c.strokeStyle = a; c.lineWidth = 4; c.strokeRect(mx, H * 0.06, mw, H * 0.88);
                 c.lineWidth = 1; c.strokeRect(mx + 6, H * 0.06 + 6, mw - 12, H * 0.88 - 12);
+                // Diagonal hazard stripe top & bottom bars
+                c.fillStyle = b; c.globalAlpha = 0.2;
+                for (let hx = mx + 6; hx < mx + mw - 14; hx += 20) {
+                    c.beginPath();
+                    c.moveTo(hx, H * 0.06 + 6); c.lineTo(hx + 10, H * 0.06 + 6);
+                    c.lineTo(hx + 2, H * 0.06 + 20); c.lineTo(hx - 8, H * 0.06 + 20);
+                    c.closePath(); c.fill();
+                }
                 c.restore();
-                drawHeaderBar(mx + 6, H * 0.06 + 6, mw - 12, 42, 'PUBLIC NOTICE · STREET CLOSURE', 'PERMIT #418');
-                // Abstract generic seal-like mark
+                drawHeaderBar(mx + 6, H * 0.06 + 22, mw - 12, 40, 'PUBLIC NOTICE · STREET CLOSURE', 'PERMIT #418');
+                // Abstract generic geometric seal (concentric rings + compass star)
                 layerDrawers['seal'] = () => {
                     c.save();
-                    const sx = W - mx - 56, sy = H * 0.82, sr = 32;
+                    const sx = W - mx - 58, sy = H * 0.81, sr = 36;
                     c.strokeStyle = b; c.lineWidth = 2;
                     c.beginPath(); c.arc(sx, sy, sr, 0, PI * 2); c.stroke();
-                    c.beginPath(); c.arc(sx, sy, sr * 0.72, 0, PI * 2); c.stroke();
-                    c.fillStyle = b; c.beginPath(); c.arc(sx, sy, 6, 0, PI * 2); c.fill();
+                    c.setLineDash([2, 3]); c.beginPath(); c.arc(sx, sy, sr * 0.84, 0, PI * 2); c.stroke(); c.setLineDash([]);
+                    c.beginPath(); c.arc(sx, sy, sr * 0.62, 0, PI * 2); c.stroke();
+                    // 4-point geometric compass star
+                    c.fillStyle = b; c.beginPath();
+                    for (let i = 0; i < 8; i++) {
+                        const ang = (i / 8) * PI * 2;
+                        const rr = i % 2 === 0 ? sr * 0.34 : sr * 0.12;
+                        const px = sx + Math.cos(ang) * rr, py = sy + Math.sin(ang) * rr;
+                        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+                    }
+                    c.closePath(); c.fill();
                     F(700, 7, 'Space Mono'); c.textAlign = 'center'; c.fillStyle = a;
-                    c.fillText('OFFICIAL', sx, sy - sr * 0.42);
-                    c.fillText('NOTICE', sx, sy + sr * 0.55);
+                    c.fillText('MUNICIPAL', sx, sy - sr * 0.44);
+                    c.fillText('NOTICE', sx, sy + sr * 0.50);
                     c.restore();
                 };
                 blk('t', () => {
-                    let tSz = Math.min(36, baseDim * 0.055 * titleScale);
+                    let tSz = Math.min(34, baseDim * 0.052 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'PUBLIC NOTICE').toUpperCase(), mw - 36).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
                     return y;
-                }, mx + 18, H * 0.16, mw - 36, 90, 0);
+                }, mx + 18, H * 0.17, mw - 36, 90, 0);
                 blk('i', () => {
-                    let y = 0; F(700, 13, bf, 'i'); c.fillStyle = b;
+                    let y = 0; F(700, 12.5, 'Space Mono', 'i'); c.fillStyle = b;
                     [['ISSUED BY:', f.host], ['EFFECTIVE:', [f.date, f.time].filter(Boolean).join(' · ')], ['BLOCK:', [f.venue, f.addr].filter(Boolean).join(' · ')]].forEach(([k, v]) => {
                         if (!v) return;
                         c.fillText(k + ' ' + v, 0, y); y += 22;
                     });
                     return y;
-                }, mx + 18, H * 0.34, mw - 36, 80, 0);
+                }, mx + 18, H * 0.35, mw - 36, 80, 0);
                 blk('m', () => {
                     let y = 0; F(500, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
                     [f.sell, ...detailLines, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
@@ -3867,51 +3978,62 @@
                         y += 6;
                     });
                     return y;
-                }, mx + 18, H * 0.48, mw - 36, H * 0.36, 0);
+                }, mx + 18, H * 0.49, mw - 36, H * 0.36, 0);
             } else if (fmt === 'garment') {
                 const tx = W * 0.14, tw = W * 0.72, ty = H * 0.07, th = H * 0.86;
-                c.save();
-                c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(tx, ty, tw, th);
-                c.setLineDash([4, 4]); c.strokeRect(tx + 8, ty + 8, tw - 16, th - 16); c.setLineDash([]);
-                c.beginPath(); c.arc(W * 0.5, ty + 24, 9, 0, PI * 2); c.stroke();
-                c.restore();
-                // 3 Crisp Geometric Laundry Symbols
-                layerDrawers['laundry'] = () => {
-                    c.save(); c.strokeStyle = b; c.lineWidth = 2;
-                    const sy = ty + th * 0.38, sx0 = W * 0.5 - 64;
-                    // Wash tub
-                    c.beginPath(); c.moveTo(sx0 - 16, sy - 8); c.lineTo(sx0 - 12, sy + 12); c.lineTo(sx0 + 12, sy + 12); c.lineTo(sx0 + 16, sy - 8); c.stroke();
-                    // Hang dry square
-                    c.strokeRect(W * 0.5 - 12, sy - 10, 24, 24);
-                    c.beginPath(); c.arc(W * 0.5, sy - 10, 12, 0, PI); c.stroke();
-                    // Max 3 drinks circle
-                    c.beginPath(); c.arc(W * 0.5 + 64, sy + 2, 13, 0, PI * 2); c.stroke();
-                    F(700, 11, 'Space Mono'); c.fillStyle = a; c.textAlign = 'center'; c.textBaseline = 'middle';
-                    c.fillText('3', W * 0.5 + 64, sy + 3);
+                layerDrawers['bg'] = () => {
+                    c.save();
+                    c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(tx, ty, tw, th);
+                    c.setLineDash([4, 4]); c.strokeRect(tx + 8, ty + 8, tw - 16, th - 16); c.setLineDash([]);
+                    c.beginPath(); c.moveTo(tx, ty + 38); c.lineTo(tx + tw, ty + 38); c.stroke();
+                    c.beginPath(); c.arc(W * 0.5, ty + 20, 8, 0, PI * 2); c.stroke();
                     c.restore();
                 };
                 blk('t', () => {
-                    let tSz = Math.min(30, baseDim * 0.048 * titleScale);
+                    let tSz = Math.min(28, baseDim * 0.045 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'CARE LABEL').toUpperCase(), tw - 40).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
-                    F(600, 12, 'Space Mono', 't'); c.fillStyle = b; c.fillText((f.sell || '100% COTTON').toUpperCase(), 0, y + 6);
-                    return y + 26;
-                }, (W - (tw - 40)) / 2, ty + 52, tw - 40, 110, 1);
+                    F(600, 11, 'Space Mono', 't'); c.fillStyle = b; c.fillText((f.sell || '100% COTTON').toUpperCase(), 0, y + 6);
+                    return y + 24;
+                }, (W - (tw - 40)) / 2, ty + 52, tw - 40, 100, 1);
                 blk('m', () => {
-                    let y = 0; F(500, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
-                    [...detailLines, f.perks, infoLine, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
-                        wrap(it.toUpperCase(), tw - 44).forEach(l => { c.fillText(l, 0, y); y += 19 * bodyScale; });
-                        y += 6;
+                    const careRows = detailLines.length ? detailLines : ['Hand wash only', 'Hang dry', 'Max 3 drinks'];
+                    let y = 0;
+                    careRows.slice(0, 5).forEach((line, idx) => {
+                        // Draw paired ISO-style care symbol on the left of each care line
+                        c.save(); c.strokeStyle = b; c.lineWidth = 1.8;
+                        const ix = 16, iy = y + 12;
+                        if (idx === 0) {
+                            c.beginPath(); c.moveTo(ix - 12, iy - 6); c.lineTo(ix - 9, iy + 8); c.lineTo(ix + 9, iy + 8); c.lineTo(ix + 12, iy - 6); c.stroke();
+                        } else if (idx === 1) {
+                            c.strokeRect(ix - 9, iy - 8, 18, 18);
+                            c.beginPath(); c.arc(ix, iy - 8, 9, 0, PI); c.stroke();
+                        } else if (idx === 2) {
+                            c.beginPath(); c.arc(ix, iy + 1, 10, 0, PI * 2); c.stroke();
+                            F(700, 9, 'Space Mono', 'm'); c.fillStyle = a; c.fillText('3', ix - 3, iy - 4);
+                        } else {
+                            c.beginPath(); c.moveTo(ix, iy - 9); c.lineTo(ix + 10, iy + 8); c.lineTo(ix - 10, iy + 8); c.closePath(); c.stroke();
+                        }
+                        c.restore();
+                        F(600, 12.5 * bodyScale, bf, 'm'); c.fillStyle = a;
+                        wrap(line.toUpperCase(), tw - 76).forEach(l => { c.fillText(l, 42, y + 4); y += 18 * bodyScale; });
+                        y += 14;
                     });
-                    return y;
-                }, (W - (tw - 44)) / 2, ty + th * 0.48, tw - 44, th * 0.44, 1);
+                    F(500, 11.5, 'Space Mono', 'm'); c.fillStyle = b;
+                    wrap([infoLine, f.perks, f.hidden, f.rsvp].filter(Boolean).join(' · '), tw - 40).forEach(l => { c.fillText(l, 0, y + 6); y += 17; });
+                    return y + 10;
+                }, tx + 20, ty + th * 0.34, tw - 40, th * 0.56, 0);
             } else if (fmt === 'prixfixe') {
                 c.save();
                 c.strokeStyle = b; c.lineWidth = 1.5; c.strokeRect(mx, H * 0.07, mw, H * 0.86);
                 c.strokeStyle = a; c.lineWidth = 0.75; c.strokeRect(mx + 8, H * 0.07 + 8, mw - 16, H * 0.86 - 16);
+                // Corner square ornaments
+                [[mx, H * 0.07], [mx + mw - 8, H * 0.07], [mx, H * 0.93 - 8], [mx + mw - 8, H * 0.93 - 8]].forEach(([cx1, cy1]) => {
+                    c.strokeRect(cx1, cy1, 8, 8);
+                });
                 c.restore();
                 blk('t', () => {
-                    let tSz = Math.min(42, baseDim * 0.065 * titleScale);
+                    let tSz = Math.min(40, baseDim * 0.062 * titleScale);
                     F(700, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'PRIX FIXE').toUpperCase(), mw - 48).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
                     F('italic 500', 14, bf, 't'); c.fillStyle = b; c.fillText(f.host || '', 0, y + 4);
@@ -3922,7 +4044,7 @@
                     const courses = detailLines.length ? detailLines : [f.sell, f.perks].filter(Boolean);
                     courses.forEach((course, idx) => {
                         F(700, 10, 'Space Mono', 'm'); c.fillStyle = b;
-                        c.fillText('— COURSE ' + (idx + 1) + ' —', 0, y); y += 18;
+                        c.fillText('◆  COURSE ' + (idx + 1) + '  ◆', 0, y); y += 18;
                         F(500, 14 * bodyScale, bf, 'm'); c.fillStyle = a;
                         wrap(course, mw - 56).forEach(l => { c.fillText(l, 0, y); y += 20 * bodyScale; });
                         y += 14;
@@ -3939,12 +4061,20 @@
                     return y;
                 }, (W - (mw - 48)) / 2, H * 0.80, mw - 48, 60, 1);
             } else if (fmt === 'manpage') {
+                // Terminal window bar at top
+                layerDrawers['bg'] = () => {
+                    c.save(); c.strokeStyle = a; c.globalAlpha = 0.35; c.lineWidth = 1.5;
+                    c.strokeRect(mx - 10, H * 0.04, mw + 20, H * 0.92);
+                    c.beginPath(); c.moveTo(mx - 10, H * 0.085); c.lineTo(mx + mw + 10, H * 0.085); c.stroke();
+                    [0, 1, 2].forEach(i => { c.beginPath(); c.arc(mx + 6 + i * 16, H * 0.062, 4, 0, PI * 2); c.stroke(); });
+                    c.restore();
+                };
                 blk('t', () => {
-                    F(700, 13, 'Space Mono', 't'); c.fillStyle = b;
+                    F(700, 12, 'Space Mono', 't'); c.fillStyle = b;
                     const cmd = (f.title || 'EVENT(1)').toUpperCase();
-                    c.fillText(cmd + '                     USER COMMANDS                     ' + cmd, 0, 0);
+                    c.fillText(cmd + '               USER COMMANDS               ' + cmd, 0, 0);
                     return 24;
-                }, mx, H * 0.06, mw, 26, 0);
+                }, mx, H * 0.105, mw, 26, 0);
                 blk('m', () => {
                     let y = 0;
                     const secs = [
@@ -3966,79 +4096,117 @@
                     return y;
                 }, mx, H * 0.13, mw, H * 0.80, 0);
             } else if (fmt === 'signup') {
-                drawHeaderBar(mx, H * 0.06, mw, 40, (f.title || 'SIGN-UP SHEET').toUpperCase(), f.date || '');
+                // Clipboard clip at top + ruled column grid
+                layerDrawers['bg'] = () => {
+                    c.save();
+                    c.fillStyle = b; c.fillRect(W * 0.5 - 52, H * 0.035, 104, 22);
+                    c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(mx, H * 0.055, mw, H * 0.89);
+                    c.restore();
+                };
+                drawHeaderBar(mx, H * 0.08, mw, 38, (f.title || 'SIGN-UP SHEET').toUpperCase(), f.date || '');
                 blk('i', () => {
-                    F(500, 13, bf, 'i'); c.fillStyle = b;
-                    let y = 0; wrap([f.sell, infoLine].filter(Boolean).join(' · '), mw).forEach(l => { c.fillText(l, 0, y); y += 19; });
+                    F(500, 12.5, bf, 'i'); c.fillStyle = b;
+                    let y = 0; wrap([f.sell, infoLine].filter(Boolean).join(' · '), mw - 24).forEach(l => { c.fillText(l, 0, y); y += 18; });
                     return y;
-                }, mx, H * 0.14, mw, 60, 0);
+                }, mx + 12, H * 0.145, mw - 24, 56, 0);
                 blk('m', () => {
                     const rows = detailLines.length ? detailLines : ['[OPEN] — Bring a dish', '[OPEN] — Drinks', '[OPEN] — Music'];
-                    const totalRows = Math.max(7, rows.length + 2);
-                    const rowH = Math.min(46, (H * 0.56) / totalRows);
+                    const totalRows = Math.max(8, rows.length + 2);
+                    const rowH = Math.min(44, (H * 0.56) / totalRows);
+                    c.save();
+                    c.strokeStyle = b; c.lineWidth = 1;
+                    c.beginPath(); c.moveTo(30, 0); c.lineTo(30, totalRows * rowH);
+                    c.moveTo(mw - 68, 0); c.lineTo(mw - 68, totalRows * rowH); c.stroke();
+                    c.restore();
                     let y = 0;
                     for (let i = 0; i < totalRows; i++) {
-                        drawCheck(0, y + 6, 14, i < rows.length && !rows[i].includes('OPEN'));
+                        F(700, 11, 'Space Mono', 'm'); c.fillStyle = b;
+                        c.fillText(String(i + 1).padStart(2, '0'), 4, y + 8);
+                        drawCheck(mw - 42, y + 7, 15, i < rows.length && !rows[i].includes('OPEN'));
                         F(500, 13, bf, 'm'); c.fillStyle = a;
-                        c.fillText(rows[i] || '______________________________', 24, y + 7);
+                        c.fillText((rows[i] || '__________________________').slice(0, 38), 38, y + 7);
                         c.save(); c.strokeStyle = a; c.globalAlpha = 0.25;
-                        c.beginPath(); c.moveTo(0, y + rowH - 2); c.lineTo(mw, y + rowH - 2); c.stroke();
+                        c.beginPath(); c.moveTo(0, y + rowH - 2); c.lineTo(mw - 24, y + rowH - 2); c.stroke();
                         c.restore();
                         y += rowH;
                     }
                     return y;
-                }, mx, H * 0.25, mw, H * 0.56, 0);
+                }, mx + 12, H * 0.24, mw - 24, H * 0.58, 0);
                 blk('t', () => {
                     F(700, 12, bf, 't'); c.fillStyle = b;
                     c.fillText([f.perks, f.rsvp].filter(Boolean).join(' · '), 0, 0);
                     return 22;
-                }, mx, H * 0.86, mw, 30, 0);
+                }, mx + 12, H * 0.87, mw - 24, 30, 0);
             } else if (fmt === 'mundane') {
                 drawHeaderBar(mx, H * 0.06, mw, 34, 'MEMORANDUM // FORM 104-B', 'INTERNAL');
                 blk('t', () => {
                     let y = 0;
-                    F(700, 13, 'Space Mono', 't'); c.fillStyle = a;
+                    F(700, 12.5, 'Space Mono', 't'); c.fillStyle = a;
                     [['TO:', 'ALL RESIDENTS'], ['FROM:', f.host || 'MANAGEMENT'], ['DATE:', [f.date, f.time].filter(Boolean).join(' · ')], ['RE:', f.title]].forEach(([k, v]) => {
-                        c.fillText(k.padEnd(7) + (v || ''), 0, y); y += 22;
+                        c.fillText(k.padEnd(7) + (v || ''), 0, y);
+                        c.save(); c.strokeStyle = a; c.globalAlpha = 0.22;
+                        c.beginPath(); c.moveTo(0, y + 18); c.lineTo(mw, y + 18); c.stroke(); c.restore();
+                        y += 24;
                     });
                     return y;
-                }, mx, H * 0.13, mw, 95, 0);
+                }, mx, H * 0.125, mw, 105, 0);
                 blk('m', () => {
                     let y = 0;
                     F(400, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
                     wrap(f.sell || '', mw).forEach(l => { c.fillText(l, 0, y); y += 20 * bodyScale; });
+                    y += 16;
+                    c.save();
+                    c.fillStyle = b; c.globalAlpha = 0.08; c.fillRect(0, y, mw, H * 0.36);
+                    c.globalAlpha = 1; c.strokeStyle = b; c.lineWidth = 2; c.strokeRect(0, y, mw, H * 0.36);
+                    c.restore();
                     y += 14;
-                    c.save(); c.strokeStyle = b; c.lineWidth = 2; c.strokeRect(0, y, mw, H * 0.34); c.restore();
-                    y += 14;
-                    F(700, 11, 'Space Mono', 'm'); c.fillStyle = b; c.fillText('FINE PRINT / ADDENDUM:', 12, y); y += 20;
+                    F(700, 11, 'Space Mono', 'm'); c.fillStyle = b; c.fillText('SECTION 3.2 — FINE PRINT / ADDENDUM:', 14, y); y += 22;
                     F(600, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
                     [...detailLines, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
-                        wrap(it, mw - 24).forEach(l => { c.fillText(l, 12, y); y += 19 * bodyScale; });
+                        wrap(it, mw - 28).forEach(l => { c.fillText(l, 14, y); y += 19 * bodyScale; });
                         y += 4;
                     });
-                    return y + 12;
-                }, mx, H * 0.28, mw, H * 0.60, 0);
+                    return y + 14;
+                }, mx, H * 0.29, mw, H * 0.60, 0);
             } else if (fmt === 'almanac') {
                 drawHeaderBar(mx, H * 0.06, mw, 36, 'ALMANAC & TIDE TABLE', (f.date || '').toUpperCase());
-                blk('t', () => {
-                    let tSz = Math.min(36, baseDim * 0.056 * titleScale);
-                    F(800, tSz, tf, 't'); c.fillStyle = a;
-                    let y = 0; wrap((f.title || 'TIDE TABLE').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
-                    return y;
-                }, (W - (mw)) / 2, H * 0.14, mw, 80, 1);
-                // Sinusoidal tide curve
-                layerDrawers['tide'] = () => {
+                layerDrawers['bg'] = () => {
                     c.save();
-                    const gx = mx, gy = H * 0.32, gw = mw, gh = H * 0.18;
+                    const cx = W - mx - 38, cy = H * 0.18;
+                    c.strokeStyle = b; c.lineWidth = 1.8;
+                    c.beginPath(); c.arc(cx, cy, 18, 0, PI * 2); c.stroke();
+                    c.fillStyle = pa; c.beginPath(); c.arc(cx + 8, cy - 4, 15, 0, PI * 2); c.fill();
+                    const gx = mx, gy = H * 0.30, gw = mw, gh = H * 0.20;
                     c.strokeStyle = a; c.globalAlpha = 0.25; c.strokeRect(gx, gy, gw, gh);
+                    c.setLineDash([4, 4]);
+                    c.beginPath(); c.moveTo(gx, gy + gh * 0.5); c.lineTo(gx + gw, gy + gh * 0.5); c.stroke();
+                    c.setLineDash([]);
+                    c.globalAlpha = 0.15; c.fillStyle = b;
+                    c.beginPath(); c.moveTo(gx, gy + gh);
+                    for (let i = 0; i <= 40; i++) {
+                        const px = gx + (gw * i) / 40;
+                        const py = gy + gh * 0.5 - Math.sin((i / 40) * PI * 2.2) * (gh * 0.34);
+                        c.lineTo(px, py);
+                    }
+                    c.lineTo(gx + gw, gy + gh); c.closePath(); c.fill();
                     c.globalAlpha = 1; c.strokeStyle = b; c.lineWidth = 2.5; c.beginPath();
                     for (let i = 0; i <= 40; i++) {
                         const px = gx + (gw * i) / 40;
                         const py = gy + gh * 0.5 - Math.sin((i / 40) * PI * 2.2) * (gh * 0.34);
                         if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
                     }
-                    c.stroke(); c.restore();
+                    c.stroke();
+                    F(700, 9, 'Space Mono'); c.fillStyle = a;
+                    c.fillText('HIGH TIDE', gx + gw * 0.16, gy + 14);
+                    c.fillText('LOW TIDE', gx + gw * 0.62, gy + gh - 10);
+                    c.restore();
                 };
+                blk('t', () => {
+                    let tSz = Math.min(34, baseDim * 0.052 * titleScale);
+                    F(800, tSz, tf, 't'); c.fillStyle = a;
+                    let y = 0; wrap((f.title || 'TIDE TABLE').toUpperCase(), mw * 0.78).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
+                    return y;
+                }, mx, H * 0.135, mw * 0.78, 80, 0);
                 blk('m', () => {
                     let y = 0; F(500, 13 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
                     [f.sell, ...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
@@ -4048,13 +4216,21 @@
                     return y;
                 }, mx, H * 0.54, mw, H * 0.38, 0);
             } else if (fmt === 'listing') {
-                drawHeaderBar(mx, H * 0.06, mw, 36, 'FOR RENT / OPEN HOUSE', (f.date || '').toUpperCase());
+                drawHeaderBar(mx, H * 0.06, mw, 36, 'OPEN HOUSE · LISTING', (f.date || '').toUpperCase());
+                // Corner architectural floorplan/house icon
+                layerDrawers['bg'] = () => {
+                    c.save(); c.strokeStyle = b; c.lineWidth = 2;
+                    const hx = W - mx - 36, hy = H * 0.16;
+                    c.beginPath(); c.moveTo(hx - 20, hy); c.lineTo(hx, hy - 18); c.lineTo(hx + 20, hy);
+                    c.lineTo(hx + 16, hy); c.lineTo(hx + 16, hy + 18); c.lineTo(hx - 16, hy + 18); c.lineTo(hx - 16, hy); c.closePath();
+                    c.stroke(); c.restore();
+                };
                 blk('t', () => {
-                    let tSz = Math.min(38, baseDim * 0.058 * titleScale);
+                    let tSz = Math.min(36, baseDim * 0.055 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
-                    let y = 0; wrap(f.title || 'OPEN HOUSE', mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
+                    let y = 0; wrap(f.title || 'OPEN HOUSE', mw * 0.82).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
                     return y;
-                }, mx, H * 0.13, mw, 85, 0);
+                }, mx, H * 0.13, mw * 0.82, 85, 0);
                 blk('i', () => {
                     const boxW = (mw - 16) / 3;
                     const stats = [['DATE', f.date], ['TIME', f.time], ['LOCATION', f.venue]];
@@ -4077,19 +4253,21 @@
             } else if (fmt === 'tourposter') {
                 drawHeaderBar(mx, H * 0.06, mw, 32, (f.host || 'WORLD TOUR').toUpperCase(), 'ALL AGES');
                 blk('t', () => {
-                    let tSz = Math.min(54, baseDim * 0.08 * titleScale);
+                    let tSz = Math.min(52, baseDim * 0.078 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'FAREWELL TOUR').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.08; });
-                    F(700, 13, bf, 't'); c.fillStyle = b;
-                    wrap((f.sell || '').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y + 6); y += 20; });
-                    return y + 12;
-                }, (W - (mw)) / 2, H * 0.14, mw, 140, 1);
+                    y += 8;
+                    c.save(); c.fillStyle = b; c.fillRect(0, y, mw, 26); c.restore();
+                    F(700, 12, 'Space Mono', 't'); c.fillStyle = pa;
+                    c.fillText((f.sell || 'SPECIAL GUESTS').toUpperCase().slice(0, 52), 0, y + 6);
+                    return y + 34;
+                }, (W - (mw)) / 2, H * 0.13, mw, 150, 1);
                 blk('m', () => {
                     let y = 0;
                     const stops = detailLines.length ? detailLines : [infoLine, f.perks].filter(Boolean);
                     stops.forEach(s => {
-                        F(700, 15 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
-                        wrap(s.toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += 22 * bodyScale; });
+                        F(700, 14 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
+                        wrap(s.toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += 21 * bodyScale; });
                         c.save(); c.strokeStyle = b; c.globalAlpha = 0.4;
                         c.beginPath(); c.moveTo(0, y + 4); c.lineTo(mw, y + 4); c.stroke(); c.restore();
                         y += 14;
@@ -4110,13 +4288,15 @@
                     const rows = detailLines.length ? detailLines : ['Entry A', 'Entry B', 'Entry C'];
                     let y = 0;
                     F(700, 11, 'Space Mono', 'm'); c.fillStyle = b;
-                    c.fillText('CATEGORY / CONTESTANT', 0, y); c.fillText('SCORE (1–10)', mw * 0.72, y); y += 22;
+                    c.fillText('CATEGORY / CONTESTANT', 0, y); c.fillText('1–10 SCORE', mw * 0.72, y); y += 22;
                     rows.forEach(rTxt => {
-                        c.save(); c.strokeStyle = a; c.lineWidth = 1.2; c.strokeRect(0, y, mw, 38);
-                        c.beginPath(); c.moveTo(mw * 0.70, y); c.lineTo(mw * 0.70, y + 38); c.stroke(); c.restore();
-                        drawCheck(8, y + 11, 14, false);
-                        F(600, 13, bf, 'm'); c.fillStyle = a; c.fillText(rTxt.slice(0, 34), 30, y + 12);
-                        y += 46;
+                        c.save(); c.strokeStyle = a; c.lineWidth = 1.2; c.strokeRect(0, y, mw, 40);
+                        c.beginPath(); c.moveTo(mw * 0.70, y); c.lineTo(mw * 0.70, y + 40);
+                        c.moveTo(mw * 0.85, y); c.lineTo(mw * 0.85, y + 40); c.stroke(); c.restore();
+                        drawCheck(8, y + 12, 14, false);
+                        F(600, 13, bf, 'm'); c.fillStyle = a; c.fillText(rTxt.slice(0, 32), 30, y + 13);
+                        F(500, 11, 'Space Mono', 'm'); c.fillStyle = b; c.fillText('/ 10', mw * 0.88, y + 14);
+                        y += 48;
                     });
                     F(500, 12, bf, 'm'); c.fillStyle = b;
                     wrap([f.sell, f.perks, f.rsvp].filter(Boolean).join(' · '), mw).forEach(l => { c.fillText(l, 0, y + 8); y += 18; });
@@ -4124,9 +4304,20 @@
                 }, mx, H * 0.28, mw, H * 0.62, 0);
             } else if (fmt === 'entryform') {
                 const stubX = W * 0.74;
-                c.save(); c.strokeStyle = a; c.lineWidth = 2.5; c.strokeRect(mx, H * 0.12, mw, H * 0.72); c.restore();
+                // Ticket silhouette with semicircular corner notches
+                layerDrawers['bg'] = () => {
+                    c.save(); c.strokeStyle = a; c.lineWidth = 2.5;
+                    const x0 = mx, y0 = H * 0.12, x1 = mx + mw, y1 = H * 0.84, r0 = 14;
+                    c.beginPath();
+                    c.moveTo(x0 + r0, y0); c.lineTo(x1 - r0, y0);
+                    c.arc(x1, y0, r0, PI, PI * 0.5, true); c.lineTo(x1, y1 - r0);
+                    c.arc(x1, y1, r0, PI * 1.5, PI, true); c.lineTo(x0 + r0, y1);
+                    c.arc(x0, y1, r0, 0, PI * 1.5, true); c.lineTo(x0, y0 + r0);
+                    c.arc(x0, y0, r0, PI * 0.5, 0, true);
+                    c.stroke(); c.restore();
+                };
                 drawPerf(stubX, H * 0.12, stubX, H * 0.84);
-                drawHeaderBar(mx, H * 0.12, stubX - mx, 38, 'OFFICIAL ENTRY TICKET', 'ADMIT ONE');
+                drawHeaderBar(mx + 14, H * 0.12, stubX - mx - 14, 38, 'OFFICIAL ENTRY TICKET', 'ADMIT ONE');
                 blk('t', () => {
                     let tSz = Math.min(34, baseDim * 0.052 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
@@ -4158,8 +4349,11 @@
                 if (c.roundRect) { c.beginPath(); c.roundRect(bx0, by0, bw, bh, 22); c.fill(); } else { c.fillRect(bx0, by0, bw, bh); }
                 c.fillStyle = b;
                 if (c.roundRect) { c.beginPath(); c.roundRect(bx0, by0, bw, bh * 0.26, [22, 22, 0, 0]); c.fill(); } else { c.fillRect(bx0, by0, bw, bh * 0.26); }
+                if (c.roundRect) { c.beginPath(); c.roundRect(bx0, by0 + bh * 0.90, bw, bh * 0.10, [0, 0, 22, 22]); c.fill(); } else { c.fillRect(bx0, by0 + bh * 0.90, bw, bh * 0.10); }
                 c.strokeStyle = a; c.lineWidth = 3;
                 if (c.roundRect) { c.beginPath(); c.roundRect(bx0, by0, bw, bh, 22); c.stroke(); } else { c.strokeRect(bx0, by0, bw, bh); }
+                c.strokeStyle = '#cccccc'; c.lineWidth = 1.5;
+                c.beginPath(); c.moveTo(bx0 + 28, by0 + bh * 0.56); c.lineTo(bx0 + bw - 28, by0 + bh * 0.56); c.stroke();
                 c.restore();
                 blk('i', () => {
                     F(800, Math.min(28, baseDim * 0.042), bf, 'i'); c.fillStyle = '#ffffff';
@@ -4179,44 +4373,65 @@
                         y += 4;
                     });
                     return y;
-                }, (W - (bw - 48)) / 2, by0 + bh * 0.62, bw - 48, bh * 0.34, 1);
+                }, (W - (bw - 48)) / 2, by0 + bh * 0.60, bw - 48, bh * 0.28, 1);
             } else if (fmt === 'buyin') {
-                const rx = W * 0.16, rw = W * 0.68;
-                c.save(); c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(rx, H * 0.06, rw, H * 0.88); c.restore();
-                drawHeaderBar(rx, H * 0.06, rw, 36, 'BUY-IN LEDGER', f.date || '');
+                const rx = W * 0.16, rw = W * 0.68, ry0 = H * 0.06, ry1 = H * 0.94;
+                // Serrated thermal receipt top & bottom edges
+                layerDrawers['bg'] = () => {
+                    c.save(); c.strokeStyle = a; c.lineWidth = 2;
+                    c.beginPath();
+                    c.moveTo(rx, ry0);
+                    for (let x = rx; x < rx + rw; x += 14) { c.lineTo(x + 7, ry0 + 6); c.lineTo(x + 14, ry0); }
+                    c.lineTo(rx + rw, ry1);
+                    for (let x = rx + rw; x > rx; x -= 14) { c.lineTo(x - 7, ry1 - 6); c.lineTo(x - 14, ry1); }
+                    c.closePath(); c.stroke(); c.restore();
+                };
+                drawHeaderBar(rx, ry0 + 10, rw, 34, 'BUY-IN LEDGER', f.date || '');
                 blk('t', () => {
-                    let tSz = Math.min(30, baseDim * 0.046 * titleScale);
+                    let tSz = Math.min(28, baseDim * 0.044 * titleScale);
                     F(800, tSz, 'Space Mono', 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'POKER LEDGER').toUpperCase(), rw - 32).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
                     F(600, 12, 'Space Mono', 't'); c.fillStyle = b; c.fillText(f.sell || '', 0, y + 6);
                     return y + 26;
-                }, (W - (rw - 32)) / 2, H * 0.13, rw - 32, 90, 1);
+                }, (W - (rw - 32)) / 2, ry0 + 56, rw - 32, 90, 1);
                 blk('m', () => {
-                    let y = 0; F(500, 13 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
+                    let y = 0; F(500, 12.5 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
                     [...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
                         wrap(it, rw - 32).forEach(l => { c.fillText(l, 0, y); y += 20 * bodyScale; });
                         y += 6;
                     });
-                    drawBarcode(0, y + 12, rw - 32, 34);
-                    return y + 52;
+                    c.save(); c.strokeStyle = b; c.lineWidth = 1.5;
+                    c.beginPath(); c.moveTo(0, y + 4); c.lineTo(rw - 32, y + 4);
+                    c.moveTo(0, y + 8); c.lineTo(rw - 32, y + 8); c.stroke(); c.restore();
+                    drawBarcode(0, y + 18, rw - 32, 34);
+                    return y + 58;
                 }, rx + 16, H * 0.34, rw - 32, H * 0.52, 0);
             } else if (fmt === 'scantron') {
+                // Scantron left-edge timing sync marks
+                layerDrawers['bg'] = () => {
+                    c.save(); c.fillStyle = a;
+                    for (let ty = H * 0.14; ty < H * 0.88; ty += 26) {
+                        c.fillRect(mx - 14, ty, 8, 12);
+                    }
+                    c.strokeStyle = a; c.lineWidth = 1.5; c.strokeRect(mx, H * 0.06, mw, H * 0.88);
+                    c.restore();
+                };
                 drawHeaderBar(mx, H * 0.06, mw, 36, 'SCANTRON · FORM 882-E', '#2 PENCIL ONLY');
                 blk('t', () => {
-                    let tSz = Math.min(32, baseDim * 0.05 * titleScale);
+                    let tSz = Math.min(30, baseDim * 0.048 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
-                    let y = 0; wrap((f.title || 'TRIVIA EXAM').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
+                    let y = 0; wrap((f.title || 'TRIVIA EXAM').toUpperCase(), mw - 24).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
                     return y;
-                }, mx, H * 0.13, mw, 75, 0);
+                }, mx + 12, H * 0.12, mw - 24, 70, 0);
                 blk('m', () => {
                     const rows = detailLines.length ? detailLines : ['Round 1', 'Round 2', 'Round 3', 'Round 4'];
                     let y = 0;
                     rows.slice(0, 6).forEach((rTxt, idx) => {
-                        F(600, 13, bf, 'm'); c.fillStyle = a;
-                        c.fillText((idx + 1) + '. ' + rTxt.slice(0, 32), 0, y);
+                        F(600, 12.5, bf, 'm'); c.fillStyle = a;
+                        c.fillText(String(idx + 1).padStart(2, '0') + '. ' + rTxt.slice(0, 30), 0, y);
                         const letters = ['A', 'B', 'C', 'D', 'E'];
                         letters.forEach((lt, li) => {
-                            const bx0 = mw * 0.60 + li * 34;
+                            const bx0 = mw * 0.56 + li * 34;
                             c.save();
                             c.strokeStyle = b; c.lineWidth = 1.5;
                             c.beginPath(); c.ellipse(bx0, y + 7, 10, 6, 0, 0, PI * 2);
@@ -4225,108 +4440,139 @@
                             F(600, 8, 'Space Mono', 'm'); c.fillStyle = (idx + li) % 4 === 1 ? pa : b;
                             c.fillText(lt, bx0 - 3, y + 3);
                         });
-                        y += 38;
+                        y += 40;
                     });
                     F(500, 12, bf, 'm'); c.fillStyle = b;
-                    wrap([f.sell, infoLine, f.perks, f.rsvp].filter(Boolean).join(' · '), mw).forEach(l => { c.fillText(l, 0, y + 8); y += 18; });
+                    wrap([f.sell, infoLine, f.perks, f.rsvp].filter(Boolean).join(' · '), mw - 24).forEach(l => { c.fillText(l, 0, y + 8); y += 18; });
                     return y;
-                }, mx, H * 0.28, mw, H * 0.62, 0);
+                }, mx + 12, H * 0.27, mw - 24, H * 0.62, 0);
             } else if (fmt === 'fightcard') {
                 drawHeaderBar(mx, H * 0.06, mw, 36, 'CHAMPIONSHIP MAIN EVENT', (f.date || '').toUpperCase());
                 blk('t', () => {
-                    let tSz = Math.min(50, baseDim * 0.075 * titleScale);
-                    F(900, tSz, tf, 't'); c.fillStyle = a;
-                    let y = 0; wrap((f.title || 'MAIN EVENT').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.08; });
-                    F(700, 14, bf, 't'); c.fillStyle = b;
-                    wrap((f.sell || '').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y + 8); y += 20; });
-                    return y + 14;
-                }, (W - (mw)) / 2, H * 0.14, mw, 145, 1);
+                    const raw = (f.title || 'CHILI VS. COLD').toUpperCase();
+                    const parts = raw.split(/\s+VS\.?\s+/i);
+                    let y = 0;
+                    if (parts.length === 2) {
+                        let tSz = Math.min(44, baseDim * 0.066 * titleScale);
+                        F(900, tSz, tf, 't'); c.fillStyle = a;
+                        c.fillText(parts[0], 0, y); y += tSz * 1.05;
+                        F(800, 18, 'Space Mono', 't'); c.fillStyle = b;
+                        c.fillText('— VS —', 0, y); y += 26;
+                        F(900, tSz, tf, 't'); c.fillStyle = a;
+                        c.fillText(parts[1], 0, y); y += tSz * 1.1;
+                    } else {
+                        let tSz = Math.min(48, baseDim * 0.072 * titleScale);
+                        F(900, tSz, tf, 't'); c.fillStyle = a;
+                        wrap(raw, mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.08; });
+                    }
+                    F(700, 13, bf, 't'); c.fillStyle = b;
+                    wrap((f.sell || '').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y + 6); y += 19; });
+                    return y + 12;
+                }, (W - (mw)) / 2, H * 0.13, mw, 165, 1);
                 blk('m', () => {
                     let y = 0;
-                    c.save(); c.strokeStyle = b; c.lineWidth = 2; c.strokeRect(0, 0, mw, H * 0.40); c.restore();
+                    c.save(); c.strokeStyle = b; c.lineWidth = 2; c.strokeRect(0, 0, mw, H * 0.39); c.restore();
                     y += 14;
-                    F(700, 11, 'Space Mono', 'm'); c.fillStyle = b; c.fillText('TALE OF THE TAPE & UNDERCARD', 0, y); y += 22;
+                    F(700, 11, 'Space Mono', 'm'); c.fillStyle = b; c.fillText('TALE OF THE TAPE & UNDERCARD · 12 ROUNDS', 0, y); y += 22;
                     F(600, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
                     [...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
                         wrap(it, mw - 24).forEach(l => { c.fillText(l, 0, y); y += 20 * bodyScale; });
                         y += 6;
                     });
                     return y;
-                }, (W - (mw)) / 2, H * 0.42, mw, H * 0.44, 1);
+                }, (W - (mw)) / 2, H * 0.44, mw, H * 0.42, 1);
             } else if (fmt === 'songrequest') {
                 c.save(); c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(mx, H * 0.10, mw, H * 0.80); c.restore();
                 drawPerf(mx, H * 0.10, mx + mw, H * 0.10);
                 drawHeaderBar(mx, H * 0.10, mw, 38, 'SONG REQUEST SLIP', (f.host || 'DJ / KJ').toUpperCase());
                 blk('t', () => {
-                    let tSz = Math.min(34, baseDim * 0.052 * titleScale);
+                    let tSz = Math.min(32, baseDim * 0.05 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'REQUEST NIGHT').toUpperCase(), mw - 32).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
                     return y;
-                }, mx + 16, H * 0.18, mw - 32, 85, 0);
+                }, mx + 16, H * 0.175, mw - 32, 80, 0);
                 blk('m', () => {
-                    let y = 0; F(500, 14 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
+                    let y = 0;
+                    drawCheck(0, y, 14, false); F(700, 11, 'Space Mono', 'm'); c.fillStyle = b; c.fillText('SOLO', 20, y + 1);
+                    drawCheck(90, y, 14, false); c.fillText('DUET', 110, y + 1);
+                    y += 28;
+                    F(500, 13.5 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
                     [f.sell, ...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
                         wrap(it, mw - 32).forEach(l => { c.fillText(l, 0, y); y += 22 * bodyScale; });
                         y += 8;
                     });
                     return y;
-                }, mx + 16, H * 0.34, mw - 32, H * 0.50, 0);
+                }, mx + 16, H * 0.31, mw - 32, H * 0.54, 0);
             } else if (fmt === 'channel') {
                 drawHeaderBar(mx, H * 0.06, mw, 36, 'SILENT DISCO · CHANNEL SELECTOR', f.time || '');
                 blk('t', () => {
-                    let tSz = Math.min(38, baseDim * 0.058 * titleScale);
+                    let tSz = Math.min(36, baseDim * 0.055 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'CHANNEL SELECTOR').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
                     return y;
-                }, (W - (mw)) / 2, H * 0.13, mw, 85, 1);
+                }, (W - (mw)) / 2, H * 0.13, mw, 80, 1);
                 blk('m', () => {
                     const chs = detailLines.length ? detailLines : ['CH 1 — 90s R&B', 'CH 2 — Synthpop', 'CH 3 — Acoustic'];
+                    const freqs = ['88.5 FM', '94.1 FM', '102.7 FM', '106.3 FM'];
                     let y = 0;
                     chs.slice(0, 4).forEach((ch, idx) => {
                         c.save();
                         c.strokeStyle = idx === 0 ? b : a; c.lineWidth = idx === 0 ? 3 : 1.5;
-                        if (c.roundRect) { c.beginPath(); c.roundRect(0, y, mw, 54, 12); c.stroke(); } else { c.strokeRect(0, y, mw, 54); }
+                        if (c.roundRect) { c.beginPath(); c.roundRect(0, y, mw, 58, 12); c.stroke(); } else { c.strokeRect(0, y, mw, 58); }
                         c.fillStyle = idx === 0 ? b : a;
-                        c.beginPath(); c.arc(26, y + 27, 10, 0, PI * 2); c.fill();
+                        c.beginPath(); c.arc(26, y + 29, 10, 0, PI * 2); c.fill();
+                        // Signal-strength bars on right
+                        for (let sb = 0; sb < 4; sb++) {
+                            c.globalAlpha = sb <= (3 - idx % 2) ? 0.9 : 0.2;
+                            c.fillRect(mw - 44 + sb * 7, y + 36 - sb * 5, 4, 8 + sb * 5);
+                        }
                         c.restore();
-                        F(700, 14, bf, 'm'); c.fillStyle = a;
-                        c.fillText(ch, 50, y + 18);
-                        y += 66;
+                        F(700, 10, 'Space Mono', 'm'); c.fillStyle = b; c.fillText(freqs[idx % freqs.length], 48, y + 10);
+                        F(700, 14, bf, 'm'); c.fillStyle = a; c.fillText(ch.slice(0, 34), 48, y + 27);
+                        y += 70;
                     });
                     F(500, 12, bf, 'm'); c.fillStyle = b;
                     wrap([f.sell, infoLine, f.perks, f.rsvp].filter(Boolean).join(' · '), mw).forEach(l => { c.fillText(l, 0, y + 6); y += 18; });
                     return y;
-                }, mx, H * 0.30, mw, H * 0.60, 0);
+                }, mx, H * 0.28, mw, H * 0.62, 0);
             } else if (fmt === 'lanyard') {
-                const lx = W * 0.16, lw = W * 0.68, ly = H * 0.07, lh = H * 0.86;
+                const lx = W * 0.16, lw = W * 0.68, ly = H * 0.10, lh = H * 0.83;
+                // Lanyard strap & metal clip at top
+                layerDrawers['bg'] = () => {
+                    c.save();
+                    c.fillStyle = b; c.fillRect(W * 0.5 - 16, 0, 32, ly - 10);
+                    c.strokeStyle = a; c.lineWidth = 2.5; c.strokeRect(W * 0.5 - 18, ly - 12, 36, 20);
+                    c.restore();
+                };
                 c.save();
                 c.strokeStyle = a; c.lineWidth = 3;
                 if (c.roundRect) { c.beginPath(); c.roundRect(lx, ly, lw, lh, 18); c.stroke(); } else { c.strokeRect(lx, ly, lw, lh); }
-                // Lanyard slot cutout
                 if (c.roundRect) { c.beginPath(); c.roundRect(W * 0.5 - 32, ly + 14, 64, 14, 7); c.stroke(); } else { c.strokeRect(W * 0.5 - 32, ly + 14, 64, 14); }
                 c.restore();
-                drawHeaderBar(lx, ly + 42, lw, 40, (f.host || 'VIP PASS').toUpperCase(), 'ALL ACCESS');
+                drawHeaderBar(lx, ly + 42, lw, 38, (f.host || 'VIP PASS').toUpperCase(), 'ALL ACCESS');
                 blk('t', () => {
-                    let tSz = Math.min(36, baseDim * 0.054 * titleScale);
+                    let tSz = Math.min(34, baseDim * 0.052 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'VIP LAMINATE').toUpperCase(), lw - 32).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
                     return y;
-                }, (W - (lw - 32)) / 2, ly + 102, lw - 32, 95, 1);
+                }, (W - (lw - 32)) / 2, ly + 96, lw - 32, 90, 1);
                 blk('m', () => {
-                    let y = 0; F(500, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
+                    let y = 0; F(500, 12.5 * bodyScale, bf, 'm'); c.fillStyle = a;
                     [f.sell, ...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
-                        wrap(it, lw - 36).forEach(l => { c.fillText(l, 0, y); y += 19 * bodyScale; });
-                        y += 6;
+                        wrap(it, lw - 36).forEach(l => { c.fillText(l, 0, y); y += 18 * bodyScale; });
+                        y += 5;
                     });
-                    return y;
-                }, (W - (lw - 36)) / 2, ly + lh * 0.38, lw - 36, lh * 0.54, 1);
+                    drawBarcode(-lw * 0.32, y + 10, lw * 0.64, 28);
+                    return y + 42;
+                }, (W - (lw - 36)) / 2, ly + lh * 0.35, lw - 36, lh * 0.58, 1);
             } else if (fmt === 'coa') {
                 c.save(); c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(mx, H * 0.09, mw, H * 0.82); c.restore();
-                // Stamp box + postal cancellation wavy lines
-                layerDrawers['stamp'] = () => {
+                layerDrawers['bg'] = () => {
                     c.save();
                     c.strokeStyle = b; c.lineWidth = 1.5;
                     c.strokeRect(mx + mw - 72, H * 0.12, 54, 62);
+                    F(700, 8, 'Space Mono'); c.fillStyle = b; c.textAlign = 'center';
+                    c.fillText('POSTAGE', mx + mw - 45, H * 0.148);
                     for (let i = 0; i < 3; i++) {
                         c.beginPath(); c.moveTo(mx + mw - 130, H * 0.13 + i * 10);
                         c.bezierCurveTo(mx + mw - 110, H * 0.11 + i * 10, mx + mw - 95, H * 0.15 + i * 10, mx + mw - 78, H * 0.13 + i * 10);
@@ -4341,12 +4587,12 @@
                     return y;
                 }, mx + 18, H * 0.13, mw * 0.68, 85, 0);
                 blk('i', () => {
-                    c.save(); c.strokeStyle = b; c.lineWidth = 1.5; c.strokeRect(0, 0, mw - 36, 68); c.restore();
+                    c.save(); c.strokeStyle = b; c.lineWidth = 1.5; c.strokeRect(0, 0, mw - 36, 70); c.restore();
                     F(700, 12, 'Space Mono', 'i'); c.fillStyle = b;
-                    c.fillText('FROM: ' + (f.addr || 'OLD ADDRESS'), 12, 12);
+                    c.fillText('OLD: ' + (f.addr || 'OLD ADDRESS'), 12, 12);
                     c.fillStyle = a;
-                    c.fillText('TO:   ' + (f.venue || 'NEW ADDRESS'), 12, 36);
-                    return 76;
+                    c.fillText('──► NEW: ' + (f.venue || 'NEW ADDRESS'), 12, 38);
+                    return 78;
                 }, mx + 18, H * 0.30, mw - 36, 80, 0);
                 blk('m', () => {
                     let y = 0; F(500, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
@@ -4364,30 +4610,35 @@
                     let y = 0; wrap((f.title || 'CLASS REUNION').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
                     return y;
                 }, (W - (mw)) / 2, H * 0.13, mw, 75, 1);
-                // 3 Portrait frames
-                layerDrawers['portraits'] = () => {
-                    const fw = (mw - 24) / 3, fh = fw * 1.15, fy = H * 0.27;
+                // 3 Portrait frames with caption bars underneath
+                layerDrawers['bg'] = () => {
+                    const fw = (mw - 24) / 3, fh = fw * 1.15, fy = H * 0.26;
+                    const caps = detailLines.length ? detailLines : ['Host & Chef', 'Trivia Champ', 'Dessert Critic'];
                     for (let i = 0; i < 3; i++) {
                         const fx = mx + i * (fw + 12);
                         c.save(); c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(fx, fy, fw, fh);
                         if (i === 0 && PH.img) {
                             c.drawImage(PH.img, fx, fy, fw, fh);
                         } else {
-                            c.fillStyle = b; c.globalAlpha = 0.2; c.fillRect(fx, fy, fw, fh);
-                            c.globalAlpha = 0.6; c.fillStyle = a;
-                            c.beginPath(); c.arc(fx + fw / 2, fy + fh * 0.42, fw * 0.18, 0, PI * 2); c.fill();
+                            c.fillStyle = b; c.globalAlpha = 0.16; c.fillRect(fx, fy, fw, fh);
+                            c.globalAlpha = 0.65; c.fillStyle = a;
+                            c.beginPath(); c.arc(fx + fw / 2, fy + fh * 0.38, fw * 0.16, 0, PI * 2); c.fill();
+                            c.beginPath(); c.arc(fx + fw / 2, fy + fh * 0.92, fw * 0.30, PI, PI * 2); c.fill();
                         }
+                        c.globalAlpha = 1;
+                        F(600, 9.5, bf); c.fillStyle = a; c.textAlign = 'center';
+                        c.fillText((caps[i] || '').slice(0, 22), fx + fw / 2, fy + fh + 14);
                         c.restore();
                     }
                 };
                 blk('m', () => {
                     let y = 0; F(500, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
-                    [f.sell, ...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
+                    [f.sell, infoLine, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
                         wrap(it, mw).forEach(l => { c.fillText(l, 0, y); y += 19 * bodyScale; });
                         y += 6;
                     });
                     return y;
-                }, mx, H * 0.56, mw, H * 0.36, 0);
+                }, mx, H * 0.60, mw, H * 0.32, 0);
             } else if (fmt === 'routegrade') {
                 drawHeaderBar(mx, H * 0.06, mw, 36, 'ROUTE GRADE & TICK LIST', f.date || '');
                 blk('t', () => {
@@ -4401,52 +4652,75 @@
                     let y = 0;
                     routes.forEach((rt, idx) => {
                         drawCheck(0, y + 4, 15, idx === 0);
-                        c.save(); c.fillStyle = b; c.beginPath(); c.arc(32, y + 11, 7, 0, PI * 2); c.fill(); c.restore();
+                        // Grade pill badge
+                        c.save(); c.fillStyle = b;
+                        if (c.roundRect) { c.beginPath(); c.roundRect(24, y + 1, 46, 20, 10); c.fill(); } else { c.fillRect(24, y + 1, 46, 20); }
+                        c.restore();
+                        F(700, 10, 'Space Mono', 'm'); c.fillStyle = pa; c.fillText('V' + (idx * 2 + 1), 38, y + 5);
                         F(600, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
-                        c.fillText(rt, 48, y + 4);
-                        y += 32;
+                        c.fillText(rt, 80, y + 4);
+                        y += 34;
                     });
                     F(500, 12, bf, 'm'); c.fillStyle = b;
                     wrap([f.sell, infoLine, f.perks, f.rsvp].filter(Boolean).join(' · '), mw).forEach(l => { c.fillText(l, 0, y + 8); y += 18; });
                     return y;
                 }, mx, H * 0.28, mw, H * 0.62, 0);
             } else if (fmt === 'trailsign') {
-                c.save();
-                c.strokeStyle = a; c.lineWidth = 4;
-                if (c.roundRect) { c.beginPath(); c.roundRect(mx, H * 0.08, mw, H * 0.84, 14); c.stroke(); } else { c.strokeRect(mx, H * 0.08, mw, H * 0.84); }
-                c.lineWidth = 1.5;
-                if (c.roundRect) { c.beginPath(); c.roundRect(mx + 10, H * 0.08 + 10, mw - 20, H * 0.84 - 20, 10); c.stroke(); } else { c.strokeRect(mx + 10, H * 0.08 + 10, mw - 20, H * 0.84 - 20); }
-                c.restore();
+                layerDrawers['bg'] = () => {
+                    c.save();
+                    c.strokeStyle = a; c.lineWidth = 4;
+                    if (c.roundRect) { c.beginPath(); c.roundRect(mx, H * 0.08, mw, H * 0.84, 14); c.stroke(); } else { c.strokeRect(mx, H * 0.08, mw, H * 0.84); }
+                    c.lineWidth = 1.5;
+                    if (c.roundRect) { c.beginPath(); c.roundRect(mx + 10, H * 0.08 + 10, mw - 20, H * 0.84 - 20, 10); c.stroke(); } else { c.strokeRect(mx + 10, H * 0.08 + 10, mw - 20, H * 0.84 - 20); }
+                    // Subtle routed wood grain lines
+                    c.globalAlpha = 0.12; c.lineWidth = 1;
+                    for (let gy = H * 0.14; gy < H * 0.88; gy += 36) {
+                        c.beginPath(); c.moveTo(mx + 16, gy); c.quadraticCurveTo(W * 0.5, gy + 5, mx + mw - 16, gy - 2); c.stroke();
+                    }
+                    c.restore();
+                };
                 blk('t', () => {
-                    let tSz = Math.min(42, baseDim * 0.064 * titleScale);
+                    let tSz = Math.min(40, baseDim * 0.06 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'TRAILHEAD').toUpperCase(), mw - 48).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
-                    F(700, 14, 'Space Mono', 't'); c.fillStyle = b;
-                    c.fillText((f.sell || '4.2 MI · +620 FT').toUpperCase() + '  →', 0, y + 10);
-                    return y + 34;
-                }, (W - (mw - 48)) / 2, H * 0.14, mw - 48, 130, 1);
+                    y += 10;
+                    // Bold trail arrow graphic
+                    c.save(); c.fillStyle = b;
+                    c.fillRect(-56, y + 6, 86, 8);
+                    c.beginPath(); c.moveTo(30, y - 2); c.lineTo(54, y + 10); c.lineTo(30, y + 22); c.closePath(); c.fill();
+                    c.restore();
+                    y += 28;
+                    F(700, 13, 'Space Mono', 't'); c.fillStyle = b;
+                    c.fillText((f.sell || '4.2 MI · +620 FT').toUpperCase(), 0, y + 4);
+                    return y + 26;
+                }, (W - (mw - 48)) / 2, H * 0.14, mw - 48, 160, 1);
                 blk('m', () => {
-                    let y = 0; F(500, 14 * bodyScale, bf, 'm'); c.fillStyle = a;
+                    let y = 0; F(500, 13.5 * bodyScale, bf, 'm'); c.fillStyle = a;
                     [...detailLines, infoLine, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
                         wrap(it, mw - 56).forEach(l => { c.fillText(l, 0, y); y += 20 * bodyScale; });
                         y += 8;
                     });
                     return y;
-                }, (W - (mw - 56)) / 2, H * 0.36, mw - 56, H * 0.50, 1);
+                }, (W - (mw - 56)) / 2, H * 0.40, mw - 56, H * 0.46, 1);
             } else if (fmt === 'ticketstub') {
-                // Clapperboard diagonal stripes at top
-                layerDrawers['slate'] = () => {
+                // Clapperboard diagonal stripes + concave ticket notches + ADMIT ONE stub
+                layerDrawers['bg'] = () => {
                     c.save();
-                    c.fillStyle = a; c.fillRect(mx, H * 0.08, mw, 32);
+                    c.fillStyle = a; c.fillRect(mx, H * 0.08, mw, 34);
                     c.fillStyle = pa;
                     for (let x = mx; x < mx + mw; x += 36) {
-                        c.beginPath(); c.moveTo(x, H * 0.08); c.lineTo(x + 16, H * 0.08); c.lineTo(x + 4, H * 0.08 + 32); c.lineTo(x - 12, H * 0.08 + 32); c.closePath(); c.fill();
+                        c.beginPath(); c.moveTo(x, H * 0.08); c.lineTo(x + 16, H * 0.08); c.lineTo(x + 4, H * 0.08 + 34); c.lineTo(x - 12, H * 0.08 + 34); c.closePath(); c.fill();
                     }
                     c.strokeStyle = a; c.lineWidth = 2.5; c.strokeRect(mx, H * 0.08, mw, H * 0.80);
+                    // Side semicircular ticket notches
+                    c.fillStyle = pa;
+                    c.beginPath(); c.arc(mx, H * 0.50, 14, -PI / 2, PI / 2); c.fill(); c.stroke();
+                    c.beginPath(); c.arc(mx + mw, H * 0.50, 14, PI / 2, PI * 1.5); c.fill(); c.stroke();
                     c.restore();
                 };
+                drawPerf(mx + 14, H * 0.72, mx + mw - 14, H * 0.72);
                 blk('t', () => {
-                    let tSz = Math.min(40, baseDim * 0.062 * titleScale);
+                    let tSz = Math.min(38, baseDim * 0.058 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'ADMIT ONE').toUpperCase(), mw - 36).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
                     F(700, 12, 'Space Mono', 't'); c.fillStyle = b; c.fillText((f.sell || 'ADMIT ONE').toUpperCase(), 0, y + 6);
@@ -4454,88 +4728,148 @@
                 }, (W - (mw - 36)) / 2, H * 0.16, mw - 36, 120, 1);
                 blk('m', () => {
                     let y = 0; F(500, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
-                    [...detailLines, infoLine, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
+                    [...detailLines, infoLine, f.perks].filter(Boolean).forEach(it => {
                         wrap(it, mw - 40).forEach(l => { c.fillText(l, 0, y); y += 20 * bodyScale; });
                         y += 6;
                     });
                     return y;
-                }, (W - (mw - 40)) / 2, H * 0.38, mw - 40, H * 0.44, 1);
+                }, (W - (mw - 40)) / 2, H * 0.36, mw - 40, H * 0.32, 1);
+                blk('i', () => {
+                    F(700, 12, 'Space Mono', 'i'); c.fillStyle = b;
+                    let y = 0; wrap(['ADMIT ONE', f.hidden, f.rsvp].filter(Boolean).join(' · '), mw - 40).forEach(l => { c.fillText(l, 0, y); y += 18; });
+                    return y;
+                }, (W - (mw - 40)) / 2, H * 0.75, mw - 40, 60, 1);
             } else if (fmt === 'paintbynumbers') {
-                drawHeaderBar(mx, H * 0.06, mw, 34, 'PAINT-BY-NUMBERS', f.date || '');
-                blk('t', () => {
-                    let tSz = Math.min(34, baseDim * 0.052 * titleScale);
-                    F(800, tSz, tf, 't'); c.fillStyle = a;
-                    let y = 0; wrap((f.title || 'SIP & PAINT').toUpperCase(), mw).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
-                    return y;
-                }, (W - (mw)) / 2, H * 0.13, mw, 75, 1);
-                // Outlined numbered color zones
-                layerDrawers['zones'] = () => {
+                // Entire canvas is a Paint-by-Numbers sheet: faceted numbered zones + hollow outlined title + paint-pot key
+                layerDrawers['bg'] = () => {
                     c.save();
-                    const zx = mx, zy = H * 0.26, zw = mw, zh = H * 0.34;
-                    c.strokeStyle = a; c.lineWidth = 1.5; c.setLineDash([5, 4]);
-                    c.strokeRect(zx, zy, zw, zh);
-                    c.beginPath(); c.moveTo(zx, zy + zh * 0.55); c.bezierCurveTo(zx + zw * 0.35, zy + zh * 0.2, zx + zw * 0.65, zy + zh * 0.85, zx + zw, zy + zh * 0.45); c.stroke();
-                    c.beginPath(); c.arc(zx + zw * 0.5, zy + zh * 0.45, Math.min(zw, zh) * 0.22, 0, PI * 2); c.stroke();
+                    c.strokeStyle = a; c.globalAlpha = 0.28; c.lineWidth = 1.4; c.setLineDash([5, 4]);
+                    c.strokeRect(mx, H * 0.06, mw, H * 0.88);
+                    // Faceted organic paint-by-numbers zone dividers spanning the entire flyer
+                    c.beginPath();
+                    c.moveTo(mx, H * 0.24); c.quadraticCurveTo(W * 0.35, H * 0.16, mx + mw, H * 0.28);
+                    c.moveTo(mx, H * 0.56); c.bezierCurveTo(W * 0.30, H * 0.46, W * 0.70, H * 0.64, mx + mw, H * 0.52);
+                    c.moveTo(W * 0.28, H * 0.06); c.quadraticCurveTo(W * 0.22, H * 0.38, W * 0.34, H * 0.66);
+                    c.moveTo(W * 0.74, H * 0.06); c.quadraticCurveTo(W * 0.82, H * 0.36, W * 0.68, H * 0.68);
+                    c.stroke();
                     c.setLineDash([]);
-                    F(700, 16, 'Space Mono'); c.fillStyle = b;
-                    c.fillText('1', zx + zw * 0.18, zy + zh * 0.22);
-                    c.fillText('2', zx + zw * 0.49, zy + zh * 0.43);
-                    c.fillText('3', zx + zw * 0.78, zy + zh * 0.74);
-                    c.restore();
-                };
-                blk('m', () => {
-                    let y = 0; F(500, 12.5 * bodyScale, bf, 'm'); c.fillStyle = a;
-                    [...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
-                        wrap(it, mw).forEach(l => { c.fillText(l, 0, y); y += 18 * bodyScale; });
-                        y += 4;
+                    // Zone numbers placed in the background regions
+                    F(700, 13, 'Space Mono'); c.fillStyle = b; c.globalAlpha = 0.55;
+                    c.textAlign = 'center'; c.textBaseline = 'middle';
+                    [['1', 0.14, 0.12], ['2', 0.86, 0.12], ['3', 0.14, 0.40], ['1', 0.86, 0.42], ['2', 0.50, 0.58]].forEach(([n, rx, ry]) => {
+                        c.fillText(n, W * rx, H * ry);
                     });
-                    return y;
-                }, mx, H * 0.64, mw, H * 0.30, 0);
-            } else if (fmt === 'cratelabel') {
-                c.save();
-                c.strokeStyle = b; c.lineWidth = 5; c.strokeRect(mx, H * 0.07, mw, H * 0.86);
-                c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(mx + 8, H * 0.07 + 8, mw - 16, H * 0.86 - 16);
-                c.restore();
-                blk('t', () => {
-                    let tSz = Math.min(44, baseDim * 0.068 * titleScale);
-                    F(800, tSz, tf, 't'); c.fillStyle = a;
-                    let y = 0; wrap((f.title || 'HARVEST BRAND').toUpperCase(), mw - 40).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.1; });
-                    F(700, 13, 'Space Mono', 't'); c.fillStyle = b; c.fillText((f.sell || 'FANCY GRADE').toUpperCase(), 0, y + 6);
-                    return y + 28;
-                }, (W - (mw - 40)) / 2, H * 0.13, mw - 40, 125, 1);
-                // Botanical geometric vignette
-                layerDrawers['bot'] = () => {
-                    c.save(); c.strokeStyle = b; c.fillStyle = b; c.globalAlpha = 0.22;
-                    c.beginPath(); c.arc(W * 0.5, H * 0.42, W * 0.12, 0, PI * 2); c.fill();
-                    c.globalAlpha = 0.7; c.lineWidth = 2;
-                    c.beginPath(); c.arc(W * 0.5, H * 0.42, W * 0.14, 0, PI * 2); c.stroke();
                     c.restore();
                 };
+                blk('t', () => {
+                    // Hollow outlined Paint-by-Numbers display title with zone number inside
+                    let tSz = Math.min(64, baseDim * 0.095 * titleScale);
+                    F(900, tSz, tf, 't');
+                    const lines = wrap((f.title || 'PAINT NIGHT').toUpperCase(), mw - 24);
+                    let y = 0;
+                    lines.forEach(l => {
+                        c.save();
+                        c.strokeStyle = a; c.lineWidth = 2.2;
+                        c.strokeText(l, 0, y);
+                        c.restore();
+                        y += tSz * 1.1;
+                    });
+                    F(700, 11, 'Space Mono', 't'); c.fillStyle = b;
+                    c.fillText('ZONE [2] · ' + (f.sell || 'FILL WITH COLOR').toUpperCase(), 0, y + 6);
+                    return y + 24;
+                }, (W - (mw - 24)) / 2, H * 0.14, mw - 24, 140, 1);
+                blk('i', () => {
+                    c.save(); c.strokeStyle = b; c.setLineDash([4, 3]); c.lineWidth = 1.5;
+                    c.strokeRect(0, 0, mw - 32, 66); c.setLineDash([]); c.restore();
+                    F(700, 10, 'Space Mono', 'i'); c.fillStyle = b; c.fillText('ZONE [3]', 12, 8);
+                    F(600, 13, bf, 'i'); c.fillStyle = a;
+                    let y = 26;
+                    wrap(infoLine, mw - 56).forEach(l => { c.fillText(l, 12, y); y += 18; });
+                    return 72;
+                }, mx + 16, H * 0.40, mw - 32, 76, 0);
+                blk('m', () => {
+                    let y = 0;
+                    const pots = detailLines.length ? detailLines : ['1: Paper Cream', '2: Primary Ink', '3: Accent Color'];
+                    pots.slice(0, 4).forEach((pTxt, idx) => {
+                        c.save();
+                        c.strokeStyle = b; c.lineWidth = 2;
+                        c.beginPath(); c.arc(12, y + 9, 9, 0, PI * 2);
+                        if (idx === 1) { c.fillStyle = a; c.fill(); } else if (idx === 2) { c.fillStyle = b; c.fill(); } else { c.stroke(); }
+                        c.restore();
+                        F(700, 10, 'Space Mono', 'm'); c.fillStyle = idx > 0 ? pa : b;
+                        c.fillText(String(idx + 1), 9, y + 4);
+                        F(600, 12.5 * bodyScale, bf, 'm'); c.fillStyle = a;
+                        c.fillText(pTxt, 28, y + 3);
+                        y += 26;
+                    });
+                    y += 6;
+                    F(500, 12, bf, 'm'); c.fillStyle = b;
+                    wrap([f.perks, f.hidden, f.rsvp].filter(Boolean).join(' · '), mw - 32).forEach(l => { c.fillText(l, 0, y); y += 17; });
+                    return y;
+                }, mx + 16, H * 0.62, mw - 32, H * 0.30, 0);
+            } else if (fmt === 'cratelabel') {
+                layerDrawers['bg'] = () => {
+                    c.save();
+                    c.strokeStyle = b; c.lineWidth = 5; c.strokeRect(mx, H * 0.07, mw, H * 0.86);
+                    c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(mx + 8, H * 0.07 + 8, mw - 16, H * 0.86 - 16);
+                    [[mx + 18, H * 0.07 + 18], [mx + mw - 18, H * 0.07 + 18], [mx + 18, H * 0.93 - 18], [mx + mw - 18, H * 0.93 - 18]].forEach(([cx1, cy1]) => {
+                        c.beginPath(); c.arc(cx1, cy1, 6, 0, PI * 2); c.stroke();
+                    });
+                    c.restore();
+                };
+                blk('t', () => {
+                    let tSz = Math.min(42, baseDim * 0.064 * titleScale);
+                    F(800, tSz, tf, 't'); c.fillStyle = a;
+                    let y = 0; wrap((f.title || 'HARVEST BRAND').toUpperCase(), mw - 48).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.1; });
+                    F(700, 12, 'Space Mono', 't'); c.fillStyle = b; c.fillText((f.sell || 'FANCY GRADE').toUpperCase(), 0, y + 6);
+                    return y + 26;
+                }, (W - (mw - 48)) / 2, H * 0.125, mw - 48, 120, 1);
+                blk('i', () => {
+                    // Event-integrated lithograph orchard seal (host, venue, date)
+                    c.save();
+                    c.strokeStyle = b; c.lineWidth = 2; c.strokeRect(0, 0, mw - 64, 78);
+                    c.restore();
+                    F(700, 11, 'Space Mono', 'i'); c.fillStyle = b;
+                    c.fillText(('GROWN & PACKED BY ' + (f.host || 'HOST')).toUpperCase(), 0, 14);
+                    F(700, 14, bf, 'i'); c.fillStyle = a;
+                    c.fillText([f.venue, f.addr].filter(Boolean).join(' · ').toUpperCase(), 0, 36);
+                    F(600, 12, 'Space Mono', 'i'); c.fillStyle = b;
+                    c.fillText([f.date, f.time].filter(Boolean).join(' · ').toUpperCase(), 0, 56);
+                    return 84;
+                }, (W - (mw - 64)) / 2, H * 0.36, mw - 64, 88, 1);
                 blk('m', () => {
                     let y = 0; F(600, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
-                    [...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
+                    [...detailLines, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
                         wrap(it, mw - 48).forEach(l => { c.fillText(l, 0, y); y += 19 * bodyScale; });
                         y += 6;
                     });
                     return y;
-                }, (W - (mw - 48)) / 2, H * 0.56, mw - 48, H * 0.34, 1);
+                }, (W - (mw - 48)) / 2, H * 0.56, mw - 48, H * 0.33, 1);
             } else if (fmt === 'hangtag') {
-                const tx = W * 0.20, tw = W * 0.60, ty = H * 0.07, th = H * 0.86, ch = 36;
-                c.save();
-                c.strokeStyle = a; c.lineWidth = 2.5;
-                c.beginPath();
-                c.moveTo(tx + ch, ty); c.lineTo(tx + tw - ch, ty); c.lineTo(tx + tw, ty + ch);
-                c.lineTo(tx + tw, ty + th); c.lineTo(tx, ty + th); c.lineTo(tx, ty + ch); c.closePath();
-                c.stroke();
-                c.beginPath(); c.arc(W * 0.5, ty + 24, 9, 0, PI * 2); c.stroke();
-                c.restore();
+                const tx = W * 0.20, tw = W * 0.60, ty = H * 0.09, th = H * 0.84, ch = 36;
+                layerDrawers['bg'] = () => {
+                    c.save();
+                    // Hanging string loop to top edge
+                    c.strokeStyle = b; c.lineWidth = 2;
+                    c.beginPath(); c.moveTo(W * 0.5 - 3, 0); c.lineTo(W * 0.5 - 3, ty + 24);
+                    c.moveTo(W * 0.5 + 3, 0); c.lineTo(W * 0.5 + 3, ty + 24); c.stroke();
+                    c.strokeStyle = a; c.lineWidth = 2.5;
+                    c.beginPath();
+                    c.moveTo(tx + ch, ty); c.lineTo(tx + tw - ch, ty); c.lineTo(tx + tw, ty + ch);
+                    c.lineTo(tx + tw, ty + th); c.lineTo(tx, ty + th); c.lineTo(tx, ty + ch); c.closePath();
+                    c.stroke();
+                    // Reinforced eyelet grommet
+                    c.beginPath(); c.arc(W * 0.5, ty + 24, 12, 0, PI * 2); c.strokeStyle = b; c.stroke();
+                    c.beginPath(); c.arc(W * 0.5, ty + 24, 7, 0, PI * 2); c.fillStyle = pa; c.fill(); c.strokeStyle = a; c.stroke();
+                    c.restore();
+                };
                 blk('t', () => {
                     F(700, 11, 'Space Mono', 't'); c.fillStyle = b; c.fillText((f.host || 'BRAND').toUpperCase(), 0, 0);
-                    let tSz = Math.min(34, baseDim * 0.052 * titleScale);
+                    let tSz = Math.min(32, baseDim * 0.05 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 22; wrap((f.title || 'SWAP').toUpperCase(), tw - 36).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.12; });
                     return y + 10;
-                }, (W - (tw - 36)) / 2, ty + 54, tw - 36, 120, 1);
+                }, (W - (tw - 36)) / 2, ty + 52, tw - 36, 115, 1);
                 blk('m', () => {
                     let y = 0; F(500, 12.5 * bodyScale, bf, 'm'); c.fillStyle = a;
                     [f.sell, ...detailLines, infoLine, f.perks, f.rsvp].filter(Boolean).forEach(it => {
@@ -4547,52 +4881,64 @@
                 }, (W - (tw - 36)) / 2, ty + th * 0.36, tw - 36, th * 0.58, 1);
             } else if (fmt === 'orderticket') {
                 const ox = W * 0.14, ow = W * 0.72;
-                c.save(); c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(ox, H * 0.06, ow, H * 0.88); c.restore();
+                c.save(); c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(ox, H * 0.06, ow, H * 0.88);
+                // Vertical price column line
+                c.strokeStyle = b; c.globalAlpha = 0.4;
+                c.beginPath(); c.moveTo(ox + ow * 0.76, H * 0.28); c.lineTo(ox + ow * 0.76, H * 0.86); c.stroke();
+                c.restore();
                 drawHeaderBar(ox, H * 0.06, ow, 38, 'GUEST CHECK #0418', f.date || '');
                 blk('t', () => {
-                    let tSz = Math.min(30, baseDim * 0.048 * titleScale);
+                    let tSz = Math.min(28, baseDim * 0.044 * titleScale);
                     F(800, tSz, 'Space Mono', 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'DINER CHECK').toUpperCase(), ow - 32).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
-                    F(600, 12, 'Space Mono', 't'); c.fillStyle = b; c.fillText([f.host, f.time, f.venue].filter(Boolean).join(' · '), 0, y + 4);
+                    F(600, 11.5, 'Space Mono', 't'); c.fillStyle = b; c.fillText([f.host, f.time, f.venue].filter(Boolean).join(' · '), 0, y + 4);
                     return y + 24;
-                }, ox + 16, H * 0.13, ow - 32, 90, 0);
+                }, ox + 16, H * 0.125, ow - 32, 85, 0);
                 blk('m', () => {
-                    let y = 0; F(500, 13 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
+                    let y = 0; F(500, 12.5 * bodyScale, 'Space Mono', 'm'); c.fillStyle = a;
                     [f.sell, ...detailLines, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
-                        wrap(it, ow - 32).forEach(l => { c.fillText(l, 0, y); y += 20 * bodyScale; });
+                        wrap(it, ow - 36).forEach(l => { c.fillText(l, 0, y); y += 20 * bodyScale; });
                         c.save(); c.strokeStyle = b; c.globalAlpha = 0.25; c.beginPath(); c.moveTo(0, y); c.lineTo(ow - 32, y); c.stroke(); c.restore();
                         y += 8;
                     });
-                    return y;
-                }, ox + 16, H * 0.30, ow - 32, H * 0.60, 0);
+                    F(700, 12, 'Space Mono', 'm'); c.fillStyle = b;
+                    c.fillText('TOTAL: FREE (BRING DESSERT) · THANK YOU', 0, y + 8);
+                    return y + 28;
+                }, ox + 16, H * 0.29, ow - 32, H * 0.62, 0);
             } else if (fmt === 'appointment') {
-                c.save(); c.strokeStyle = a; c.lineWidth = 2.5; c.strokeRect(mx, H * 0.12, mw, H * 0.74); c.restore();
+                c.save();
+                c.strokeStyle = a; c.lineWidth = 2.5;
+                if (c.roundRect) { c.beginPath(); c.roundRect(mx, H * 0.12, mw, H * 0.74, 14); c.stroke(); } else { c.strokeRect(mx, H * 0.12, mw, H * 0.74); }
+                c.restore();
                 drawHeaderBar(mx, H * 0.12, mw, 40, 'APPOINTMENT REMINDER', 'CONFIRM');
                 blk('t', () => {
                     let tSz = Math.min(32, baseDim * 0.05 * titleScale);
                     F(800, tSz, tf, 't'); c.fillStyle = a;
                     let y = 0; wrap((f.title || 'APPOINTMENT').toUpperCase(), mw - 36).forEach(l => { c.fillText(l, 0, y); y += tSz * 1.15; });
                     return y;
-                }, mx + 18, H * 0.20, mw - 36, 80, 0);
+                }, mx + 18, H * 0.20, mw - 36, 75, 0);
                 blk('i', () => {
-                    c.save(); c.strokeStyle = b; c.lineWidth = 1.5; c.strokeRect(0, 0, mw - 36, 62); c.restore();
-                    F(700, 13, 'Space Mono', 'i'); c.fillStyle = b;
-                    c.fillText('DATE: ' + (f.date || 'TBD') + '   TIME: ' + (f.time || 'TBD'), 12, 12);
-                    c.fillStyle = a;
-                    c.fillText('WITH: ' + (f.host || '') + ' · ' + [f.venue, f.addr].filter(Boolean).join(', '), 12, 36);
-                    return 70;
-                }, mx + 18, H * 0.33, mw - 36, 76, 0);
+                    const bw = (mw - 48) / 2;
+                    c.save(); c.strokeStyle = b; c.lineWidth = 1.5;
+                    c.strokeRect(0, 0, bw, 56); c.strokeRect(bw + 12, 0, bw, 56);
+                    c.restore();
+                    F(700, 10, 'Space Mono', 'i'); c.fillStyle = b;
+                    c.fillText('DATE', 10, 8); c.fillText('TIME', bw + 22, 8);
+                    F(700, 13, 'Space Mono', 'i'); c.fillStyle = a;
+                    c.fillText((f.date || 'TBD').slice(0, 18), 10, 26); c.fillText((f.time || 'TBD').slice(0, 18), bw + 22, 26);
+                    return 64;
+                }, mx + 18, H * 0.32, mw - 36, 72, 0);
                 blk('m', () => {
                     let y = 0; F(500, 13 * bodyScale, bf, 'm'); c.fillStyle = a;
-                    [f.sell, ...detailLines, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
+                    [['WITH: ' + (f.host || ''), f.venue, f.addr].filter(Boolean).join(' · '), f.sell, ...detailLines, f.perks, f.hidden, f.rsvp].filter(Boolean).forEach(it => {
                         wrap(it, mw - 36).forEach(l => { c.fillText(l, 0, y); y += 19 * bodyScale; });
                         y += 6;
                     });
                     return y;
-                }, mx + 18, H * 0.46, mw - 36, H * 0.38, 0);
+                }, mx + 18, H * 0.45, mw - 36, H * 0.38, 0);
             } else if (fmt === 'workorder') {
                 // Clipboard clip at top
-                layerDrawers['clip'] = () => {
+                layerDrawers['bg'] = () => {
                     c.save(); c.fillStyle = b; c.fillRect(W * 0.5 - 54, H * 0.04, 108, 22);
                     c.strokeStyle = a; c.lineWidth = 2; c.strokeRect(mx, H * 0.06, mw, H * 0.88); c.restore();
                 };
@@ -4621,6 +4967,7 @@
                     return y;
                 }, mx + 16, H * 0.37, mw - 32, H * 0.54, 0);
             }
+            if (drawExtraPhotos) drawExtraPhotos(fmt === 'yearbook' ? 1 : 0);
         }
 
         function draw(c, W, H, k, pv, forceOneInk) {
@@ -4944,6 +5291,12 @@
                             const sx = r() * W, sy = r() * H, sr = r() < 0.15 ? 1.8 : 0.9;
                             c.beginPath(); c.arc(sx, sy, sr, 0, PI * 2); c.fill();
                         }
+                        // Glowing planet rim on horizon
+                        c.globalAlpha = 0.25;
+                        const pg = c.createRadialGradient(W * 0.5, H * 0.62, W * 0.18, W * 0.5, H * 0.62, W * 0.36);
+                        pg.addColorStop(0, b); pg.addColorStop(1, 'transparent');
+                        c.fillStyle = pg;
+                        c.beginPath(); c.arc(W * 0.5, H * 0.62, W * 0.36, PI, PI * 2); c.fill();
                     } else if (cv === 'thriller') {
                         const g = c.createLinearGradient(0, 0, W, H);
                         g.addColorStop(0, '#000000');
@@ -5007,7 +5360,7 @@
                     c.stroke();
                 }
                 if (fmt === 'freeform') {
-                    // Computer-age wireframe ring
+                    // Computer-age wireframe ring & floating wireframe octahedron
                     c.strokeStyle = a;
                     c.globalAlpha = 0.18;
                     for (let ring = 0; ring < 5; ring++) {
@@ -5015,18 +5368,39 @@
                         c.ellipse(W * 0.80, H * 0.22, W * (0.06 + ring * 0.025), W * (0.03 + ring * 0.012), -0.35, 0, PI * 2);
                         c.stroke();
                     }
+                    // Wireframe diamond/octahedron top-left
+                    const dx = W * 0.14, dy = H * 0.14, ds = W * 0.07;
+                    c.strokeStyle = b; c.globalAlpha = 0.28;
+                    c.beginPath();
+                    c.moveTo(dx, dy - ds); c.lineTo(dx + ds, dy); c.lineTo(dx, dy + ds); c.lineTo(dx - ds, dy); c.closePath();
+                    c.moveTo(dx, dy - ds); c.lineTo(dx + ds * 0.35, dy); c.lineTo(dx, dy + ds);
+                    c.moveTo(dx - ds, dy); c.lineTo(dx + ds, dy);
+                    c.stroke();
                 }
                 c.restore();
             }
             if (st == 'stick' && fmt === 'freeform') {
                 c.save();
-                // Subtle MS-Paint horizon & doodle clouds
+                // Crude MS-Paint horizon, grass tufts & corner sun
                 c.strokeStyle = b;
-                c.globalAlpha = 0.2;
+                c.globalAlpha = 0.25;
                 c.lineWidth = 2;
                 c.beginPath();
                 c.moveTo(0, H * 0.84);
                 c.lineTo(W, H * 0.84);
+                for (let gx = W * 0.08; gx < W * 0.92; gx += W * 0.14) {
+                    c.moveTo(gx, H * 0.84); c.lineTo(gx - 6, H * 0.82);
+                    c.moveTo(gx, H * 0.84); c.lineTo(gx + 5, H * 0.815);
+                }
+                c.stroke();
+                // Corner doodle sun
+                c.beginPath();
+                c.arc(W * 0.88, H * 0.10, W * 0.045, 0, PI * 2);
+                for (let i = 0; i < 8; i++) {
+                    const ang = (i / 8) * PI * 2;
+                    c.moveTo(W * 0.88 + Math.cos(ang) * W * 0.055, H * 0.10 + Math.sin(ang) * W * 0.055);
+                    c.lineTo(W * 0.88 + Math.cos(ang) * W * 0.078, H * 0.10 + Math.sin(ang) * W * 0.078);
+                }
                 c.stroke();
                 c.restore();
             }
@@ -5093,32 +5467,6 @@
 
             // Layer drawer registry so S.layers controls real z-order across all elements
             const layerDrawers = {};
-            const drawExtraPhotos = (startIdx = 1) => {
-                (S.photos || []).slice(startIdx).forEach((phSlot, i) => {
-                    const idx = startIdx + i;
-                    const entry = PH[phSlot.id];
-                    const img = entry && entry.img;
-                    if (!img) return;
-                    const w = W * .38 * (phSlot.s || 1), h = w * img.height / img.width;
-                    const x = W * (.52 - idx * 0.12) + (phSlot.x || 0), y = H * (.28 + idx * 0.14) + (phSlot.y || 0);
-                    layerDrawers[phSlot.id] = () => {
-                        c.save();
-                        c.translate(x + w / 2, y + h / 2);
-                        c.rotate((phSlot.rot || 0) * PI / 180);
-                        const isOpaque = (phSlot.blend || S.photoBlend) === 'opaque';
-                        c.globalCompositeOperation = (!isOpaque && st == 'riso') ? 'multiply' : 'source-over';
-                        c.drawImage(img, -w / 2, -h / 2, w, h);
-                        c.globalCompositeOperation = 'source-over';
-                        if (st == 'zine' || st == 'clip') {
-                            c.strokeStyle = '#fff';
-                            c.lineWidth = 6;
-                            c.strokeRect(-w / 2, -h / 2, w, h);
-                        }
-                        c.restore();
-                        bx.push({ k: phSlot.id, x, y, w, h });
-                    };
-                });
-            };
 
             // Universal flexible block renderer supporting alignment, center-pivot jit tilt, pos offsets, and layer z-order
             const blk = (k, fn, customBaseX, customBaseY, customMw, customH, customAl) => {
@@ -5157,6 +5505,33 @@
 
             const baseY = { t: 0, i: 0, m: 0 };
 
+            const drawExtraPhotos = (startIdx = 1) => {
+                (S.photos || []).slice(startIdx).forEach((phSlot, i) => {
+                    const idx = startIdx + i;
+                    const entry = PH[phSlot.id];
+                    const img = entry && entry.img;
+                    if (!img) return;
+                    const w = W * .38 * (phSlot.s || 1), h = w * img.height / img.width;
+                    const x = W * (.52 - idx * 0.12) + (phSlot.x || 0), y = H * (.28 + idx * 0.14) + (phSlot.y || 0);
+                    layerDrawers[phSlot.id] = () => {
+                        c.save();
+                        c.translate(x + w / 2, y + h / 2);
+                        c.rotate((phSlot.rot || 0) * PI / 180);
+                        const isOpaque = (phSlot.blend || S.photoBlend) === 'opaque';
+                        c.globalCompositeOperation = (!isOpaque && st == 'riso') ? 'multiply' : 'source-over';
+                        c.drawImage(img, -w / 2, -h / 2, w, h);
+                        c.globalCompositeOperation = 'source-over';
+                        if (st == 'zine' || st == 'clip') {
+                            c.strokeStyle = '#fff';
+                            c.lineWidth = 6;
+                            c.strokeRect(-w / 2, -h / 2, w, h);
+                        }
+                        c.restore();
+                        bx.push({ k: phSlot.id, x, y, w, h });
+                    };
+                });
+            };
+
             if (fmt === 'crawl') {
                 // ----------------------------------------------------------------
                 // FORMAT: OPENING CRAWL (Perspective receding text crawl)
@@ -5182,29 +5557,44 @@
                         f.details ? f.details.split('\n').filter(Boolean).join(' ') : '',
                         f.perks ? ('PROVISIONS: ' + f.perks) : ''
                     ].filter(Boolean).join('\n\n');
-                    const baseSz = Math.max(15, baseDim * 0.036 * bodyScale);
-                    F(600, baseSz, bf, 'm');
-                    const rawLines = [];
+                    const offW = 620, offH = 640;
+                    const off = document.createElement('canvas');
+                    off.width = offW; off.height = offH;
+                    const oc = off.getContext('2d');
+                    const baseSz = Math.max(22, Math.round(28 * bodyScale));
+                    oc.font = `700 ${baseSz}px "${bf}", system-ui, sans-serif`;
+                    oc.fillStyle = a;
+                    oc.textAlign = 'center';
+                    oc.textBaseline = 'top';
+                    const wrapOff = (txt) => {
+                        const words = String(txt || '').split(/\s+/), out = []; let cur = '';
+                        words.forEach(w => {
+                            const t = cur ? cur + ' ' + w : w;
+                            if (oc.measureText(t).width > offW - 40 && cur) { out.push(cur); cur = w; }
+                            else cur = t;
+                        });
+                        if (cur) out.push(cur);
+                        return out;
+                    };
+                    let oy = 12;
                     crawlText.split('\n').forEach(para => {
-                        if (!para.trim()) { rawLines.push(''); return; }
-                        wrap(para, cmw * 0.78).forEach(l => rawLines.push(l));
+                        if (!para.trim()) { oy += baseSz * 0.7; return; }
+                        wrapOff(para).forEach(l => {
+                            if (oy + baseSz < offH) { oc.fillText(l, offW / 2, oy); oy += baseSz * 1.38; }
+                        });
                     });
-                    const maxLines = Math.min(rawLines.length, 16);
-                    let y = 0;
-                    for (let idx = 0; idx < maxLines; idx++) {
-                        const l = rawLines[idx];
-                        const progress = maxLines > 1 ? idx / (maxLines - 1) : 1; // 0 = far top, 1 = near bottom
-                        const scale = 0.62 + progress * 0.50;
-                        const sz = Math.max(10, baseSz * scale);
-                        F(600, sz, bf, 'm');
-                        c.save();
-                        c.fillStyle = a;
-                        c.globalAlpha = 0.58 + progress * 0.42;
-                        c.fillText(l, 0, y);
-                        c.restore();
-                        y += sz * 1.38;
+                    const targetH = H * 0.52;
+                    const sliceH = 2;
+                    c.save();
+                    for (let dy = 0; dy < targetH; dy += sliceH) {
+                        const t = dy / targetH; // 0=horizon, 1=foreground
+                        const srcY = Math.min(offH - 2, Math.pow(t, 1.35) * Math.min(offH, oy + 20));
+                        const dstW = cmw * (0.30 + 0.70 * t);
+                        c.globalAlpha = Math.min(1, t * 2.8);
+                        c.drawImage(off, 0, srcY, offW, 2, -dstW / 2, dy, dstW, sliceH + 0.5);
                     }
-                    return y;
+                    c.restore();
+                    return targetH;
                 }, (W - cmw) / 2, H * 0.24, cmw, H * 0.52, 1);
 
                 blk('i', () => {
@@ -5281,7 +5671,7 @@
                 drawStickFigureWithProp(c, W, H, pa, a, b, f, tf, bf, F, wrap, PH, S, bx, layerDrawers);
 
             } else if (DOC_FORMAT_DEFS.some(d => d.id === fmt)) {
-                drawDocFormat(fmt, { c, W, H, pa, a, b, f, tf, bf, F, wrap, PH, S, bx, blk, layerDrawers, baseDim, titleScale, bodyScale });
+                drawDocFormat(fmt, { c, W, H, pa, a, b, f, tf, bf, F, wrap, PH, S, bx, blk, layerDrawers, baseDim, titleScale, bodyScale, drawExtraPhotos });
 
             } else if (fmt === 'note') {
                 // ----------------------------------------------------------------
@@ -6754,280 +7144,281 @@
                         return y;
                     }, (W - frameW) / 2, fy + frameH + 92, frameW, 120, 1);
                 } else {
-                // Multi-Photo Support (renders all active photo slots in S.photos)
-                const photoSlots = (S.photos && S.photos.length) ? S.photos : [{ id: 'p1', x: S.pos.p[0], y: S.pos.p[1], s: S.ps, rot: S.jit.p, blend: S.photoBlend }];
-                photoSlots.forEach((phSlot, idx) => {
-                    const entry = PH[phSlot.id] || (idx === 0 ? PH : null);
-                    const img = entry && entry.img;
-                    if (!img) return;
-                    const w = W * .38 * (phSlot.s || 1), h = w * img.height / img.width;
-                    const x = W * (.52 - idx * 0.12) + (phSlot.x || 0), y = H * (.28 + idx * 0.14) + (phSlot.y || 0);
-                    layerDrawers[phSlot.id] = () => {
-                        c.save();
-                        c.translate(x + w / 2, y + h / 2);
-                        c.rotate((phSlot.rot || 0) * PI / 180);
-                        const isOpaque = (phSlot.blend || S.photoBlend) === 'opaque';
-                        if (!isOpaque && st == 'riso') {
-                            c.globalCompositeOperation = 'multiply';
-                        } else {
+                    // Multi-Photo Support (renders all active photo slots in S.photos)
+                    const photoSlots = (S.photos && S.photos.length) ? S.photos : [{ id: 'p1', x: S.pos.p[0], y: S.pos.p[1], s: S.ps, rot: S.jit.p, blend: S.photoBlend }];
+                    photoSlots.forEach((phSlot, idx) => {
+                        const entry = PH[phSlot.id] || (idx === 0 ? PH : null);
+                        const img = entry && entry.img;
+                        if (!img) return;
+                        const w = W * .38 * (phSlot.s || 1), h = w * img.height / img.width;
+                        const x = W * (.52 - idx * 0.12) + (phSlot.x || 0), y = H * (.28 + idx * 0.14) + (phSlot.y || 0);
+                        layerDrawers[phSlot.id] = () => {
+                            c.save();
+                            c.translate(x + w / 2, y + h / 2);
+                            c.rotate((phSlot.rot || 0) * PI / 180);
+                            const isOpaque = (phSlot.blend || S.photoBlend) === 'opaque';
+                            if (!isOpaque && st == 'riso') {
+                                c.globalCompositeOperation = 'multiply';
+                            } else {
+                                c.globalCompositeOperation = 'source-over';
+                            }
+                            c.drawImage(img, -w / 2, -h / 2, w, h);
                             c.globalCompositeOperation = 'source-over';
-                        }
-                        c.drawImage(img, -w / 2, -h / 2, w, h);
-                        c.globalCompositeOperation = 'source-over';
-                        if (st == 'zine' || st == 'clip') {
-                            c.strokeStyle = '#fff';
-                            c.lineWidth = 6;
-                            c.strokeRect(-w / 2, -h / 2, w, h);
-                        }
-                        c.restore();
-                        bx.push({ k: phSlot.id, x, y, w, h });
-                    };
-                });
+                            if (st == 'zine' || st == 'clip') {
+                                c.strokeStyle = '#fff';
+                                c.lineWidth = 6;
+                                c.strokeRect(-w / 2, -h / 2, w, h);
+                            }
+                            c.restore();
+                            bx.push({ k: phSlot.id, x, y, w, h });
+                        };
+                    });
 
-                // 1. Pre-calculate Title
-                const tfGroup = groupFont('t', tf);
-                const bfInfo = groupFont('i', bf);
-                const tfCopy = groupFont('m', tf);
-                const bfCopy = groupFont('m', bf);
-                const titleStepMult = (S.lineHeight && S.lineHeight.t) || 0.98;
-                let tt = applyCase(f.title || '', 't', st == 'print');
-                let ts = baseDim * 0.145 * titleScale;
-                F(S.tw, ts, tfGroup, 't');
-                let titleLines = tt ? wrap(tt, mw) : [];
-                const maxTitleH = Math.max(H * 0.32, H * 0.30 * Math.max(1, titleScale * 1.35));
-                while ((titleLines.length * ts * titleStepMult > maxTitleH || titleLines.some(l => c.measureText(l).width > mw * 1.04)) && ts > 16) {
-                    ts *= 0.95;
+                    // 1. Pre-calculate Title
+                    const tfGroup = groupFont('t', tf);
+                    const bfInfo = groupFont('i', bf);
+                    const tfCopy = groupFont('m', tf);
+                    const bfCopy = groupFont('m', bf);
+                    const titleStepMult = (S.lineHeight && S.lineHeight.t) || 0.98;
+                    let tt = applyCase(f.title || '', 't', st == 'print');
+                    let ts = baseDim * 0.145 * titleScale;
                     F(S.tw, ts, tfGroup, 't');
-                    titleLines = wrap(tt, mw);
-                }
-                let th = titleLines.length ? titleLines.length * ts * titleStepMult : 0;
+                    let titleLines = tt ? wrap(tt, mw) : [];
+                    const maxTitleH = Math.max(H * 0.32, H * 0.30 * Math.max(1, titleScale * 1.35));
+                    while ((titleLines.length * ts * titleStepMult > maxTitleH || titleLines.some(l => c.measureText(l).width > mw * 1.04)) && ts > 16) {
+                        ts *= 0.95;
+                        F(S.tw, ts, tfGroup, 't');
+                        titleLines = wrap(tt, mw);
+                    }
+                    let th = titleLines.length ? titleLines.length * ts * titleStepMult : 0;
 
-                // 2. Pre-calculate Info block
-                const toRomanYear = str => String(str || '').replace(/\b(19\d\d|20\d\d)\b/g, yr => {
-                    let n = parseInt(yr, 10);
-                    const vals = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
-                    let res = '';
-                    for (const [v, sym] of vals) { while (n >= v) { res += sym; n -= v; } }
-                    return res;
-                });
-                const dateDisplay = st == 'editorial' ? toRomanYear(f.date) : f.date;
-                const infoList = [
-                    ['When', [dateDisplay, f.time].filter(Boolean).join(' · ')],
-                    ['Where', [f.venue, f.addr].filter(Boolean).join('\n')],
-                    ['Host', f.host]
-                ].filter(([_, v]) => Boolean(v));
+                    // 2. Pre-calculate Info block
+                    const toRomanYear = str => String(str || '').replace(/\b(19\d\d|20\d\d)\b/g, yr => {
+                        let n = parseInt(yr, 10);
+                        const vals = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+                        let res = '';
+                        for (const [v, sym] of vals) { while (n >= v) { res += sym; n -= v; } }
+                        return res;
+                    });
+                    const dateDisplay = st == 'editorial' ? toRomanYear(f.date) : f.date;
+                    const infoList = [
+                        ['When', [dateDisplay, f.time].filter(Boolean).join(' · ')],
+                        ['Where', [f.venue, f.addr].filter(Boolean).join('\n')],
+                        ['Host', f.host]
+                    ].filter(([_, v]) => Boolean(v));
 
-                let infoScale = bodyScale * (S.is || 1);
-                let detailsScale = bodyScale * (S.ms || 1);
-                const infoLhMult = (S.lineHeight && S.lineHeight.i) ? (S.lineHeight.i / (48 / 38)) : 1;
-                let infoHeaderAdv = Math.max(12, baseDim * 0.034 * infoScale);
-                let infoLineAdv = Math.max(16, baseDim * 0.048 * infoScale * infoLhMult);
-                let infoItemGap = Math.max(6, baseDim * 0.015 * infoScale);
-                let ih = 0;
-                const measuredInfo = [];
-                F(S.bw, Math.max(14, baseDim * 0.038 * infoScale), bfInfo, 'i');
-                for (const [l, v] of infoList) {
-                    const lines = wrap(applyCase(v, 'i', false), mw);
-                    measuredInfo.push({ label: l, valLines: lines });
-                    ih += infoHeaderAdv + lines.length * infoLineAdv + infoItemGap;
-                }
+                    let infoScale = bodyScale * (S.is || 1);
+                    let detailsScale = bodyScale * (S.ms || 1);
+                    const infoLhMult = (S.lineHeight && S.lineHeight.i) ? (S.lineHeight.i / (48 / 38)) : 1;
+                    let infoHeaderAdv = Math.max(12, baseDim * 0.034 * infoScale);
+                    let infoLineAdv = Math.max(16, baseDim * 0.048 * infoScale * infoLhMult);
+                    let infoItemGap = Math.max(6, baseDim * 0.015 * infoScale);
+                    let ih = 0;
+                    const measuredInfo = [];
+                    F(S.bw, Math.max(14, baseDim * 0.038 * infoScale), bfInfo, 'i');
+                    for (const [l, v] of infoList) {
+                        const lines = wrap(applyCase(v, 'i', false), mw);
+                        measuredInfo.push({ label: l, valLines: lines });
+                        ih += infoHeaderAdv + lines.length * infoLineAdv + infoItemGap;
+                    }
 
-                // 3. Pre-calculate Copy / Details block
-                const copyLhMult = (S.lineHeight && S.lineHeight.m) || 1.30;
-                const copyList = [];
-                if (f.sell) copyList.push({ t: applyCase(f.sell, 'm', false), sz: Math.max(14, baseDim * 0.042 * detailsScale), w: S.bw, fam: tfCopy, col: a });
-                if (f.details) copyList.push({ t: applyCase(f.details.split('\n').filter(Boolean).map(x => '— ' + x).join('\n'), 'm', false), sz: Math.max(12, baseDim * 0.034 * detailsScale), w: S.bw, fam: bfCopy, col: a });
-                if (f.perks) copyList.push({ t: applyCase(f.perks, 'm', false), sz: Math.max(12, baseDim * 0.034 * detailsScale), w: S.bw, fam: bfCopy, col: a });
-                if (f.hidden) copyList.push({ t: applyCase(f.hidden, 'm', false), sz: Math.max(11, baseDim * 0.028 * detailsScale), w: 400, fam: bfCopy, col: a });
-                if (f.rsvp) copyList.push({ t: applyCase('Next: ' + f.rsvp, 'm', false), sz: Math.max(13, baseDim * 0.035 * detailsScale), w: 700, fam: bfCopy, col: b });
+                    // 3. Pre-calculate Copy / Details block
+                    const copyLhMult = (S.lineHeight && S.lineHeight.m) || 1.30;
+                    const copyList = [];
+                    if (f.sell) copyList.push({ t: applyCase(f.sell, 'm', false), sz: Math.max(14, baseDim * 0.042 * detailsScale), w: S.bw, fam: tfCopy, col: a });
+                    if (f.details) copyList.push({ t: applyCase(f.details.split('\n').filter(Boolean).map(x => '— ' + x).join('\n'), 'm', false), sz: Math.max(12, baseDim * 0.034 * detailsScale), w: S.bw, fam: bfCopy, col: a });
+                    if (f.perks) copyList.push({ t: applyCase(f.perks, 'm', false), sz: Math.max(12, baseDim * 0.034 * detailsScale), w: S.bw, fam: bfCopy, col: a });
+                    if (f.hidden) copyList.push({ t: applyCase(f.hidden, 'm', false), sz: Math.max(11, baseDim * 0.028 * detailsScale), w: 400, fam: bfCopy, col: a });
+                    if (f.rsvp) copyList.push({ t: applyCase('Next: ' + f.rsvp, 'm', false), sz: Math.max(13, baseDim * 0.035 * detailsScale), w: 700, fam: bfCopy, col: b });
 
-                let mh = 0;
-                for (const item of copyList) {
-                    F(item.w, item.sz, item.fam, 'm');
-                    item.lines = wrap(item.t, mw);
-                    item.stepH = item.sz * copyLhMult;
-                    item.padH = item.sz * 0.30;
-                    mh += item.lines.length * item.stepH + item.padH;
-                }
-
-                // 4. Dynamic Auto-Fit Calculation
-                const safeTopMin = S.safe ? (H * 0.105 + 12) : 0;
-                const safeBotMin = S.safe ? (H * 0.125 + 12) : 0;
-                const topMargin = Math.max(20, H * (st == 'editorial' ? 0.085 : 0.052) * marginMult, safeTopMin);
-                const botMargin = Math.max(20, H * (st == 'editorial' ? 0.085 : 0.052) * marginMult, safeBotMin);
-                const availH = H - topMargin - botMargin;
-                let totH = th + ih + mh;
-
-                if (totH + 16 > availH) {
-                    const fitRatio = Math.max(0.65, (availH - 16) / totH);
-                    bodyScale *= fitRatio;
-                    infoScale *= fitRatio;
-                    detailsScale *= fitRatio;
-                    titleScale *= fitRatio;
-                    ts *= fitRatio;
-                    th *= fitRatio;
-                    ih *= fitRatio;
-                    infoHeaderAdv *= fitRatio;
-                    infoLineAdv *= fitRatio;
-                    infoItemGap *= fitRatio;
-                    mh = 0;
+                    let mh = 0;
                     for (const item of copyList) {
-                        item.sz *= fitRatio;
                         F(item.w, item.sz, item.fam, 'm');
                         item.lines = wrap(item.t, mw);
                         item.stepH = item.sz * copyLhMult;
                         item.padH = item.sz * 0.30;
                         mh += item.lines.length * item.stepH + item.padH;
                     }
-                    totH = th + ih + mh;
-                }
 
-                lastDrawStats.titleSize = tt ? ts : 0;
-                lastDrawStats.bodyMaxSize = Math.max(
-                    Math.max(9, baseDim * 0.035 * infoScale),
-                    ...copyList.map(it => it.sz)
-                );
+                    // 4. Dynamic Auto-Fit Calculation
+                    const safeTopMin = S.safe ? (H * 0.105 + 12) : 0;
+                    const safeBotMin = S.safe ? (H * 0.125 + 12) : 0;
+                    const topMargin = Math.max(20, H * (st == 'editorial' ? 0.085 : 0.052) * marginMult, safeTopMin);
+                    const botMargin = Math.max(20, H * (st == 'editorial' ? 0.085 : 0.052) * marginMult, safeBotMin);
+                    const availH = H - topMargin - botMargin;
+                    let totH = th + ih + mh;
 
-                const remainingSpace = Math.max(0, availH - totH);
-                const baseBlockGap = Math.max(6, (remainingSpace / 2.6) * gapScale);
+                    if (totH + 16 > availH) {
+                        const fitRatio = Math.max(0.65, (availH - 16) / totH);
+                        bodyScale *= fitRatio;
+                        infoScale *= fitRatio;
+                        detailsScale *= fitRatio;
+                        titleScale *= fitRatio;
+                        ts *= fitRatio;
+                        th *= fitRatio;
+                        ih *= fitRatio;
+                        infoHeaderAdv *= fitRatio;
+                        infoLineAdv *= fitRatio;
+                        infoItemGap *= fitRatio;
+                        mh = 0;
+                        for (const item of copyList) {
+                            item.sz *= fitRatio;
+                            F(item.w, item.sz, item.fam, 'm');
+                            item.lines = wrap(item.t, mw);
+                            item.stepH = item.sz * copyLhMult;
+                            item.padH = item.sz * 0.30;
+                            mh += item.lines.length * item.stepH + item.padH;
+                        }
+                        totH = th + ih + mh;
+                    }
 
-                if (S.lay === 1) {
-                    baseY.i = topMargin + (remainingSpace - baseBlockGap * 2) * 0.20;
-                    baseY.t = baseY.i + ih + baseBlockGap;
-                    baseY.m = baseY.t + th + baseBlockGap;
-                } else {
-                    baseY.t = topMargin + (remainingSpace - baseBlockGap * 2) * 0.20;
-                    baseY.i = baseY.t + th + baseBlockGap;
-                    baseY.m = baseY.i + ih + baseBlockGap;
-                }
+                    lastDrawStats.titleSize = tt ? ts : 0;
+                    lastDrawStats.bodyMaxSize = Math.max(
+                        Math.max(9, baseDim * 0.035 * infoScale),
+                        ...copyList.map(it => it.sz)
+                    );
 
-                // Render Title block (t)
-                blk('t', () => {
-                    F(S.tw, ts, tfGroup, 't');
-                    titleLines.forEach((l, i) => {
-                        const ly = i * ts * titleStepMult;
-                        if (st == 'clip') {
-                            c.fillStyle = b;
-                            drawTextLS(l, 3, ly + 3, 't');
-                        } else if (st == 'midcentury') {
-                            c.save();
-                            c.translate(2, -2);
-                            c.globalAlpha = 0.35;
-                            c.fillStyle = b;
-                            drawTextLS(l, 0, ly, 't');
-                            c.restore();
-                        } else if (st == 'rave95') {
-                            // Single effect: warped perspective skew
-                            c.save();
-                            c.transform(1, -0.04, -0.14, 1, 0, 0);
+                    const remainingSpace = Math.max(0, availH - totH);
+                    const baseBlockGap = Math.max(6, (remainingSpace / 2.6) * gapScale);
+
+                    if (S.lay === 1) {
+                        baseY.i = topMargin + (remainingSpace - baseBlockGap * 2) * 0.20;
+                        baseY.t = baseY.i + ih + baseBlockGap;
+                        baseY.m = baseY.t + th + baseBlockGap;
+                    } else {
+                        baseY.t = topMargin + (remainingSpace - baseBlockGap * 2) * 0.20;
+                        baseY.i = baseY.t + th + baseBlockGap;
+                        baseY.m = baseY.i + ih + baseBlockGap;
+                    }
+
+                    // Render Title block (t)
+                    blk('t', () => {
+                        F(S.tw, ts, tfGroup, 't');
+                        titleLines.forEach((l, i) => {
+                            const ly = i * ts * titleStepMult;
+                            if (st == 'clip') {
+                                c.fillStyle = b;
+                                drawTextLS(l, 3, ly + 3, 't');
+                            } else if (st == 'midcentury') {
+                                c.save();
+                                c.translate(2, -2);
+                                c.globalAlpha = 0.35;
+                                c.fillStyle = b;
+                                drawTextLS(l, 0, ly, 't');
+                                c.restore();
+                            } else if (st == 'rave95') {
+                                // Single effect: warped perspective skew anchored at line y
+                                c.save();
+                                c.translate(0, ly);
+                                c.transform(1, -0.04, -0.14, 1, 0, 0);
+                                c.fillStyle = a;
+                                drawTextLS(l, 0, 0, 't');
+                                c.restore();
+                                return;
+                            }
                             c.fillStyle = a;
                             drawTextLS(l, 0, ly, 't');
+                        });
+                        if (st == 'photocopy' && titleLines.length) {
+                            // Rough toner-bite & hand-painted underline
+                            c.save();
+                            c.fillStyle = pa;
+                            const padX = c.textAlign === 'center' ? -mw * 0.35 : (c.textAlign === 'right' ? -mw * 0.7 : 0);
+                            for (let k2 = 0; k2 < 24; k2++) {
+                                c.fillRect(padX + r() * mw * 0.7, r() * th, 1 + r() * 2.5, 1 + r() * 2);
+                            }
+                            c.fillStyle = b;
+                            c.globalAlpha = 0.75;
+                            const ulW = Math.min(mw * 0.75, Math.max(...titleLines.map(l => c.measureText(l).width)));
+                            const ulX = c.textAlign === 'center' ? -ulW / 2 : (c.textAlign === 'right' ? -ulW : 0);
+                            c.fillRect(ulX, th + 2, ulW, 3);
                             c.restore();
-                            return;
                         }
-                        c.fillStyle = a;
-                        drawTextLS(l, 0, ly, 't');
-                    });
-                    if (st == 'photocopy' && titleLines.length) {
-                        // Rough toner-bite & hand-painted underline
-                        c.save();
-                        c.fillStyle = pa;
-                        const padX = c.textAlign === 'center' ? -mw * 0.35 : (c.textAlign === 'right' ? -mw * 0.7 : 0);
-                        for (let k2 = 0; k2 < 24; k2++) {
-                            c.fillRect(padX + r() * mw * 0.7, r() * th, 1 + r() * 2.5, 1 + r() * 2);
+                        if (st == 'editorial' && titleLines.length) {
+                            c.save();
+                            c.strokeStyle = b;
+                            c.globalAlpha = 0.55;
+                            c.lineWidth = 0.75;
+                            const ruleW = Math.min(mw, 120);
+                            const rx = c.textAlign === 'center' ? -ruleW / 2 : (c.textAlign === 'right' ? -ruleW : 0);
+                            c.beginPath();
+                            c.moveTo(rx, th + 8);
+                            c.lineTo(rx + ruleW, th + 8);
+                            c.stroke();
+                            c.restore();
                         }
-                        c.fillStyle = b;
-                        c.globalAlpha = 0.75;
-                        const ulW = Math.min(mw * 0.75, Math.max(...titleLines.map(l => c.measureText(l).width)));
-                        const ulX = c.textAlign === 'center' ? -ulW / 2 : (c.textAlign === 'right' ? -ulW : 0);
-                        c.fillRect(ulX, th + 2, ulW, 3);
-                        c.restore();
-                    }
-                    if (st == 'editorial' && titleLines.length) {
-                        c.save();
-                        c.strokeStyle = b;
-                        c.globalAlpha = 0.55;
-                        c.lineWidth = 0.75;
-                        const ruleW = Math.min(mw, 120);
-                        const rx = c.textAlign === 'center' ? -ruleW / 2 : (c.textAlign === 'right' ? -ruleW : 0);
-                        c.beginPath();
-                        c.moveTo(rx, th + 8);
-                        c.lineTo(rx + ruleW, th + 8);
-                        c.stroke();
-                        c.restore();
-                    }
-                    if (st == 'bauhaus' && titleLines.length) {
-                        c.save();
-                        c.fillStyle = a;
-                        const ruleW = Math.min(mw, 180);
-                        const rx = c.textAlign === 'center' ? -ruleW / 2 : (c.textAlign === 'right' ? -ruleW : 0);
-                        c.fillRect(rx, th + 6, ruleW, 4);
-                        c.restore();
-                    }
-                    return th;
-                }, undefined, undefined, undefined, th);
+                        if (st == 'bauhaus' && titleLines.length) {
+                            c.save();
+                            c.fillStyle = a;
+                            const ruleW = Math.min(mw, 180);
+                            const rx = c.textAlign === 'center' ? -ruleW / 2 : (c.textAlign === 'right' ? -ruleW : 0);
+                            c.fillRect(rx, th + 6, ruleW, 4);
+                            c.restore();
+                        }
+                        return th;
+                    }, undefined, undefined, undefined, th);
 
-                // Render Info block (i)
-                blk('i', () => {
-                    if (st == 'midcentury' && ih > 0) {
-                        // Curved rounded rectangular copy pod
-                        c.save();
-                        const podPad = 12;
-                        const podX = c.textAlign === 'center' ? -mw / 2 : (c.textAlign === 'right' ? -mw : 0);
-                        c.fillStyle = b;
-                        c.globalAlpha = 0.08;
-                        c.beginPath();
-                        if (c.roundRect) c.roundRect(podX - podPad, -podPad * 0.6, mw + podPad * 2, ih + podPad * 0.8, 14);
-                        else c.rect(podX - podPad, -podPad * 0.6, mw + podPad * 2, ih + podPad * 0.8);
-                        c.fill();
-                        c.strokeStyle = a;
-                        c.globalAlpha = 0.35;
-                        c.lineWidth = 1.5;
-                        c.stroke();
-                        c.restore();
-                    }
-                    let y = 0;
-                    measuredInfo.forEach(({ label, valLines }) => {
-                        F(700, Math.max(9, baseDim * 0.023 * infoScale), bfInfo, 'i');
-                        if (st == 'editorial' && !(S.letterSpacing && S.letterSpacing.i) && 'letterSpacing' in c) {
-                            c.letterSpacing = '2px';
+                    // Render Info block (i)
+                    blk('i', () => {
+                        if (st == 'midcentury' && ih > 0) {
+                            // Curved rounded rectangular copy pod
+                            c.save();
+                            const podPad = 12;
+                            const podX = c.textAlign === 'center' ? -mw / 2 : (c.textAlign === 'right' ? -mw : 0);
+                            c.fillStyle = b;
+                            c.globalAlpha = 0.08;
+                            c.beginPath();
+                            if (c.roundRect) c.roundRect(podX - podPad, -podPad * 0.6, mw + podPad * 2, ih + podPad * 0.8, 14);
+                            else c.rect(podX - podPad, -podPad * 0.6, mw + podPad * 2, ih + podPad * 0.8);
+                            c.fill();
+                            c.strokeStyle = a;
+                            c.globalAlpha = 0.35;
+                            c.lineWidth = 1.5;
+                            c.stroke();
+                            c.restore();
                         }
-                        c.fillStyle = b;
-                        drawTextLS(applyCase(label, 'i', true), 0, y, 'i');
-                        y += infoHeaderAdv;
-                        F(S.bw, Math.max(9, baseDim * 0.035 * infoScale), bfInfo, 'i');
-                        c.fillStyle = a;
-                        valLines.forEach(t => {
-                            drawTextLS(t, 0, y, 'i');
-                            y += infoLineAdv;
+                        let y = 0;
+                        measuredInfo.forEach(({ label, valLines }) => {
+                            F(700, Math.max(9, baseDim * 0.023 * infoScale), bfInfo, 'i');
+                            if (st == 'editorial' && !(S.letterSpacing && S.letterSpacing.i) && 'letterSpacing' in c) {
+                                c.letterSpacing = '2px';
+                            }
+                            c.fillStyle = b;
+                            drawTextLS(applyCase(label, 'i', true), 0, y, 'i');
+                            y += infoHeaderAdv;
+                            F(S.bw, Math.max(9, baseDim * 0.035 * infoScale), bfInfo, 'i');
+                            c.fillStyle = a;
+                            valLines.forEach(t => {
+                                drawTextLS(t, 0, y, 'i');
+                                y += infoLineAdv;
+                            });
+                            y += infoItemGap;
                         });
-                        y += infoItemGap;
-                    });
-                    return ih;
-                }, undefined, undefined, undefined, ih);
+                        return ih;
+                    }, undefined, undefined, undefined, ih);
 
-                // Render Main details block (m)
-                blk('m', () => {
-                    if (st == 'rave95' && mh > 0) {
-                        c.save();
-                        const boxX = c.textAlign === 'center' ? -mw / 2 : (c.textAlign === 'right' ? -mw : 0);
-                        c.strokeStyle = b;
-                        c.lineWidth = 1.5;
-                        c.strokeRect(boxX - 8, -8, mw + 16, mh + 12);
-                        c.restore();
-                    }
-                    let y = 0;
-                    copyList.forEach(it => {
-                        F(it.w, Math.max(9, it.sz), it.fam, 'm');
-                        c.fillStyle = it.col;
-                        it.lines.forEach(l => {
-                            drawTextLS(l, 0, y, 'm');
-                            y += it.stepH;
+                    // Render Main details block (m)
+                    blk('m', () => {
+                        if (st == 'rave95' && mh > 0) {
+                            c.save();
+                            const boxX = c.textAlign === 'center' ? -mw / 2 : (c.textAlign === 'right' ? -mw : 0);
+                            c.strokeStyle = b;
+                            c.lineWidth = 1.5;
+                            c.strokeRect(boxX - 8, -8, mw + 16, mh + 12);
+                            c.restore();
+                        }
+                        let y = 0;
+                        copyList.forEach(it => {
+                            F(it.w, Math.max(9, it.sz), it.fam, 'm');
+                            c.fillStyle = it.col;
+                            it.lines.forEach(l => {
+                                drawTextLS(l, 0, y, 'm');
+                                y += it.stepH;
+                            });
+                            y += it.padH;
                         });
-                        y += it.padH;
-                    });
-                    return mh;
-                }, undefined, undefined, undefined, mh);
+                        return mh;
+                    }, undefined, undefined, undefined, mh);
                 }
             }
 
@@ -7987,6 +8378,16 @@
         if ($('#fmt-select')) {
             $('#fmt-select').onchange = () => selectFormat($('#fmt-select').value);
         }
+        function stepFormat(delta) {
+            const sel = $('#fmt-select');
+            if (!sel || !sel.options.length) return;
+            const len = sel.options.length;
+            const curIdx = Math.max(0, sel.selectedIndex);
+            const nextIdx = (curIdx + delta + len) % len;
+            selectFormat(sel.options[nextIdx].value);
+        }
+        if ($('#fmt-prev')) $('#fmt-prev').onclick = () => stepFormat(-1);
+        if ($('#fmt-next')) $('#fmt-next').onclick = () => stepFormat(1);
         if ($('#cine-variant')) {
             $('#cine-variant').onchange = () => { S.cineVariant = $('#cine-variant').value; render(); sv(); push(); };
         }
