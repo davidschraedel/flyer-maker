@@ -1593,7 +1593,15 @@
             ['#ede0d4', '#3d2b1f', '#7f5539'], // 12 Espresso Chic (Oat milk, Dark roast, Warm bronze)
             ['#d8f3dc', '#081c15', '#40916c'], // 13 Forest Canopy (Mint green, Midnight pine, Emerald)
             ['#ffeaee', '#3d0c24', '#ff0054'], // 14 Acid Berry (Blush rose, Deep plum, Electric cerise)
-            ['#f4f1de', '#3d405b', '#c45334']  // 15 Sunbaked Desert (Adobe cream, Slate indigo, Terracotta clay)
+            ['#f4f1de', '#3d405b', '#c45334'], // 15 Sunbaked Desert (Adobe cream, Slate indigo, Terracotta clay)
+            ['#f4f2ed', '#222629', '#3b6fd8'], // 16 Studio Cobalt (Warm paper, Soft charcoal, Cobalt blue)
+            ['#f3f1eb', '#232c28', '#5f7d6e'], // 17 Sage & Stone (Parchment, Deep pine, Muted sage)
+            ['#f2f0ec', '#2c2a29', '#8c7a6b'], // 18 Warm Taupe (Linen, Espresso charcoal, Soft taupe)
+            ['#eef1f4', '#1f2937', '#64748b'], // 19 Fog & Slate (Cool mist, Dark slate, Steel gray)
+            ['#f7f3eb', '#2b2520', '#b08968'], // 20 Birch & Clay (Oat paper, Umber, Soft clay)
+            ['#f5eff2', '#2d2329', '#8e5b73'], // 21 Dusty Rose (Soft blush, Plum ink, Muted mauve)
+            ['#eff2ee', '#222823', '#6b705c'], // 22 Olive Paper (Soft sage mist, Charcoal moss, Muted olive)
+            ['#26282e', '#d8dce3', '#7aa2f0']  // 23 Mid-Slate Print (Neutral charcoal, Soft silver, Calm cobalt)
         ];
 
         // Available textures
@@ -2251,40 +2259,40 @@
 
             let paper, ink1, ink2;
             if (isLightPaper) {
-                // Warm, cream, or soft tinted paper
+                // Warm, cream, or soft neutral paper
                 const paperHue = (baseHue + (Math.random() - 0.5) * 40 + 360) % 360;
-                const paperSat = 10 + ri(25);
-                const paperLight = 88 + ri(8);
+                const paperSat = 4 + ri(16);
+                const paperLight = 90 + ri(6);
                 paper = hslToHex(paperHue, paperSat, paperLight);
 
-                // Deep, crisp main ink (navy, charcoal, forest, dark wine)
+                // Deep, crisp main ink (charcoal, navy, forest, umber)
                 const ink1Hue = (baseHue + (Math.random() < 0.5 ? 0 : 180) + 360) % 360;
-                const ink1Sat = 30 + ri(60);
-                const ink1Light = 10 + ri(14);
+                const ink1Sat = 12 + ri(38);
+                const ink1Light = 12 + ri(12);
                 ink1 = hslToHex(ink1Hue, ink1Sat, ink1Light);
 
-                // Vibrant contrasting accent ink
+                // Soft-to-rich editorial accent ink (no harsh neon)
                 const ink2Hue = (ink1Hue + [120, 150, 180, 210][ri(4)] + 360) % 360;
-                const ink2Sat = 75 + ri(25);
-                const ink2Light = 42 + ri(18);
+                const ink2Sat = 32 + ri(34);
+                const ink2Light = 38 + ri(16);
                 ink2 = hslToHex(ink2Hue, ink2Sat, ink2Light);
             } else {
-                // Dark paper (black, dark navy, deep spruce)
+                // Soft dark paper (charcoal, dark navy, deep slate)
                 const paperHue = baseHue;
-                const paperSat = 15 + ri(30);
-                const paperLight = 8 + ri(8);
+                const paperSat = 6 + ri(18);
+                const paperLight = 12 + ri(8);
                 paper = hslToHex(paperHue, paperSat, paperLight);
 
-                // Bright crisp text
+                // Soft crisp text
                 const ink1Hue = (baseHue + 180) % 360;
-                const ink1Sat = 10 + ri(25);
-                const ink1Light = 90 + ri(8);
+                const ink1Sat = 6 + ri(16);
+                const ink1Light = 86 + ri(8);
                 ink1 = hslToHex(ink1Hue, ink1Sat, ink1Light);
 
-                // Radiant neon accent
+                // Muted, harmonious accent
                 const ink2Hue = (baseHue + [60, 120, 180][ri(3)]) % 360;
-                const ink2Sat = 85 + ri(15);
-                const ink2Light = 55 + ri(15);
+                const ink2Sat = 36 + ri(30);
+                const ink2Light = 58 + ri(14);
                 ink2 = hslToHex(ink2Hue, ink2Sat, ink2Light);
             }
 
