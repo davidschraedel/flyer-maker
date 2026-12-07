@@ -772,6 +772,47 @@
             margin-bottom: 2px;
         }
 
+        .date-input-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .date-input-row input[type="date"] {
+            width: 38px;
+            min-width: 38px;
+            padding: 6px 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .seed-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 6px 10px;
+            background: var(--bg);
+            border: 1.5px solid var(--fg);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: "Space Mono", monospace;
+        }
+
+        .seed-row input[type="number"] {
+            width: 78px;
+            padding: 3px 6px;
+            font-family: "Space Mono", monospace;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .seed-row .btn-micro {
+            margin-left: auto;
+        }
+
         .shuffle-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1034,7 +1075,7 @@
             <button class="m-tab" data-target="#sec-words">Words</button>
             <button class="m-tab" data-target="#sec-look">Look</button>
             <button class="m-tab" data-target="#sec-pos">Position</button>
-            <button class="m-tab" data-target="#sec-photo">Photo</button>
+            <button class="m-tab" data-target="#sec-photo">Photo &amp; QR</button>
             <button class="m-tab" data-target="#sec-actions">Export &amp; Recipes</button>
         </nav>
 
@@ -1082,6 +1123,7 @@
                             <option value="square">Square 1:1</option>
                             <option value="story">Story 9:16</option>
                             <option value="letter">Print: Letter</option>
+                            <option value="fiveSeven">Print: 5×7"</option>
                         </select></label>
                     <div class="color-row">
                         <label>Paper<input type="color" id="c0"></label>
@@ -1107,6 +1149,11 @@
                         <div class="shuffle-item"><span>Scatter &amp; tilt</span><i data-d="jit"></i></div>
                         <div class="shuffle-item"><span>Background decor</span><i data-d="bg"></i></div>
                     </div>
+                    <div class="seed-row" title="Reproducible seed for background decorations">
+                        <span>#seed:</span>
+                        <input type="number" id="seed-input" min="1" max="999999" step="1" aria-label="Decoration seed">
+                        <button type="button" class="btn-micro" id="seed-copy" title="Copy seed">Copy</button>
+                    </div>
                 </details>
 
                 <!-- Dedicated Position & Spacing Controls -->
@@ -1119,6 +1166,7 @@
                         <button type="button" class="target-tab" data-target="i">Event Info</button>
                         <button type="button" class="target-tab" data-target="m">Details</button>
                         <button type="button" class="target-tab" data-target="p">Photo</button>
+                        <button type="button" class="target-tab" data-target="q">QR</button>
                     </div>
 
                     <!-- Hidden select for programmatic sync -->
@@ -1128,6 +1176,7 @@
                         <option value="i">Event Info</option>
                         <option value="m">Details</option>
                         <option value="p">Photo</option>
+                        <option value="q">QR Code</option>
                     </select>
 
                     <!-- Active Item Header & Alignment Group -->
@@ -1244,7 +1293,7 @@
                 </details>
 
                 <details id="sec-photo">
-                    <summary>Photo</summary>
+                    <summary>Photo &amp; QR</summary>
                     <div class="bar" style="margin-top: 6px;">
                         <label class="btn">Upload photo<input type="file" id="ph" accept="image/*" hidden></label>
                         <button id="rm">Remove</button>
@@ -1260,6 +1309,21 @@
                                 Cutout</button>
                         </div>
                     </div>
+                    <hr style="border:none;border-top:1.5px dashed var(--fg);opacity:0.25;margin:14px 0;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-size:13px;font-weight:700;">QR Code</span>
+                        <label style="margin:0;display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+                            <input type="checkbox" id="qr-show"> Show on flyer
+                        </label>
+                    </div>
+                    <label style="margin-top:4px;">Generate from URL or handle
+                        <input type="text" id="qr-text" placeholder="https://... or @venmo-handle">
+                    </label>
+                    <div class="bar" style="margin-top: 6px;">
+                        <label class="btn">Upload QR image<input type="file" id="qr-file" accept="image/png,image/svg+xml,image/jpeg,image/*" hidden></label>
+                        <button type="button" id="qr-rm">Clear QR</button>
+                    </div>
+                    <label>QR size<input type="range" id="qs" min=".4" max="2.2" step=".05" value="1"></label>
                 </details>
 
                 <!-- Export & Recipe Actions placed at bottom of controls -->
@@ -1269,9 +1333,10 @@
                     <div class="action-subgroup">
                         <span class="action-sublabel">Export Image</span>
                         <div class="bar">
-                            <button data-x="1080" class="btn btn-primary">Export 1080 px</button>
-                            <button data-x="1600" class="btn btn-primary">Export 1600 px</button>
-                            <button data-x="2550" class="btn btn-primary">Export print 300 dpi</button>
+                            <button data-x="1080" id="ex-1080" class="btn btn-primary">Export 1080 px</button>
+                            <button data-x="1600" id="ex-1600" class="btn btn-primary">Export 1600 px</button>
+                            <button data-x="print" id="ex-print" class="btn btn-primary">Export print 300 dpi</button>
+                            <button id="ex-bw" class="btn">Export 1-Ink B&amp;W PNG</button>
                         </div>
                     </div>
 
@@ -1299,6 +1364,10 @@
                         <label
                             style="margin:0;display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
                             <input type="checkbox" id="safe"> Story safe zones
+                        </label>
+                        <label
+                            style="margin:0;display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+                            <input type="checkbox" id="one-ink"> 1-Ink B&amp;W Preview
                         </label>
                     </div>
                     <ul id="warn"></ul>
@@ -1364,8 +1433,41 @@
             poster: [800, 1000],
             square: [800, 800],
             story: [540, 960],
-            letter: [680, 880]
+            letter: [680, 880],
+            fiveSeven: [750, 1050]
         };
+
+        function getPrintWidth(asp) {
+            if (asp === 'letter') return 2550;
+            if (asp === 'fiveSeven') return 1500;
+            if (asp === 'poster' || asp === 'square') return 2400;
+            return 1080;
+        }
+
+        function updateExportButtons() {
+            const [W, H] = ASP[S.asp] || ASP.poster;
+            const b1080 = $('#ex-1080');
+            const b1600 = $('#ex-1600');
+            const bPrint = $('#ex-print');
+            if (b1080) {
+                const h1080 = Math.round(1080 * H / W);
+                b1080.textContent = S.asp === 'story' ? `Export 1080×${h1080}` : 'Export 1080 px';
+            }
+            if (b1600) {
+                const h1600 = Math.round(1600 * H / W);
+                b1600.textContent = S.asp === 'story' ? `Export 1600×${h1600}` : 'Export 1600 px';
+            }
+            if (bPrint) {
+                if (S.asp === 'story') {
+                    bPrint.style.display = 'none';
+                } else {
+                    bPrint.style.display = '';
+                    const pw = getPrintWidth(S.asp);
+                    const ph = Math.round(pw * H / W);
+                    bPrint.textContent = `Export 300 dpi (${pw}×${ph})`;
+                }
+            }
+        }
 
         // Layout templates with adjusted default anchors so copy has plenty of room to fit
         const LAY = [
@@ -1799,8 +1901,8 @@
             ['rsvp', 'Next step: RSVP, how to enter']
         ];
 
-        const Z = () => ({ t: [0, 0], i: [0, 0], m: [0, 0], p: [0, 0] });
-        const J = () => ({ t: 0, i: 0, m: 0, p: 0 });
+        const Z = () => ({ t: [0, 0], i: [0, 0], m: [0, 0], p: [0, 0], q: [0, 0] });
+        const J = () => ({ t: 0, i: 0, m: 0, p: 0, q: 0 });
         const AL = () => ({ t: null, i: null, m: null });
 
         let S = {
@@ -1822,11 +1924,13 @@
             al: AL(),
             ps: 1,
             photoBlend: 'ink',
+            qr: { show: false, x: 0, y: 0, s: 1, text: '' },
+            oneInk: false,
             safe: 0,
             f: { ...EX[0] }
         };
 
-        let PH = {}, hist = [], hi = -1, FL = {}, B = [];
+        let PH = {}, QR = { src: '', img: null }, hist = [], hi = -1, FL = {}, B = [];
         let activeTarget = null;
         let currentNudgeStep = 4;
 
@@ -1839,7 +1943,11 @@
                 if (S.gap === undefined) S.gap = 1;
                 if (!S.al) S.al = AL();
                 if (!S.pos) S.pos = Z();
+                if (!S.pos.q) S.pos.q = [0, 0];
                 if (!S.jit) S.jit = J();
+                if (S.jit.q === undefined) S.jit.q = 0;
+                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                if (S.oneInk === undefined) S.oneInk = false;
             }
         } catch (e) { }
 
@@ -1952,7 +2060,230 @@
             return [paper, ink1, ink2];
         }
 
-        function draw(c, W, H, k, pv) {
+        /* Inlined QR Code Byte-Mode Matrix Generator (MIT License)
+           Supports Versions 1-10, Error Correction Level M, zero external dependencies. */
+        const QRGen = (() => {
+            const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+            for (let i = 0, x = 1; i < 255; i++) {
+                EXP[i] = x; EXP[i + 255] = x; LOG[x] = i;
+                x = (x << 1) ^ (x & 128 ? 0x11d : 0);
+            }
+            const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+            const rsPoly = n => {
+                let p = [1];
+                for (let i = 0; i < n; i++) {
+                    const q = [1, EXP[i]], r = new Array(p.length + 1).fill(0);
+                    for (let j = 0; j < p.length; j++) {
+                        r[j] ^= mul(p[j], q[0]);
+                        r[j + 1] ^= mul(p[j], q[1]);
+                    }
+                    p = r;
+                }
+                return p;
+            };
+            const rsEncode = (data, ecLen) => {
+                const gen = rsPoly(ecLen), res = new Uint8Array(data.length + ecLen);
+                res.set(data);
+                for (let i = 0; i < data.length; i++) {
+                    const coef = res[i];
+                    if (coef) for (let j = 0; j < gen.length; j++) res[i + j] ^= mul(gen[j], coef);
+                }
+                return res.slice(data.length);
+            };
+            // [version, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data] for EC Level M
+            const VER = [
+                null,
+                [1, 10, 1, 16, 0, 0], [2, 16, 1, 28, 0, 0], [3, 26, 1, 44, 0, 0],
+                [4, 18, 2, 32, 0, 0], [5, 24, 2, 43, 0, 0], [6, 16, 4, 27, 0, 0],
+                [7, 18, 4, 31, 0, 0], [8, 22, 2, 38, 2, 39], [9, 22, 3, 36, 2, 37],
+                [10, 26, 4, 43, 1, 44]
+            ];
+            const ALIGN = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+            const bch = (val, poly, shift) => {
+                let d = val << shift;
+                while ((d.toString(2).length) >= poly.toString(2).length) {
+                    d ^= poly << (d.toString(2).length - poly.toString(2).length);
+                }
+                return (val << shift) | d;
+            };
+            return function encode(text) {
+                const bytes = new TextEncoder().encode(text);
+                let v = 1;
+                while (v <= 10) {
+                    const [, , b1, d1, b2, d2] = VER[v];
+                    const capBits = (b1 * d1 + b2 * d2) * 8;
+                    const hdrBits = 4 + (v >= 10 ? 16 : 8);
+                    if (hdrBits + bytes.length * 8 <= capBits) break;
+                    v++;
+                }
+                if (v > 10) return null;
+                const [, ecLen, b1, d1, b2, d2] = VER[v];
+                const totalData = b1 * d1 + b2 * d2;
+                const bits = [];
+                const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+                pushBits(4, 4);
+                pushBits(bytes.length, v >= 10 ? 16 : 8);
+                for (const by of bytes) pushBits(by, 8);
+                for (let i = 0; i < 4 && bits.length < totalData * 8; i++) bits.push(0);
+                while (bits.length % 8) bits.push(0);
+                const data = new Uint8Array(totalData);
+                for (let i = 0; i < bits.length; i += 8) {
+                    let b = 0;
+                    for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+                    data[i >> 3] = b;
+                }
+                for (let i = bits.length >> 3, p = 0; i < totalData; i++, p++) data[i] = p & 1 ? 0x11 : 0xec;
+
+                const blocks = [], ecs = [];
+                let off = 0;
+                for (let i = 0; i < b1; i++) { const sl = data.slice(off, off + d1); blocks.push(sl); ecs.push(rsEncode(sl, ecLen)); off += d1; }
+                for (let i = 0; i < b2; i++) { const sl = data.slice(off, off + d2); blocks.push(sl); ecs.push(rsEncode(sl, ecLen)); off += d2; }
+
+                const codewords = [];
+                const maxD = Math.max(d1, d2);
+                for (let i = 0; i < maxD; i++) for (const bl of blocks) if (i < bl.length) codewords.push(bl[i]);
+                for (let i = 0; i < ecLen; i++) for (const ec of ecs) codewords.push(ec[i]);
+
+                const sz = v * 4 + 17;
+                const mod = Array.from({ length: sz }, () => new Int8Array(sz).fill(-1));
+                const fn = Array.from({ length: sz }, () => new Uint8Array(sz));
+                const setFn = (r, c, val) => { mod[r][c] = val; fn[r][c] = 1; };
+                const finder = (r0, c0) => {
+                    for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+                        const rr = r0 + r, cc = c0 + c;
+                        if (rr < 0 || rr >= sz || cc < 0 || cc >= sz) continue;
+                        const on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+                        setFn(rr, cc, on ? 1 : 0);
+                    }
+                };
+                finder(0, 0); finder(0, sz - 7); finder(sz - 7, 0);
+                const ap = ALIGN[v];
+                for (const r0 of ap) for (const c0 of ap) {
+                    if (fn[r0][c0]) continue;
+                    for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
+                        setFn(r0 + r, c0 + c, (Math.max(Math.abs(r), Math.abs(c)) === 2 || (r === 0 && c === 0)) ? 1 : 0);
+                    }
+                }
+                for (let i = 8; i < sz - 8; i++) {
+                    if (!fn[6][i]) setFn(6, i, i % 2 === 0 ? 1 : 0);
+                    if (!fn[i][6]) setFn(i, 6, i % 2 === 0 ? 1 : 0);
+                }
+                setFn(sz - 8, 8, 1);
+                for (let i = 0; i < 9; i++) {
+                    if (!fn[8][i]) setFn(8, i, 0);
+                    if (!fn[i][8]) setFn(i, 8, 0);
+                }
+                for (let i = 0; i < 8; i++) {
+                    if (!fn[8][sz - 1 - i]) setFn(8, sz - 1 - i, 0);
+                    if (!fn[sz - 1 - i][8]) setFn(sz - 1 - i, 8, 0);
+                }
+                if (v >= 7) {
+                    const vb = bch(v, 0x1f25, 12);
+                    for (let i = 0; i < 18; i++) {
+                        const bit = (vb >> i) & 1;
+                        const a = Math.floor(i / 3), b = i % 3;
+                        setFn(sz - 11 + b, a, bit);
+                        setFn(a, sz - 11 + b, bit);
+                    }
+                }
+                let bitIdx = 0, totalBits = codewords.length * 8;
+                for (let c = sz - 1; c > 0; c -= 2) {
+                    if (c === 6) c--;
+                    for (let i = 0; i < sz; i++) {
+                        const r = ((c + 1) & 2) ? i : sz - 1 - i;
+                        for (let dc = 0; dc < 2; dc++) {
+                            const cc = c - dc;
+                            if (!fn[r][cc]) {
+                                const bit = bitIdx < totalBits ? (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1 : 0;
+                                mod[r][cc] = bit;
+                                bitIdx++;
+                            }
+                        }
+                    }
+                }
+                const masks = [
+                    (r, c) => (r + c) % 2 === 0,
+                    (r, c) => r % 2 === 0,
+                    (r, c) => c % 3 === 0,
+                    (r, c) => (r + c) % 3 === 0,
+                    (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+                    (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+                    (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+                    (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+                ];
+                let bestPen = 1e9, bestGrid = null;
+                for (let m = 0; m < 8; m++) {
+                    const g = mod.map((row, r) => row.map((val, c) => fn[r][c] ? val : (val ^ (masks[m](r, c) ? 1 : 0))));
+                    const fb = bch((0b00 << 3) | m, 0x537, 10) ^ 0x5412;
+                    for (let i = 0; i < 15; i++) {
+                        const bit = (fb >> i) & 1;
+                        if (i < 6) g[i][8] = bit;
+                        else if (i < 8) g[i + 1][8] = bit;
+                        else g[sz - 15 + i][8] = bit;
+                        if (i < 8) g[8][sz - 1 - i] = bit;
+                        else if (i < 9) g[8][15 - i] = bit;
+                        else g[8][14 - i] = bit;
+                    }
+                    let pen = 0;
+                    for (let r = 0; r < sz; r++) {
+                        let run = 1;
+                        for (let c = 1; c < sz; c++) {
+                            if (g[r][c] === g[r][c - 1]) { run++; if (run === 5) pen += 3; else if (run > 5) pen++; }
+                            else run = 1;
+                        }
+                    }
+                    for (let c = 0; c < sz; c++) {
+                        let run = 1;
+                        for (let r = 1; r < sz; r++) {
+                            if (g[r][c] === g[r - 1][c]) { run++; if (run === 5) pen += 3; else if (run > 5) pen++; }
+                            else run = 1;
+                        }
+                    }
+                    for (let r = 0; r < sz - 1; r++) for (let c = 0; c < sz - 1; c++) {
+                        const v0 = g[r][c];
+                        if (v0 === g[r][c + 1] && v0 === g[r + 1][c] && v0 === g[r + 1][c + 1]) pen += 3;
+                    }
+                    if (pen < bestPen) { bestPen = pen; bestGrid = g; }
+                }
+                return bestGrid;
+            };
+        })();
+
+        function qrMatrixToDataURL(grid) {
+            const n = grid.length, qz = 2, s = 8, dim = (n + qz * 2) * s;
+            const c = document.createElement('canvas');
+            c.width = c.height = dim;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, dim, dim);
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < n; r++) {
+                for (let col = 0; col < n; col++) {
+                    if (grid[r][col]) ctx.fillRect((col + qz) * s, (r + qz) * s, s, s);
+                }
+            }
+            return c.toDataURL('image/png');
+        }
+
+        function applyOneInkThreshold(c, pw, ph) {
+            const img = c.getImageData(0, 0, pw, ph);
+            const d = img.data;
+            const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+            for (let y = 0; y < ph; y++) {
+                const rowOff = (y & 3) * 4;
+                for (let x = 0; x < pw; x++) {
+                    const i = (y * pw + x) * 4;
+                    const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                    const t = ((bayer[rowOff + (x & 3)] + 0.5) / 16) * 255;
+                    const v = lum < 36 ? 0 : (lum > 224 ? 255 : (lum > t ? 255 : 0));
+                    d[i] = d[i + 1] = d[i + 2] = v;
+                    d[i + 3] = 255;
+                }
+            }
+            c.putImageData(img, 0, 0);
+        }
+
+        function draw(c, W, H, k, pv, forceOneInk) {
             c.setTransform(k, 0, 0, k, 0, 0);
             c.globalAlpha = 1;
             c.globalCompositeOperation = 'source-over';
@@ -3636,6 +3967,29 @@
                 c.globalCompositeOperation = 'source-over';
             }
 
+            // QR Code slot rendering (crisp nearest-neighbor pixels)
+            if (S.qr && S.qr.show && QR.img) {
+                const qs = Math.round(Math.min(W, H) * 0.16 * (S.qr.s || 1));
+                const qx = W - qs - W * 0.055 + (S.pos && S.pos.q ? S.pos.q[0] : 0);
+                const qy = H - qs - H * 0.055 + (S.pos && S.pos.q ? S.pos.q[1] : 0);
+                c.save();
+                c.translate(qx + qs / 2, qy + qs / 2);
+                c.rotate(((S.jit && S.jit.q) || 0) * PI / 180);
+                const pad = 4;
+                c.fillStyle = '#ffffff';
+                c.fillRect(-qs / 2 - pad, -qs / 2 - pad, qs + pad * 2, qs + pad * 2);
+                c.imageSmoothingEnabled = false;
+                c.drawImage(QR.img, -qs / 2, -qs / 2, qs, qs);
+                c.imageSmoothingEnabled = true;
+                c.restore();
+                bx.push({ k: 'q', x: qx, y: qy, w: qs, h: qs });
+            }
+
+            // 1-Ink B&W photocopy threshold + ordered dithering (applied before preview overlays)
+            if (forceOneInk || S.oneInk) {
+                applyOneInkThreshold(c, Math.round(W * k), Math.round(H * k));
+            }
+
             // Accurate, standard Story safe zones (Top ~10.5%, Bottom ~12.5%)
             if (pv && S.safe) {
                 const topH = H * 0.105;
@@ -3684,11 +4038,11 @@
 
                     // Badge at top-left
                     const formatNames = {
-                        freeform: { t: 'Title', i: 'Event Info', m: 'Details & Copy', p: 'Photo' },
-                        note: { t: 'Secret Header', i: 'When & Where', m: 'Message & RSVP', p: 'Snapshot' },
-                        museum: { t: 'Work & Artist', i: 'On View & Hours', m: 'Medium & Details', p: 'Artwork' },
-                        callsheet: { t: 'Production Header', i: 'Location & Basecamp', m: 'Crew & Wardrobe', p: 'Location Still' },
-                        classifieds: { t: 'Listing Headline', i: 'Time & Place', m: 'Terms & Disclaimers', p: 'Listing Image' }
+                        freeform: { t: 'Title', i: 'Event Info', m: 'Details & Copy', p: 'Photo', q: 'QR Code' },
+                        note: { t: 'Secret Header', i: 'When & Where', m: 'Message & RSVP', p: 'Snapshot', q: 'QR Code' },
+                        museum: { t: 'Work & Artist', i: 'On View & Hours', m: 'Medium & Details', p: 'Artwork', q: 'QR Code' },
+                        callsheet: { t: 'Production Header', i: 'Location & Basecamp', m: 'Crew & Wardrobe', p: 'Location Still', q: 'QR Code' },
+                        classifieds: { t: 'Listing Headline', i: 'Time & Place', m: 'Terms & Disclaimers', p: 'Listing Image', q: 'QR Code' }
                     };
                     const nameMap = formatNames[S.format || 'freeform'] || formatNames.freeform;
                     const label = '✦ ' + (nameMap[activeTarget] || activeTarget);
@@ -3712,8 +4066,14 @@
             const w = [], [pa, a, b] = S.pal;
             if (getContrast(a, pa) < 4.5) w.push('Main text on paper is low contrast (' + getContrast(a, pa).toFixed(1) + ':1).');
             if (getContrast(b, pa) < 3) w.push('Accent color is hard to read on paper.');
-            if (bx.some(x => x.k != 'p' && (x.y + x.h > H - 4 || x.y < 0))) {
+            if (bx.some(x => x.k != 'p' && x.k != 'q' && (x.y + x.h > H - 4 || x.y < 0))) {
                 w.push('Text extends beyond the canvas edge. <button type="button" class="btn btn-sm" id="btn-fix-fit" style="margin-left:8px;padding:2px 8px!important;min-height:22px!important;font-size:11px!important;background:var(--acc);color:#fff;">✨ Auto-Fit to Canvas</button>');
+            }
+            if (bx.some(x => x.k === 'q' && (x.x < 2 || x.y < 2 || x.x + x.w > W - 2 || x.y + x.h > H - 2))) {
+                w.push('QR code is close to or outside the canvas edge.');
+            }
+            if (S.qr && S.qr.show && QR.img && getContrast('#000000', pa) < 4.5) {
+                w.push('QR code ink contrast against paper is below 4.5:1 (white border applied for scannability).');
             }
             const all = Object.values(S.f).join(' ');
             if (/good vibes|great people|good times|fun hangs|you.?re invited to a/i.test(all)) w.push('Copy lint: say what happens instead of announcing the vibe.');
@@ -3773,11 +4133,11 @@
 
             // Update Active Item Title
             const formatTitles = {
-                freeform: { t: 'Title Placement', i: 'Event Info Placement', m: 'Details Placement', p: 'Photo Placement' },
-                note: { t: 'Secret Header Placement', i: 'When & Where Placement', m: 'Message & RSVP Placement', p: 'Snapshot Placement' },
-                museum: { t: 'Work & Artist Placement', i: 'On View & Hours Placement', m: 'Medium & Details Placement', p: 'Artwork Placement' },
-                callsheet: { t: 'Production Header Placement', i: 'Location & Basecamp Placement', m: 'Crew & Wardrobe Placement', p: 'Location Still Placement' },
-                classifieds: { t: 'Listing Headline Placement', i: 'Time & Place Placement', m: 'Terms & Disclaimers Placement', p: 'Listing Image Placement' }
+                freeform: { t: 'Title Placement', i: 'Event Info Placement', m: 'Details Placement', p: 'Photo Placement', q: 'QR Code Placement' },
+                note: { t: 'Secret Header Placement', i: 'When & Where Placement', m: 'Message & RSVP Placement', p: 'Snapshot Placement', q: 'QR Code Placement' },
+                museum: { t: 'Work & Artist Placement', i: 'On View & Hours Placement', m: 'Medium & Details Placement', p: 'Artwork Placement', q: 'QR Code Placement' },
+                callsheet: { t: 'Production Header Placement', i: 'Location & Basecamp Placement', m: 'Crew & Wardrobe Placement', p: 'Location Still Placement', q: 'QR Code Placement' },
+                classifieds: { t: 'Listing Headline Placement', i: 'Time & Place Placement', m: 'Terms & Disclaimers Placement', p: 'Listing Image Placement', q: 'QR Code Placement' }
             };
             const titles = formatTitles[S.format || 'freeform'] || formatTitles.freeform;
             const titleEl = $('#active-item-title');
@@ -3854,6 +4214,12 @@
                     scaleSlider.max = '2.0';
                     scaleSlider.value = S.ps || 1;
                     scaleVal.textContent = Math.round((S.ps || 1) * 100) + '%';
+                } else if (target === 'q') {
+                    scaleLabel.textContent = 'QR code size scale';
+                    scaleSlider.min = '0.4';
+                    scaleSlider.max = '2.2';
+                    scaleSlider.value = (S.qr && S.qr.s) || 1;
+                    scaleVal.textContent = Math.round(((S.qr && S.qr.s) || 1) * 100) + '%';
                 }
             }
 
@@ -3970,11 +4336,16 @@
             S.pal.forEach((v, i) => $('#c' + i).value = v);
             $('#fo').value = S.font;
             $('#tex').value = S.tex;
+            if ($('#seed-input')) $('#seed-input').value = S.seed;
             ['tw', 'bw', 'ts', 'bs', 'ps'].forEach(k => {
                 const el = $('#' + k);
                 if (el) el.value = S[k] !== undefined ? S[k] : 1;
             });
             $('#safe').checked = !!S.safe;
+            if ($('#one-ink')) $('#one-ink').checked = !!S.oneInk;
+            if ($('#qr-show')) $('#qr-show').checked = !!(S.qr && S.qr.show);
+            if ($('#qr-text')) $('#qr-text').value = (S.qr && S.qr.text) || '';
+            if ($('#qs')) $('#qs').value = (S.qr && S.qr.s) || 1;
             const isRiso = S.style === 'riso';
             const blendGroup = $('#photo-blend-group');
             if (blendGroup) blendGroup.style.display = isRiso ? 'block' : 'none';
@@ -3983,6 +4354,7 @@
                 b.classList.toggle('active', b.dataset.blend === curBlend);
             });
             updatePosControls();
+            updateExportButtons();
             render();
         }
 
@@ -4008,6 +4380,34 @@
             i.src = src;
         }
 
+        function setQR(src) {
+            QR.src = src;
+            if (!src) {
+                QR.img = null;
+                render();
+                return;
+            }
+            const i = new Image;
+            i.onload = () => { QR.img = i; render(); };
+            i.src = src;
+        }
+
+        function generateQRFromText(txt) {
+            const val = (txt || '').trim();
+            if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+            S.qr.text = val;
+            if (!val) {
+                setQR('');
+                return;
+            }
+            const grid = QRGen(val);
+            if (grid) {
+                const url = qrMatrixToDataURL(grid);
+                setQR(url);
+                try { localStorage.flq = url; } catch (e) { }
+            }
+        }
+
         async function save(n, d) {
             try {
                 if (window.claude) {
@@ -4023,13 +4423,14 @@
             a.click();
         }
 
-        async function ex(tw) {
+        async function ex(tw, forceOneInk) {
             await ensure();
             const [W, H] = ASP[S.asp], k = tw / W, c = document.createElement('canvas');
             c.width = Math.round(W * k);
             c.height = Math.round(H * k);
-            draw(c.getContext('2d'), W, H, k, 0);
-            c.toBlob(bl => save('flyer-' + (S.f.title || 'flyer').toLowerCase().replace(/\W+/g, '-').slice(0, 30) + '-' + tw + '.png', bl), 'image/png');
+            draw(c.getContext('2d'), W, H, k, 0, !!forceOneInk);
+            const suffix = forceOneInk ? '-1ink-bw' : '-' + tw;
+            c.toBlob(bl => save('flyer-' + (S.f.title || 'flyer').toLowerCase().replace(/\W+/g, '-').slice(0, 30) + suffix + '.png', bl), 'image/png');
         }
 
         // Initialize UI Elements
@@ -4046,9 +4447,15 @@
                         <button type="button" class="chip-btn" data-chip="ends" title="Add wrap time">+ When it ends</button>
                     </div>
                 </div>` : '';
+            const isDate = k === 'date';
+            const inputHtml = t
+                ? `<textarea id="f_${k}" rows="2"></textarea>`
+                : isDate
+                    ? `<div class="date-input-row"><input id="f_${k}"><input type="date" id="f_date_picker" title="Pick a date to auto-fill weekday" aria-label="Pick a date"></div>`
+                    : `<input id="f_${k}">`;
             return `<label id="field_wrap_${k}">
                 <span class="field-label-text" id="label_${k}">${l}</span>
-                ${t ? `<textarea id="f_${k}" rows="2"></textarea>` : `<input id="f_${k}">`}
+                ${inputHtml}
                 <span class="field-hint" id="hint_${k}"></span>
                 ${chipsHtml}
             </label>`;
@@ -4120,6 +4527,53 @@
             }
         });
 
+        const datePicker = $('#f_date_picker');
+        if (datePicker) {
+            datePicker.onchange = () => {
+                if (!datePicker.value) return;
+                const [y, m, d] = datePicker.value.split('-').map(Number);
+                const dt = new Date(y, m - 1, d);
+                const formatted = new Intl.DateTimeFormat('en-US', {
+                    weekday: 'long',
+                    month: 'short',
+                    day: 'numeric'
+                }).format(dt);
+                S.f.date = formatted;
+                const dateInput = $('#f_date');
+                if (dateInput) dateInput.value = formatted;
+                render();
+                sv();
+                push();
+            };
+        }
+
+        const seedInput = $('#seed-input');
+        if (seedInput) {
+            seedInput.oninput = () => {
+                const v = parseInt(seedInput.value, 10);
+                if (!isNaN(v) && v >= 1) {
+                    S.seed = v;
+                    render();
+                    sv();
+                }
+            };
+            seedInput.onchange = () => {
+                const v = parseInt(seedInput.value, 10);
+                S.seed = (!isNaN(v) && v >= 1) ? v : 1;
+                seedInput.value = S.seed;
+                render();
+                push();
+            };
+        }
+        const seedCopy = $('#seed-copy');
+        if (seedCopy) {
+            seedCopy.onclick = () => {
+                if (navigator.clipboard) navigator.clipboard.writeText(String(S.seed)).catch(() => {});
+                seedCopy.textContent = 'Copied!';
+                setTimeout(() => { seedCopy.textContent = 'Copy'; }, 1200);
+            };
+        }
+
         ['tw', 'bw', 'ts', 'bs', 'ps'].forEach(k => {
             const e = $('#' + k);
             if (e) {
@@ -4150,10 +4604,13 @@
             push();
         };
 
-        $('#asp').onchange = () => { S.asp = $('#asp').value; render(); push(); };
+        $('#asp').onchange = () => { S.asp = $('#asp').value; updateExportButtons(); render(); push(); };
         $('#fo').onchange = () => { S.font = +$('#fo').value; render(); push(); };
         $('#tex').onchange = () => { S.tex = $('#tex').value; render(); push(); };
         $('#safe').onchange = () => { S.safe = +$('#safe').checked; render(); push(); };
+        if ($('#one-ink')) {
+            $('#one-ink').onchange = () => { S.oneInk = $('#one-ink').checked; render(); push(); };
+        }
 
         // Position & Nudge Sliders & Buttons
         document.querySelectorAll('#pos-target-tabs .target-tab').forEach(btn => {
@@ -4250,6 +4707,10 @@
             } else if (activeTarget === 'p') {
                 S.ps = val;
                 if ($('#ps')) $('#ps').value = val;
+            } else if (activeTarget === 'q') {
+                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                S.qr.s = val;
+                if ($('#qs')) $('#qs').value = val;
             }
             $('#scale-val').textContent = Math.round(val * 100) + '%';
             render();
@@ -4423,7 +4884,14 @@
             go(e.shiftKey ? 1 : -1);
         };
 
-        document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => ex(+b.dataset.x));
+        document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => {
+            const raw = b.dataset.x;
+            const tw = raw === 'print' ? getPrintWidth(S.asp) : +raw;
+            ex(tw);
+        });
+        if ($('#ex-bw')) {
+            $('#ex-bw').onclick = () => ex(getPrintWidth(S.asp), true);
+        }
 
         $('#ph').onchange = e => {
             const f = e.target.files[0];
@@ -4442,6 +4910,76 @@
             try { localStorage.flp = ''; } catch (e) { }
         };
 
+        if ($('#qr-show')) {
+            $('#qr-show').onchange = () => {
+                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                S.qr.show = $('#qr-show').checked;
+                render();
+                sv();
+                push();
+            };
+        }
+
+        if ($('#qr-text')) {
+            $('#qr-text').oninput = () => {
+                const val = $('#qr-text').value;
+                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                if (val.trim() && !S.qr.show) {
+                    S.qr.show = true;
+                    if ($('#qr-show')) $('#qr-show').checked = true;
+                }
+                generateQRFromText(val);
+                sv();
+            };
+            $('#qr-text').onchange = push;
+        }
+
+        if ($('#qr-file')) {
+            $('#qr-file').onchange = e => {
+                const f = e.target.files[0];
+                if (!f) return;
+                const r = new FileReader;
+                r.onload = () => {
+                    if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                    S.qr.show = true;
+                    S.qr.text = '';
+                    if ($('#qr-show')) $('#qr-show').checked = true;
+                    if ($('#qr-text')) $('#qr-text').value = '';
+                    setQR(r.result);
+                    try { localStorage.flq = r.result; } catch (x) { }
+                    sv();
+                    push();
+                };
+                r.readAsDataURL(f);
+                e.target.value = '';
+            };
+        }
+
+        if ($('#qr-rm')) {
+            $('#qr-rm').onclick = () => {
+                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                S.qr.show = false;
+                S.qr.text = '';
+                if ($('#qr-show')) $('#qr-show').checked = false;
+                if ($('#qr-text')) $('#qr-text').value = '';
+                setQR('');
+                try { localStorage.flq = ''; } catch (e) { }
+                sv();
+                push();
+            };
+        }
+
+        if ($('#qs')) {
+            $('#qs').oninput = () => {
+                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                S.qr.s = +$('#qs').value;
+                if (activeTarget === 'q') updatePosControls();
+                render();
+                sv();
+            };
+            $('#qs').onchange = push;
+        }
+
         $$('#photo-blend-tabs .target-tab').forEach(btn => {
             btn.onclick = () => {
                 S.photoBlend = btn.dataset.blend;
@@ -4454,7 +4992,7 @@
             };
         });
 
-        $('#sr').onclick = () => save('flyer-recipe.json', JSON.stringify({ S, photo: PH.src || '' }));
+        $('#sr').onclick = () => save('flyer-recipe.json', JSON.stringify({ S, photo: PH.src || '', qrSrc: QR.src || '' }));
 
         const ld = look => e => {
             const f = e.target.files[0];
@@ -4467,7 +5005,15 @@
                 }
                 if (!n.format) n.format = 'freeform';
                 S = Object.assign({}, S, n);
-                if (!look) setPhoto(j.photo || '');
+                if (!S.pos.q) S.pos.q = [0, 0];
+                if (S.jit.q === undefined) S.jit.q = 0;
+                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                if (!look) {
+                    setPhoto(j.photo || '');
+                    if (j.qrSrc) setQR(j.qrSrc);
+                    else if (S.qr.text) generateQRFromText(S.qr.text);
+                    else setQR('');
+                }
                 sync();
                 push();
             }).catch(() => {
@@ -4560,6 +5106,11 @@
 
         addEventListener('resize', render);
         try { const p = localStorage.flp; if (p) setPhoto(p); } catch (e) { }
+        try {
+            const q = localStorage.flq;
+            if (q) setQR(q);
+            else if (S.qr && S.qr.text) generateQRFromText(S.qr.text);
+        } catch (e) { }
         sync();
         push();
     </script>
