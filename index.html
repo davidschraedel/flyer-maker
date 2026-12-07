@@ -833,6 +833,48 @@
             margin-left: auto;
         }
 
+        .dice-lock-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .lock-btn {
+            background: transparent;
+            border: 1.5px solid transparent;
+            border-radius: 6px;
+            padding: 2px 4px;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0.45;
+            transition: opacity 0.12s, background 0.12s, border-color 0.12s;
+        }
+
+        .lock-btn:hover {
+            opacity: 0.9;
+        }
+
+        .lock-btn.locked {
+            opacity: 1;
+            background: var(--bg);
+            border-color: var(--fg);
+        }
+
+        .layer-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .decor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-top: 6px;
+        }
+
         .shuffle-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1165,7 +1207,7 @@
                     <label>Body text size<input type="range" id="bs" min=".5" max="1.5" step=".05" value="1"></label>
                     <div class="shuffle-grid">
                         <div class="shuffle-item"><span>Layout</span><i data-d="lay"></i></div>
-                        <div class="shuffle-item"><span>Texture</span><i data-d="tex_btn"></i></div>
+                        <div class="shuffle-item"><span>Texture</span><i data-d="tex"></i></div>
                         <div class="shuffle-item"><span>Scatter &amp; tilt</span><i data-d="jit"></i></div>
                         <div class="shuffle-item"><span>Background decor</span><i data-d="bg"></i></div>
                     </div>
@@ -1286,6 +1328,16 @@
                             </div>
                         </div>
 
+                        <!-- Layer Order, Alignment & Management -->
+                        <div class="layer-actions-row">
+                            <button type="button" class="btn btn-sm" id="layer-fwd" title="Bring forward">↑ Forward</button>
+                            <button type="button" class="btn btn-sm" id="layer-back" title="Send backward">↓ Back</button>
+                            <button type="button" class="btn btn-sm" id="layer-cx" title="Center horizontally">Center X</button>
+                            <button type="button" class="btn btn-sm" id="layer-cy" title="Center vertically">Center Y</button>
+                            <button type="button" class="btn btn-sm" id="layer-dup" title="Duplicate active layer">Duplicate</button>
+                            <button type="button" class="btn btn-sm" id="layer-del" title="Delete active decoration or photo">Delete</button>
+                        </div>
+
                         <!-- Per-Text-Group Typography & Micro-Typography Overrides -->
                         <div id="pos-typo-group"
                             style="margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--fg);display:none;">
@@ -1356,11 +1408,40 @@
                         <button id="pos-reset-item" class="btn">Reset active item</button>
                         <button id="rp-all" class="btn">Reset all positions</button>
                     </div>
-                    <p class="note">Tip: Click and drag any text or photo directly on the flyer preview to move it.</p>
+                    <div class="layout-distribution-card" style="margin-top:10px;">
+                        <div class="dist-header">
+                            <span>Add Decoration</span>
+                            <select id="decor-color" style="width:auto;padding:3px 6px;font-size:11px;">
+                                <option value="b">Ink 2 (Accent)</option>
+                                <option value="a">Ink 1 (Main)</option>
+                                <option value="pa">Paper</option>
+                            </select>
+                        </div>
+                        <div class="decor-grid">
+                            <select id="decor-kind" style="font-size:12px;">
+                                <option value="tape">Washi Tape Strip</option>
+                                <option value="stamp">Ink Stamp</option>
+                                <option value="squiggle">Hand-Drawn Accent</option>
+                                <option value="rule">Rule / Perforation</option>
+                                <option value="block">Geometric Block</option>
+                                <option value="sticker">Die-Cut Sticker</option>
+                                <option value="deckle">Torn / Deckled Edge</option>
+                            </select>
+                            <button type="button" class="btn btn-sm" id="btn-add-decor">+ Add Accent</button>
+                        </div>
+                        <div class="bar" style="margin-top:6px;">
+                            <label class="btn btn-sm">Upload SVG/PNG Decor<input type="file" id="decor-file" accept="image/svg+xml,image/png,image/jpeg,image/*" hidden></label>
+                        </div>
+                    </div>
+                    <p class="note">Tip: Click and drag any text, photo, or decoration directly on the flyer preview. Use Arrow keys (Shift for 16px) to nudge.</p>
                 </details>
 
                 <details id="sec-photo">
                     <summary>Photo &amp; QR</summary>
+                    <div class="target-tabs" id="photo-slot-tabs" role="tablist" style="margin-top:6px;">
+                        <button type="button" class="target-tab active" data-photo="p1">Photo 1</button>
+                        <button type="button" class="target-tab" id="btn-add-photo">+ Add Photo</button>
+                    </div>
                     <div class="bar" style="margin-top: 6px;">
                         <label class="btn">Upload photo<input type="file" id="ph" accept="image/*" hidden></label>
                         <button id="rm">Remove</button>
@@ -1978,6 +2059,9 @@
         const LS = () => ({ t: 0, i: 0, m: 0 });
         const LH = () => ({ t: null, i: null, m: null });
 
+        const LOCKS = () => ({ pal: false, font: false, lay: false, tex: false, jit: false, bg: false, copy: false });
+        const DEFAULT_LAYERS = () => ['bg', 'p1', 't', 'i', 'm', 'q'];
+
         let S = {
             format: 'freeform',
             style: 'riso',
@@ -1988,6 +2072,8 @@
             bw: 500,
             ts: 1,
             bs: 1,
+            is: 1,
+            ms: 1,
             gap: 1,
             density: 0.5,
             lay: 0,
@@ -2002,36 +2088,63 @@
             lineHeight: LH(),
             ps: 1,
             photoBlend: 'ink',
+            photos: [{ id: 'p1', x: 0, y: 0, s: 1, rot: 0, blend: 'ink' }],
+            decors: [],
+            layers: DEFAULT_LAYERS(),
+            locks: LOCKS(),
             qr: { show: false, x: 0, y: 0, s: 1, text: '' },
             oneInk: false,
             safe: 0,
             f: { ...EX[0] }
         };
 
-        let PH = {}, QR = { src: '', img: null }, hist = [], hi = -1, FL = {}, B = [];
+        let PH = {}, DECORS = {}, QR = { src: '', img: null }, hist = [], hi = -1, FL = {}, B = [];
         let lastDrawStats = { minTextSize: 999, titleSize: 0, bodyMaxSize: 0, borderCount: 0, maxEffectsPerEl: 0 };
         let activeTarget = null;
+        let activePhotoId = 'p1';
+        let snapGuides = { x: [], y: [] };
         let currentNudgeStep = 4;
+
+        function migrateState(st) {
+            if (!st.format) st.format = 'freeform';
+            if (st.bs === undefined) st.bs = 1;
+            if (st.is === undefined) st.is = 1;
+            if (st.ms === undefined) st.ms = 1;
+            if (st.gap === undefined) st.gap = 1;
+            if (st.density === undefined) st.density = 0.5;
+            if (!st.al) st.al = AL();
+            if (!st.fontGroup) st.fontGroup = FG();
+            if (!st.textTransform) st.textTransform = TT();
+            if (!st.letterSpacing) st.letterSpacing = LS();
+            if (!st.lineHeight) st.lineHeight = LH();
+            if (!st.pos) st.pos = Z();
+            if (!st.pos.q) st.pos.q = [0, 0];
+            if (!st.jit) st.jit = J();
+            if (st.jit.q === undefined) st.jit.q = 0;
+            if (!st.qr) st.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+            if (st.oneInk === undefined) st.oneInk = false;
+            if (!Array.isArray(st.photos) || !st.photos.length) {
+                st.photos = [{
+                    id: 'p1',
+                    x: (st.pos && st.pos.p) ? st.pos.p[0] : 0,
+                    y: (st.pos && st.pos.p) ? st.pos.p[1] : 0,
+                    s: st.ps || 1,
+                    rot: (st.jit && st.jit.p) || 0,
+                    blend: st.photoBlend || 'ink'
+                }];
+            }
+            if (!Array.isArray(st.decors)) st.decors = [];
+            if (!Array.isArray(st.layers) || !st.layers.length) st.layers = DEFAULT_LAYERS();
+            st.photos.forEach(ph => { if (!st.layers.includes(ph.id)) st.layers.push(ph.id); });
+            st.decors.forEach(dc => { if (!st.layers.includes(dc.id)) st.layers.push(dc.id); });
+            if (!st.locks) st.locks = LOCKS();
+            return st;
+        }
 
         try {
             const j = JSON.parse(localStorage.fl);
             if (j && j.f) {
-                S = Object.assign({}, S, j);
-                if (!S.format) S.format = 'freeform';
-                if (S.bs === undefined) S.bs = 1;
-                if (S.gap === undefined) S.gap = 1;
-                if (S.density === undefined) S.density = 0.5;
-                if (!S.al) S.al = AL();
-                if (!S.fontGroup) S.fontGroup = FG();
-                if (!S.textTransform) S.textTransform = TT();
-                if (!S.letterSpacing) S.letterSpacing = LS();
-                if (!S.lineHeight) S.lineHeight = LH();
-                if (!S.pos) S.pos = Z();
-                if (!S.pos.q) S.pos.q = [0, 0];
-                if (!S.jit) S.jit = J();
-                if (S.jit.q === undefined) S.jit.q = 0;
-                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
-                if (S.oneInk === undefined) S.oneInk = false;
+                S = migrateState(Object.assign({}, S, j));
             }
         } catch (e) { }
 
@@ -2365,6 +2478,121 @@
                 }
             }
             c.putImageData(img, 0, 0);
+        }
+
+        function drawDecorItem(c, d, W, H, pa, a, b, bx) {
+            const colMap = { pa, a, b };
+            const col = colMap[d.colorRole] || b;
+            const x = d.x, y = d.y, w = d.w, h = d.h;
+            c.save();
+            c.translate(x + w / 2, y + h / 2);
+            c.rotate((d.rot || 0) * PI / 180);
+            if (d.kind === 'image') {
+                const entry = DECORS[d.id];
+                if (entry && entry.img) {
+                    if (d.blend === 'ink') c.globalCompositeOperation = 'multiply';
+                    c.drawImage(entry.img, -w / 2, -h / 2, w, h);
+                }
+            } else if (d.styleType === 'tape') {
+                c.globalAlpha = 0.72;
+                c.fillStyle = col;
+                c.beginPath();
+                const teeth = 6;
+                c.moveTo(-w / 2, -h / 2);
+                c.lineTo(w / 2, -h / 2);
+                for (let i = 0; i <= teeth; i++) {
+                    const ty = -h / 2 + (h * i) / teeth;
+                    const tx = w / 2 + (i % 2 === 0 ? -4 : 2);
+                    c.lineTo(tx, ty);
+                }
+                c.lineTo(-w / 2, h / 2);
+                for (let i = teeth; i >= 0; i--) {
+                    const ty = -h / 2 + (h * i) / teeth;
+                    const tx = -w / 2 + (i % 2 === 0 ? 4 : -2);
+                    c.lineTo(tx, ty);
+                }
+                c.closePath();
+                c.fill();
+            } else if (d.styleType === 'stamp') {
+                c.strokeStyle = col;
+                c.fillStyle = col;
+                c.globalAlpha = 0.82;
+                c.lineWidth = Math.max(2, w * 0.03);
+                c.beginPath();
+                c.arc(0, 0, Math.min(w, h) * 0.45, 0, Math.PI * 2);
+                c.stroke();
+                c.lineWidth = 1;
+                c.beginPath();
+                c.arc(0, 0, Math.min(w, h) * 0.36, 0, Math.PI * 2);
+                c.stroke();
+                c.font = `700 ${Math.max(9, Math.round(w * 0.14))}px "Space Mono", monospace`;
+                c.textAlign = 'center';
+                c.textBaseline = 'middle';
+                c.fillText('APPROVED', 0, 0);
+            } else if (d.styleType === 'squiggle') {
+                c.strokeStyle = col;
+                c.lineWidth = Math.max(2.5, h * 0.12);
+                c.lineCap = 'round';
+                c.lineJoin = 'round';
+                c.beginPath();
+                const segs = 10;
+                for (let i = 0; i <= segs; i++) {
+                    const sx = -w / 2 + (w * i) / segs;
+                    const sy = (i % 2 === 0 ? -h * 0.25 : h * 0.25);
+                    if (i === 0) c.moveTo(sx, sy);
+                    else c.lineTo(sx, sy);
+                }
+                c.stroke();
+            } else if (d.styleType === 'rule') {
+                c.strokeStyle = col;
+                c.lineWidth = 2;
+                c.setLineDash([8, 6]);
+                c.beginPath();
+                c.moveTo(-w / 2, -2);
+                c.lineTo(w / 2, -2);
+                c.stroke();
+                c.setLineDash([]);
+                c.lineWidth = 1;
+                c.beginPath();
+                c.moveTo(-w / 2, 4);
+                c.lineTo(w / 2, 4);
+                c.stroke();
+            } else if (d.styleType === 'block') {
+                c.globalCompositeOperation = 'multiply';
+                c.globalAlpha = 0.78;
+                c.fillStyle = col;
+                c.fillRect(-w / 2, -h / 2, w, h);
+            } else if (d.styleType === 'sticker') {
+                const rad = Math.min(w, h) * 0.22;
+                c.fillStyle = '#ffffff';
+                c.beginPath();
+                c.roundRect(-w / 2 - 5, -h / 2 - 5, w + 10, h + 10, rad + 4);
+                c.fill();
+                c.fillStyle = col;
+                c.beginPath();
+                c.roundRect(-w / 2, -h / 2, w, h, rad);
+                c.fill();
+                c.strokeStyle = '#111111';
+                c.lineWidth = 2;
+                c.stroke();
+            } else if (d.styleType === 'deckle') {
+                c.fillStyle = col;
+                c.globalAlpha = 0.85;
+                c.beginPath();
+                c.moveTo(-w / 2, -h / 2);
+                const steps = 18;
+                for (let i = 0; i <= steps; i++) {
+                    const px = -w / 2 + (w * i) / steps;
+                    const py = -h / 2 + ((i * 7) % 5) * 2;
+                    c.lineTo(px, py);
+                }
+                c.lineTo(w / 2, h / 2);
+                c.lineTo(-w / 2, h / 2);
+                c.closePath();
+                c.fill();
+            }
+            c.restore();
+            bx.push({ k: d.id, x, y, w, h });
         }
 
         function draw(c, W, H, k, pv, forceOneInk) {
@@ -3840,20 +4068,24 @@
                 // ----------------------------------------------------------------
                 // FORMAT: FREEFORM (Default flowing flyer layout)
                 // ----------------------------------------------------------------
-                // Photo
-                if (PH.img) {
-                    const w = W * .38 * S.ps, h = w * PH.img.height / PH.img.width;
-                    const x = W * .52 + S.pos.p[0], y = H * .28 + S.pos.p[1];
+                // Multi-Photo Support (renders all active photo slots in S.photos)
+                const photoSlots = (S.photos && S.photos.length) ? S.photos : [{ id: 'p1', x: S.pos.p[0], y: S.pos.p[1], s: S.ps, rot: S.jit.p, blend: S.photoBlend }];
+                photoSlots.forEach((phSlot, idx) => {
+                    const entry = PH[phSlot.id] || (idx === 0 ? PH : null);
+                    const img = entry && entry.img;
+                    if (!img) return;
+                    const w = W * .38 * (phSlot.s || 1), h = w * img.height / img.width;
+                    const x = W * (.52 - idx * 0.12) + (phSlot.x || 0), y = H * (.28 + idx * 0.14) + (phSlot.y || 0);
                     c.save();
                     c.translate(x + w / 2, y + h / 2);
-                    c.rotate(S.jit.p * PI / 180);
-                    const isOpaque = S.photoBlend === 'opaque';
+                    c.rotate((phSlot.rot || 0) * PI / 180);
+                    const isOpaque = (phSlot.blend || S.photoBlend) === 'opaque';
                     if (!isOpaque && st == 'riso') {
                         c.globalCompositeOperation = 'multiply';
                     } else {
                         c.globalCompositeOperation = 'source-over';
                     }
-                    c.drawImage(PH.img, -w / 2, -h / 2, w, h);
+                    c.drawImage(img, -w / 2, -h / 2, w, h);
                     c.globalCompositeOperation = 'source-over';
                     if (st == 'zine' || st == 'clip') {
                         c.strokeStyle = '#fff';
@@ -3861,8 +4093,8 @@
                         c.strokeRect(-w / 2, -h / 2, w, h);
                     }
                     c.restore();
-                    bx.push({ k: 'p', x, y, w, h });
-                }
+                    bx.push({ k: phSlot.id, x, y, w, h });
+                });
 
                 // 1. Pre-calculate Title
                 const tfGroup = groupFont('t', tf);
@@ -3889,13 +4121,15 @@
                     ['Host', f.host]
                 ].filter(([_, v]) => Boolean(v));
 
+                let infoScale = bodyScale * (S.is || 1);
+                let detailsScale = bodyScale * (S.ms || 1);
                 const infoLhMult = (S.lineHeight && S.lineHeight.i) ? (S.lineHeight.i / (48 / 38)) : 1;
-                let infoHeaderAdv = Math.max(12, baseDim * 0.034 * bodyScale);
-                let infoLineAdv = Math.max(16, baseDim * 0.048 * bodyScale * infoLhMult);
-                let infoItemGap = Math.max(6, baseDim * 0.015 * bodyScale);
+                let infoHeaderAdv = Math.max(12, baseDim * 0.034 * infoScale);
+                let infoLineAdv = Math.max(16, baseDim * 0.048 * infoScale * infoLhMult);
+                let infoItemGap = Math.max(6, baseDim * 0.015 * infoScale);
                 let ih = 0;
                 const measuredInfo = [];
-                F(S.bw, Math.max(14, baseDim * 0.038 * bodyScale), bfInfo, 'i');
+                F(S.bw, Math.max(14, baseDim * 0.038 * infoScale), bfInfo, 'i');
                 for (const [l, v] of infoList) {
                     const lines = wrap(applyCase(v, 'i', false), mw);
                     measuredInfo.push({ label: l, valLines: lines });
@@ -3905,11 +4139,11 @@
                 // 3. Pre-calculate Copy / Details block
                 const copyLhMult = (S.lineHeight && S.lineHeight.m) || 1.30;
                 const copyList = [];
-                if (f.sell) copyList.push({ t: applyCase(f.sell, 'm', false), sz: Math.max(14, baseDim * 0.042 * bodyScale), w: S.bw, fam: tfCopy, col: a });
-                if (f.details) copyList.push({ t: applyCase(f.details.split('\n').filter(Boolean).map(x => '— ' + x).join('\n'), 'm', false), sz: Math.max(12, baseDim * 0.034 * bodyScale), w: S.bw, fam: bfCopy, col: a });
-                if (f.perks) copyList.push({ t: applyCase(f.perks, 'm', false), sz: Math.max(12, baseDim * 0.034 * bodyScale), w: S.bw, fam: bfCopy, col: a });
-                if (f.hidden) copyList.push({ t: applyCase(f.hidden, 'm', false), sz: Math.max(11, baseDim * 0.028 * bodyScale), w: 400, fam: bfCopy, col: a });
-                if (f.rsvp) copyList.push({ t: applyCase('Next: ' + f.rsvp, 'm', false), sz: Math.max(13, baseDim * 0.035 * bodyScale), w: 700, fam: bfCopy, col: b });
+                if (f.sell) copyList.push({ t: applyCase(f.sell, 'm', false), sz: Math.max(14, baseDim * 0.042 * detailsScale), w: S.bw, fam: tfCopy, col: a });
+                if (f.details) copyList.push({ t: applyCase(f.details.split('\n').filter(Boolean).map(x => '— ' + x).join('\n'), 'm', false), sz: Math.max(12, baseDim * 0.034 * detailsScale), w: S.bw, fam: bfCopy, col: a });
+                if (f.perks) copyList.push({ t: applyCase(f.perks, 'm', false), sz: Math.max(12, baseDim * 0.034 * detailsScale), w: S.bw, fam: bfCopy, col: a });
+                if (f.hidden) copyList.push({ t: applyCase(f.hidden, 'm', false), sz: Math.max(11, baseDim * 0.028 * detailsScale), w: 400, fam: bfCopy, col: a });
+                if (f.rsvp) copyList.push({ t: applyCase('Next: ' + f.rsvp, 'm', false), sz: Math.max(13, baseDim * 0.035 * detailsScale), w: 700, fam: bfCopy, col: b });
 
                 let mh = 0;
                 for (const item of copyList) {
@@ -3929,6 +4163,8 @@
                 if (totH + 16 > availH) {
                     const fitRatio = Math.max(0.65, (availH - 16) / totH);
                     bodyScale *= fitRatio;
+                    infoScale *= fitRatio;
+                    detailsScale *= fitRatio;
                     titleScale *= fitRatio;
                     ts *= fitRatio;
                     th *= fitRatio;
@@ -3950,7 +4186,7 @@
 
                 lastDrawStats.titleSize = tt ? ts : 0;
                 lastDrawStats.bodyMaxSize = Math.max(
-                    Math.max(9, baseDim * 0.035 * bodyScale),
+                    Math.max(9, baseDim * 0.035 * infoScale),
                     ...copyList.map(it => it.sz)
                 );
 
@@ -3985,11 +4221,11 @@
                 blk('i', () => {
                     let y = 0;
                     measuredInfo.forEach(({ label, valLines }) => {
-                        F(700, Math.max(9, baseDim * 0.023 * bodyScale), bfInfo, 'i');
+                        F(700, Math.max(9, baseDim * 0.023 * infoScale), bfInfo, 'i');
                         c.fillStyle = b;
                         drawTextLS(applyCase(label, 'i', true), 0, y, 'i');
                         y += infoHeaderAdv;
-                        F(S.bw, Math.max(9, baseDim * 0.035 * bodyScale), bfInfo, 'i');
+                        F(S.bw, Math.max(9, baseDim * 0.035 * infoScale), bfInfo, 'i');
                         c.fillStyle = a;
                         valLines.forEach(t => {
                             drawTextLS(t, 0, y, 'i');
@@ -4123,9 +4359,31 @@
                 bx.push({ k: 'q', x: qx, y: qy, w: qs, h: qs });
             }
 
+            // Custom & Procedural Decorations rendered in S.layers order
+            if (S.decors && S.decors.length) {
+                const order = S.layers || [];
+                const sortedDecors = [...S.decors].sort((d1, d2) => order.indexOf(d1.id) - order.indexOf(d2.id));
+                sortedDecors.forEach(d => drawDecorItem(c, d, W, H, pa, a, b, bx));
+            }
+
             // 1-Ink B&W photocopy threshold + ordered dithering (applied before preview overlays)
             if (forceOneInk || S.oneInk) {
                 applyOneInkThreshold(c, Math.round(W * k), Math.round(H * k));
+            }
+
+            // Visual Snap-to-Margin & Alignment Guides (preview mode during drag)
+            if (pv && (snapGuides.x.length || snapGuides.y.length)) {
+                c.save();
+                c.strokeStyle = '#ff4f2e';
+                c.lineWidth = 1;
+                c.setLineDash([4, 4]);
+                snapGuides.x.forEach(gx => {
+                    c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, H); c.stroke();
+                });
+                snapGuides.y.forEach(gy => {
+                    c.beginPath(); c.moveTo(0, gy); c.lineTo(W, gy); c.stroke();
+                });
+                c.restore();
             }
 
             // Accurate, standard Story safe zones (Top ~10.5%, Bottom ~12.5%)
@@ -4290,13 +4548,96 @@
             if (re) re.disabled = hi >= hist.length - 1;
         }
 
+        function getTargetEntry(k) {
+            if (!k) return null;
+            if (k === 'p' || /^p\d+$/.test(k)) {
+                const pid = k === 'p' ? activePhotoId : k;
+                return (S.photos || []).find(x => x.id === pid) || null;
+            }
+            if (/^d\d+$/.test(k)) {
+                return (S.decors || []).find(x => x.id === k) || null;
+            }
+            return null;
+        }
+        function getTargetPos(k) {
+            const ent = getTargetEntry(k);
+            if (ent) return [ent.x || 0, ent.y || 0];
+            return (S.pos && S.pos[k]) ? S.pos[k] : [0, 0];
+        }
+        function setTargetPos(k, x, y) {
+            const ent = getTargetEntry(k);
+            if (ent) {
+                ent.x = x; ent.y = y;
+                if (ent.id === 'p1' && S.pos) S.pos.p = [x, y];
+                return;
+            }
+            if (S.pos) S.pos[k] = [x, y];
+        }
+        function getTargetRot(k) {
+            const ent = getTargetEntry(k);
+            if (ent) return ent.rot || 0;
+            return (S.jit && S.jit[k] !== undefined) ? S.jit[k] : 0;
+        }
+        function setTargetRot(k, rot) {
+            const ent = getTargetEntry(k);
+            if (ent) {
+                ent.rot = rot;
+                if (ent.id === 'p1' && S.jit) S.jit.p = rot;
+                return;
+            }
+            if (S.jit) S.jit[k] = rot;
+        }
+
+        function updatePhotoSlotTabs() {
+            const container = $('#photo-slot-tabs');
+            if (!container) return;
+            const slots = S.photos && S.photos.length ? S.photos : [{ id: 'p1', s: S.ps || 1, blend: S.photoBlend || 'ink' }];
+            if (!slots.some(x => x.id === activePhotoId)) activePhotoId = slots[0].id;
+            container.innerHTML = slots.map((ph, idx) =>
+                `<button type="button" class="target-tab${ph.id === activePhotoId ? ' active' : ''}" data-photo="${ph.id}">Photo ${idx + 1}</button>`
+            ).join('') + `<button type="button" class="target-tab" id="btn-add-photo">+ Add Photo</button>`;
+            container.querySelectorAll('[data-photo]').forEach(btn => {
+                btn.onclick = () => {
+                    activePhotoId = btn.dataset.photo;
+                    updatePhotoSlotTabs();
+                    syncPhotoControls();
+                };
+            });
+            const addBtn = $('#btn-add-photo');
+            if (addBtn) {
+                addBtn.onclick = () => {
+                    if (!S.photos) S.photos = [];
+                    const nextNum = S.photos.reduce((m, x) => Math.max(m, parseInt(x.id.slice(1), 10) || 1), 1) + 1;
+                    const nid = 'p' + nextNum;
+                    S.photos.push({ id: nid, x: 0, y: 0, s: 0.85, rot: 0, blend: S.photoBlend || 'ink' });
+                    if (!S.layers) S.layers = DEFAULT_LAYERS();
+                    S.layers.push(nid);
+                    activePhotoId = nid;
+                    updatePhotoSlotTabs();
+                    syncPhotoControls();
+                    render();
+                    push();
+                };
+            }
+        }
+
+        function syncPhotoControls() {
+            const slot = (S.photos || []).find(x => x.id === activePhotoId) || (S.photos && S.photos[0]);
+            if ($('#ps') && slot) $('#ps').value = slot.s || 1;
+            const curBlend = (slot && slot.blend) ? slot.blend : (S.photoBlend === 'opaque' ? 'opaque' : 'ink');
+            $$('#photo-blend-tabs .target-tab').forEach(b => {
+                b.classList.toggle('active', b.dataset.blend === curBlend);
+            });
+        }
+
         function updatePosControls() {
             const hasTarget = !!activeTarget;
             const target = activeTarget;
 
             // Update Target Tabs
             document.querySelectorAll('#pos-target-tabs .target-tab').forEach(tab => {
-                tab.classList.toggle('active', hasTarget && tab.dataset.target === target);
+                const isMatch = hasTarget && (tab.dataset.target === target || (tab.dataset.target === 'p' && /^p\d+$/.test(target)));
+                tab.classList.toggle('active', isMatch);
             });
             if ($('#pos-target')) $('#pos-target').value = target || '';
 
@@ -4321,7 +4662,13 @@
             const titles = formatTitles[S.format || 'freeform'] || formatTitles.freeform;
             const titleEl = $('#active-item-title');
             if (titleEl) {
-                titleEl.textContent = hasTarget ? (titles[target] || 'Item Placement') : 'No Item Selected';
+                let label = 'No Item Selected';
+                if (hasTarget) {
+                    if (/^p\d+$/.test(target)) label = `Photo ${target.slice(1)} Placement`;
+                    else if (/^d\d+$/.test(target)) label = `Decoration (${target.toUpperCase()})`;
+                    else label = titles[target] || 'Item Placement';
+                }
+                titleEl.textContent = label;
                 titleEl.style.opacity = hasTarget ? '1' : '0.6';
             }
 
@@ -4340,8 +4687,8 @@
             }
 
             // Sliders & Reset buttons
-            const pos = (hasTarget && S.pos && S.pos[target]) ? S.pos[target] : [0, 0];
-            const jit = (hasTarget && S.jit && S.jit[target] !== undefined) ? S.jit[target] : 0;
+            const pos = hasTarget ? getTargetPos(target) : [0, 0];
+            const jit = hasTarget ? getTargetRot(target) : 0;
 
             const posXInput = $('#pos-x'), posYInput = $('#pos-y'), rotInput = $('#pos-rot');
             if (posXInput) {
@@ -4357,7 +4704,7 @@
                 rotInput.value = jit;
             }
 
-            ['reset-x', 'reset-y', 'reset-rot', 'nudge-up', 'nudge-down', 'nudge-left', 'nudge-right', 'pos-reset-item'].forEach(id => {
+            ['reset-x', 'reset-y', 'reset-rot', 'nudge-up', 'nudge-down', 'nudge-left', 'nudge-right', 'pos-reset-item', 'layer-fwd', 'layer-back', 'layer-cx', 'layer-cy', 'layer-dup', 'layer-del'].forEach(id => {
                 const el = $('#' + id);
                 if (el) el.disabled = !hasTarget;
             });
@@ -4377,24 +4724,46 @@
                     scaleVal.textContent = '—';
                 } else if (target === 't') {
                     scaleLabel.textContent = 'Title size scale';
+                    scaleSlider.step = '0.05';
                     scaleSlider.min = '0.2';
                     scaleSlider.max = '1.6';
                     scaleSlider.value = S.ts || 1;
                     scaleVal.textContent = Math.round((S.ts || 1) * 100) + '%';
-                } else if (target === 'i' || target === 'm') {
-                    scaleLabel.textContent = 'Body text size scale';
+                } else if (target === 'i') {
+                    scaleLabel.textContent = 'Event Info size scale';
+                    scaleSlider.step = '0.05';
                     scaleSlider.min = '0.5';
-                    scaleSlider.max = '1.5';
-                    scaleSlider.value = S.bs || 1;
-                    scaleVal.textContent = Math.round((S.bs || 1) * 100) + '%';
-                } else if (target === 'p') {
+                    scaleSlider.max = '1.6';
+                    scaleSlider.value = S.is || 1;
+                    scaleVal.textContent = Math.round((S.is || 1) * 100) + '%';
+                } else if (target === 'm') {
+                    scaleLabel.textContent = 'Details size scale';
+                    scaleSlider.step = '0.05';
+                    scaleSlider.min = '0.5';
+                    scaleSlider.max = '1.6';
+                    scaleSlider.value = S.ms || 1;
+                    scaleVal.textContent = Math.round((S.ms || 1) * 100) + '%';
+                } else if (target === 'p' || /^p\d+$/.test(target)) {
+                    const phEnt = getTargetEntry(target);
+                    const psVal = (phEnt && phEnt.s) || S.ps || 1;
                     scaleLabel.textContent = 'Photo size scale';
+                    scaleSlider.step = '0.05';
                     scaleSlider.min = '0.3';
                     scaleSlider.max = '2.0';
-                    scaleSlider.value = S.ps || 1;
-                    scaleVal.textContent = Math.round((S.ps || 1) * 100) + '%';
+                    scaleSlider.value = psVal;
+                    scaleVal.textContent = Math.round(psVal * 100) + '%';
+                } else if (/^d\d+$/.test(target)) {
+                    const dcEnt = getTargetEntry(target);
+                    const dw = (dcEnt && dcEnt.w) || 120;
+                    scaleLabel.textContent = 'Decoration width';
+                    scaleSlider.min = '40';
+                    scaleSlider.max = '450';
+                    scaleSlider.step = '4';
+                    scaleSlider.value = dw;
+                    scaleVal.textContent = Math.round(dw) + ' px';
                 } else if (target === 'q') {
                     scaleLabel.textContent = 'QR code size scale';
+                    scaleSlider.step = '0.05';
                     scaleSlider.min = '0.4';
                     scaleSlider.max = '2.2';
                     scaleSlider.value = (S.qr && S.qr.s) || 1;
@@ -4550,10 +4919,9 @@
             const isRiso = S.style === 'riso';
             const blendGroup = $('#photo-blend-group');
             if (blendGroup) blendGroup.style.display = isRiso ? 'block' : 'none';
-            const curBlend = S.photoBlend === 'opaque' ? 'opaque' : 'ink';
-            $$('#photo-blend-tabs .target-tab').forEach(b => {
-                b.classList.toggle('active', b.dataset.blend === curBlend);
-            });
+            updatePhotoSlotTabs();
+            syncPhotoControls();
+            syncLockButtons();
             updatePosControls();
             updateExportButtons();
             render();
@@ -4569,16 +4937,46 @@
             updateUndoRedo();
         };
 
-        function setPhoto(src) {
-            PH.src = src;
+        function setPhoto(src, slotId = 'p1') {
+            if (!PH[slotId]) PH[slotId] = { src: '', img: null };
+            PH[slotId].src = src;
+            if (slotId === 'p1') PH.src = src;
             if (!src) {
-                PH.img = null;
+                PH[slotId].img = null;
+                if (slotId === 'p1') PH.img = null;
                 render();
                 return;
             }
             const i = new Image;
-            i.onload = () => { PH.img = i; render(); };
+            i.onload = () => {
+                PH[slotId].img = i;
+                if (slotId === 'p1') PH.img = i;
+                render();
+            };
             i.src = src;
+        }
+
+        function setDecorImage(id, src) {
+            if (!DECORS[id]) DECORS[id] = { src: '', img: null };
+            DECORS[id].src = src;
+            if (!src) {
+                DECORS[id].img = null;
+                render();
+                return;
+            }
+            const i = new Image;
+            i.onload = () => { DECORS[id].img = i; render(); };
+            i.src = src;
+        }
+
+        function syncLockButtons() {
+            const locks = S.locks || {};
+            document.querySelectorAll('.lock-btn[data-lock]').forEach(btn => {
+                const locked = !!locks[btn.dataset.lock];
+                btn.classList.toggle('locked', locked);
+                btn.textContent = locked ? '🔒' : '🔓';
+                btn.setAttribute('aria-pressed', locked ? 'true' : 'false');
+            });
         }
 
         function setQR(src) {
@@ -4675,7 +5073,18 @@
             const title = act === 'bg' ? 'Shuffle background decorations' :
                 act === 'jit' ? 'Scatter & tilt copy and photo' :
                     `Shuffle ${act}`;
-            i.outerHTML = `<button class="dice" data-d="${act}" aria-label="${title}" title="${title}"><svg><use href="#die"/></svg></button>`;
+            i.outerHTML = `<span class="dice-lock-wrap"><button class="dice" data-d="${act}" aria-label="${title}" title="${title}"><svg><use href="#die"/></svg></button><button type="button" class="lock-btn" data-lock="${act}" title="Lock ${act} from randomizing" aria-label="Lock ${act}">🔓</button></span>`;
+        });
+        document.querySelectorAll('.lock-btn[data-lock]').forEach(btn => {
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                if (!S.locks) S.locks = LOCKS();
+                const k = btn.dataset.lock;
+                S.locks[k] = !S.locks[k];
+                syncLockButtons();
+                sv();
+                push();
+            };
         });
 
         // Format tabs selector interaction
@@ -4860,8 +5269,10 @@
 
         $('#pos-x').oninput = () => {
             if (!activeTarget) return;
-            S.pos[activeTarget][0] = +$('#pos-x').value;
-            $('#pos-x-val').textContent = (S.pos[activeTarget][0] > 0 ? '+' : '') + Math.round(S.pos[activeTarget][0]) + ' px';
+            const [, y] = getTargetPos(activeTarget);
+            const nx = +$('#pos-x').value;
+            setTargetPos(activeTarget, nx, y);
+            $('#pos-x-val').textContent = (nx > 0 ? '+' : '') + Math.round(nx) + ' px';
             render();
             sv();
         };
@@ -4869,8 +5280,10 @@
 
         $('#pos-y').oninput = () => {
             if (!activeTarget) return;
-            S.pos[activeTarget][1] = +$('#pos-y').value;
-            $('#pos-y-val').textContent = (S.pos[activeTarget][1] > 0 ? '+' : '') + Math.round(S.pos[activeTarget][1]) + ' px';
+            const [x] = getTargetPos(activeTarget);
+            const ny = +$('#pos-y').value;
+            setTargetPos(activeTarget, x, ny);
+            $('#pos-y-val').textContent = (ny > 0 ? '+' : '') + Math.round(ny) + ' px';
             render();
             sv();
         };
@@ -4878,7 +5291,8 @@
 
         $('#reset-x').onclick = () => {
             if (!activeTarget) return;
-            S.pos[activeTarget][0] = 0;
+            const [, y] = getTargetPos(activeTarget);
+            setTargetPos(activeTarget, 0, y);
             updatePosControls();
             render();
             push();
@@ -4886,7 +5300,8 @@
 
         $('#reset-y').onclick = () => {
             if (!activeTarget) return;
-            S.pos[activeTarget][1] = 0;
+            const [x] = getTargetPos(activeTarget);
+            setTargetPos(activeTarget, x, 0);
             updatePosControls();
             render();
             push();
@@ -4894,7 +5309,7 @@
 
         $('#reset-rot').onclick = () => {
             if (!activeTarget) return;
-            S.jit[activeTarget] = 0;
+            setTargetRot(activeTarget, 0);
             updatePosControls();
             render();
             push();
@@ -4906,18 +5321,30 @@
             if (activeTarget === 't') {
                 S.ts = val;
                 if ($('#ts')) $('#ts').value = val;
-            } else if (activeTarget === 'i' || activeTarget === 'm') {
-                S.bs = val;
-                if ($('#bs')) $('#bs').value = val;
-            } else if (activeTarget === 'p') {
-                S.ps = val;
-                if ($('#ps')) $('#ps').value = val;
+            } else if (activeTarget === 'i') {
+                S.is = val;
+            } else if (activeTarget === 'm') {
+                S.ms = val;
+            } else if (activeTarget === 'p' || /^p\d+$/.test(activeTarget)) {
+                const phEnt = getTargetEntry(activeTarget);
+                if (phEnt) phEnt.s = val;
+                if (!phEnt || phEnt.id === 'p1') {
+                    S.ps = val;
+                    if ($('#ps')) $('#ps').value = val;
+                }
+            } else if (/^d\d+$/.test(activeTarget)) {
+                const dcEnt = getTargetEntry(activeTarget);
+                if (dcEnt) {
+                    const ratio = dcEnt.h / (dcEnt.w || 1);
+                    dcEnt.w = val;
+                    dcEnt.h = Math.round(val * ratio);
+                }
             } else if (activeTarget === 'q') {
                 if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
                 S.qr.s = val;
                 if ($('#qs')) $('#qs').value = val;
             }
-            $('#scale-val').textContent = Math.round(val * 100) + '%';
+            $('#scale-val').textContent = /^d\d+$/.test(activeTarget) ? (Math.round(val) + ' px') : (Math.round(val * 100) + '%');
             render();
             sv();
         };
@@ -4925,8 +5352,9 @@
 
         $('#pos-rot').oninput = () => {
             if (!activeTarget) return;
-            S.jit[activeTarget] = +$('#pos-rot').value;
-            $('#pos-rot-val').textContent = (S.jit[activeTarget] > 0 ? '+' : '') + S.jit[activeTarget].toFixed(1) + '°';
+            const v = +$('#pos-rot').value;
+            setTargetRot(activeTarget, v);
+            $('#pos-rot-val').textContent = (v > 0 ? '+' : '') + v.toFixed(1) + '°';
             render();
             sv();
         };
@@ -5034,10 +5462,11 @@
             };
         });
 
-        const nudge = (dx, dy) => {
+        const nudge = (dx, dy, stepOverride) => {
             if (!activeTarget) return;
-            S.pos[activeTarget][0] += dx * currentNudgeStep;
-            S.pos[activeTarget][1] += dy * currentNudgeStep;
+            const step = stepOverride !== undefined ? stepOverride : currentNudgeStep;
+            const [x, y] = getTargetPos(activeTarget);
+            setTargetPos(activeTarget, x + dx * step, y + dy * step);
             updatePosControls();
             render();
             push();
@@ -5050,8 +5479,8 @@
 
         $('#pos-reset-item').onclick = () => {
             if (!activeTarget) return;
-            S.pos[activeTarget] = [0, 0];
-            S.jit[activeTarget] = 0;
+            setTargetPos(activeTarget, 0, 0);
+            setTargetRot(activeTarget, 0);
             if (S.al) S.al[activeTarget] = null;
             updatePosControls();
             render();
@@ -5063,10 +5492,186 @@
             S.jit = J();
             S.gap = 1;
             if (S.al) S.al = AL();
+            (S.photos || []).forEach(ph => { ph.x = 0; ph.y = 0; ph.rot = 0; });
             updatePosControls();
             render();
             push();
         };
+
+        const deleteActiveLayer = () => {
+            if (!activeTarget) return;
+            if (/^d\d+$/.test(activeTarget)) {
+                S.decors = (S.decors || []).filter(d => d.id !== activeTarget);
+                S.layers = (S.layers || []).filter(id => id !== activeTarget);
+                delete DECORS[activeTarget];
+                activeTarget = null;
+                updatePosControls();
+                render();
+                push();
+            } else if (/^p\d+$/.test(activeTarget)) {
+                if (S.photos && S.photos.length > 1) {
+                    S.photos = S.photos.filter(p => p.id !== activeTarget);
+                    S.layers = (S.layers || []).filter(id => id !== activeTarget);
+                    delete PH[activeTarget];
+                    activePhotoId = S.photos[0].id;
+                    activeTarget = null;
+                    updatePhotoSlotTabs();
+                    syncPhotoControls();
+                    updatePosControls();
+                    render();
+                    push();
+                } else {
+                    setPhoto('', activePhotoId);
+                    try { localStorage.flp = ''; } catch (e) { }
+                }
+            }
+        };
+
+        const reorderLayer = (dir) => {
+            if (!activeTarget) return;
+            if (!S.layers) S.layers = DEFAULT_LAYERS();
+            const idx = S.layers.indexOf(activeTarget);
+            if (idx < 0) return;
+            const nextIdx = Math.max(0, Math.min(S.layers.length - 1, idx + dir));
+            if (nextIdx === idx) return;
+            S.layers.splice(idx, 1);
+            S.layers.splice(nextIdx, 0, activeTarget);
+            render();
+            push();
+        };
+
+        if ($('#layer-fwd')) $('#layer-fwd').onclick = () => reorderLayer(1);
+        if ($('#layer-back')) $('#layer-back').onclick = () => reorderLayer(-1);
+        if ($('#layer-cx')) {
+            $('#layer-cx').onclick = () => {
+                if (!activeTarget) return;
+                const box = B.find(b => b.k === activeTarget);
+                const [W] = ASP[S.asp] || ASP.poster;
+                if (box) {
+                    const [x, y] = getTargetPos(activeTarget);
+                    const dx = Math.round(W / 2 - (box.x + box.w / 2));
+                    setTargetPos(activeTarget, x + dx, y);
+                } else {
+                    const [, y] = getTargetPos(activeTarget);
+                    setTargetPos(activeTarget, 0, y);
+                }
+                updatePosControls();
+                render();
+                push();
+            };
+        }
+        if ($('#layer-cy')) {
+            $('#layer-cy').onclick = () => {
+                if (!activeTarget) return;
+                const box = B.find(b => b.k === activeTarget);
+                const [, H] = ASP[S.asp] || ASP.poster;
+                if (box) {
+                    const [x, y] = getTargetPos(activeTarget);
+                    const dy = Math.round(H / 2 - (box.y + box.h / 2));
+                    setTargetPos(activeTarget, x, y + dy);
+                } else {
+                    const [x] = getTargetPos(activeTarget);
+                    setTargetPos(activeTarget, x, 0);
+                }
+                updatePosControls();
+                render();
+                push();
+            };
+        }
+        if ($('#layer-dup')) {
+            $('#layer-dup').onclick = () => {
+                if (!activeTarget) return;
+                if (/^d\d+$/.test(activeTarget)) {
+                    const src = (S.decors || []).find(d => d.id === activeTarget);
+                    if (!src) return;
+                    const nextNum = (S.decors || []).reduce((m, x) => Math.max(m, parseInt(x.id.slice(1), 10) || 0), 0) + 1;
+                    const nid = 'd' + nextNum;
+                    const clone = Object.assign({}, src, { id: nid, x: src.x + 20, y: src.y + 20 });
+                    S.decors.push(clone);
+                    if (DECORS[src.id]) DECORS[nid] = Object.assign({}, DECORS[src.id]);
+                    if (!S.layers) S.layers = DEFAULT_LAYERS();
+                    S.layers.push(nid);
+                    activeTarget = nid;
+                    updatePosControls();
+                    render();
+                    push();
+                } else if (/^p\d+$/.test(activeTarget)) {
+                    const src = (S.photos || []).find(p => p.id === activeTarget);
+                    if (!src) return;
+                    const nextNum = S.photos.reduce((m, x) => Math.max(m, parseInt(x.id.slice(1), 10) || 1), 1) + 1;
+                    const nid = 'p' + nextNum;
+                    S.photos.push(Object.assign({}, src, { id: nid, x: (src.x || 0) + 20, y: (src.y || 0) + 20 }));
+                    if (PH[src.id]) PH[nid] = Object.assign({}, PH[src.id]);
+                    if (!S.layers) S.layers = DEFAULT_LAYERS();
+                    S.layers.push(nid);
+                    activePhotoId = nid;
+                    activeTarget = nid;
+                    updatePhotoSlotTabs();
+                    syncPhotoControls();
+                    updatePosControls();
+                    render();
+                    push();
+                }
+            };
+        }
+        if ($('#layer-del')) $('#layer-del').onclick = deleteActiveLayer;
+
+        const addDecor = (opts) => {
+            if (!S.decors) S.decors = [];
+            if (!S.layers) S.layers = DEFAULT_LAYERS();
+            const nextNum = S.decors.reduce((m, x) => Math.max(m, parseInt(x.id.slice(1), 10) || 0), 0) + 1;
+            const id = 'd' + nextNum;
+            const [W, H] = ASP[S.asp] || ASP.poster;
+            const item = Object.assign({
+                id,
+                kind: 'proc',
+                styleType: 'tape',
+                x: Math.round(W * 0.35 + (Math.random() - 0.5) * 60),
+                y: Math.round(H * 0.25 + (Math.random() - 0.5) * 60),
+                w: 140,
+                h: 44,
+                rot: Math.round((Math.random() - 0.5) * 16),
+                colorRole: ($('#decor-color') && $('#decor-color').value) || 'b',
+                blend: 'ink'
+            }, opts);
+            S.decors.push(item);
+            S.layers.push(id);
+            activeTarget = id;
+            updatePosControls();
+            render();
+            push();
+            return id;
+        };
+
+        if ($('#btn-add-decor')) {
+            $('#btn-add-decor').onclick = () => {
+                const st = ($('#decor-kind') && $('#decor-kind').value) || 'tape';
+                const dims = {
+                    tape: [130, 34],
+                    stamp: [110, 110],
+                    squiggle: [160, 28],
+                    rule: [260, 18],
+                    block: [180, 110],
+                    sticker: [130, 64],
+                    deckle: [320, 26]
+                }[st] || [140, 60];
+                addDecor({ kind: 'proc', styleType: st, w: dims[0], h: dims[1] });
+            };
+        }
+
+        if ($('#decor-file')) {
+            $('#decor-file').onchange = e => {
+                const f = e.target.files[0];
+                if (!f) return;
+                const r = new FileReader;
+                r.onload = () => {
+                    const id = addDecor({ kind: 'image', w: 140, h: 140, rot: 0, blend: 'opaque' });
+                    setDecorImage(id, r.result);
+                };
+                r.readAsDataURL(f);
+                e.target.value = '';
+            };
+        }
 
         $('#clr').onclick = () => {
             S.f = Object.fromEntries(FD.map(([k]) => [k, '']));
@@ -5131,10 +5736,12 @@
         };
 
         document.querySelectorAll('.dice').forEach(b => b.onclick = () => {
+            const act = b.dataset.d;
+            if (S.locks && S.locks[act]) return;
             b.classList.remove('roll');
             void b.offsetWidth;
             b.classList.add('roll');
-            DICE[b.dataset.d]();
+            DICE[act]();
             sync();
             push();
         });
@@ -5158,7 +5765,22 @@
                 render();
                 return;
             }
-            if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() != 'z') return;
+            if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+            if (activeTarget && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+                e.preventDefault();
+                const step = e.shiftKey ? 16 : 4;
+                if (e.key === 'ArrowUp') nudge(0, -1, step);
+                else if (e.key === 'ArrowDown') nudge(0, 1, step);
+                else if (e.key === 'ArrowLeft') nudge(-1, 0, step);
+                else if (e.key === 'ArrowRight') nudge(1, 0, step);
+                return;
+            }
+            if (activeTarget && (e.key === 'Backspace' || e.key === 'Delete')) {
+                e.preventDefault();
+                deleteActiveLayer();
+                return;
+            }
+            if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() != 'z') return;
             e.preventDefault();
             go(e.shiftKey ? 1 : -1);
         };
@@ -5177,16 +5799,20 @@
             if (!f) return;
             const r = new FileReader;
             r.onload = () => {
-                setPhoto(r.result);
-                try { localStorage.flp = r.result; } catch (x) { }
+                setPhoto(r.result, activePhotoId);
+                if (activePhotoId === 'p1') {
+                    try { localStorage.flp = r.result; } catch (x) { }
+                }
             };
             r.readAsDataURL(f);
             e.target.value = '';
         };
 
         $('#rm').onclick = () => {
-            setPhoto('');
-            try { localStorage.flp = ''; } catch (e) { }
+            setPhoto('', activePhotoId);
+            if (activePhotoId === 'p1') {
+                try { localStorage.flp = ''; } catch (e) { }
+            }
         };
 
         if ($('#qr-show')) {
@@ -5259,9 +5885,23 @@
             $('#qs').onchange = push;
         }
 
+        if ($('#ps')) {
+            $('#ps').oninput = () => {
+                const slot = (S.photos || []).find(x => x.id === activePhotoId);
+                if (slot) slot.s = +$('#ps').value;
+                if (activePhotoId === 'p1') S.ps = +$('#ps').value;
+                if (activeTarget === activePhotoId || activeTarget === 'p') updatePosControls();
+                render();
+                sv();
+            };
+            $('#ps').onchange = push;
+        }
+
         $$('#photo-blend-tabs .target-tab').forEach(btn => {
             btn.onclick = () => {
-                S.photoBlend = btn.dataset.blend;
+                const slot = (S.photos || []).find(x => x.id === activePhotoId);
+                if (slot) slot.blend = btn.dataset.blend;
+                if (activePhotoId === 'p1') S.photoBlend = btn.dataset.blend;
                 $$('#photo-blend-tabs .target-tab').forEach(b => {
                     b.classList.toggle('active', b === btn);
                 });
@@ -5271,7 +5911,13 @@
             };
         });
 
-        $('#sr').onclick = () => save('flyer-recipe.json', JSON.stringify({ S, photo: PH.src || '', qrSrc: QR.src || '' }));
+        $('#sr').onclick = () => {
+            const photosSrc = {};
+            Object.entries(PH).forEach(([k, v]) => { if (v && v.src) photosSrc[k] = v.src; });
+            const decorsSrc = {};
+            Object.entries(DECORS).forEach(([k, v]) => { if (v && v.src) decorsSrc[k] = v.src; });
+            save('flyer-recipe.json', JSON.stringify({ S, photo: PH.src || '', photosSrc, decorsSrc, qrSrc: QR.src || '' }));
+        };
 
         const ld = look => e => {
             const f = e.target.files[0];
@@ -5282,18 +5928,18 @@
                     n.f = S.f;
                     n.format = S.format;
                 }
-                if (!n.format) n.format = 'freeform';
-                S = Object.assign({}, S, n);
-                if (!S.pos.q) S.pos.q = [0, 0];
-                if (S.jit.q === undefined) S.jit.q = 0;
-                if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
-                if (S.density === undefined) S.density = 0.5;
-                if (!S.fontGroup) S.fontGroup = FG();
-                if (!S.textTransform) S.textTransform = TT();
-                if (!S.letterSpacing) S.letterSpacing = LS();
-                if (!S.lineHeight) S.lineHeight = LH();
+                S = migrateState(Object.assign({}, S, n));
                 if (!look) {
-                    setPhoto(j.photo || '');
+                    PH = {};
+                    if (j.photosSrc) {
+                        Object.entries(j.photosSrc).forEach(([pid, src]) => setPhoto(src, pid));
+                    } else {
+                        setPhoto(j.photo || '', 'p1');
+                    }
+                    DECORS = {};
+                    if (j.decorsSrc) {
+                        Object.entries(j.decorsSrc).forEach(([did, src]) => setDecorImage(did, src));
+                    }
                     if (j.qrSrc) setQR(j.qrSrc);
                     else if (S.qr.text) generateQRFromText(S.qr.text);
                     else setQR('');
@@ -5333,14 +5979,67 @@
             };
         });
 
-        // Drag elements on flyer canvas with position slider synchronization
+        // Drag elements on flyer canvas with snap guides & position slider synchronization
         const cv = $('#cv'); let dg = null;
+        function computeSnap(k, rawPosX, rawPosY, box, W, H) {
+            snapGuides = { x: [], y: [] };
+            if (!box) return [rawPosX, rawPosY];
+            const dxOffset = rawPosX - dg.p[0];
+            const dyOffset = rawPosY - dg.p[1];
+            const curX = dg.box.x + dxOffset;
+            const curY = dg.box.y + dyOffset;
+            const bw = dg.box.w, bh = dg.box.h;
+
+            const xTargets = [W / 2, W * 0.08, W * 0.92];
+            const yTargets = [H / 2, H * 0.052, H * 0.948];
+            B.forEach(b => {
+                if (b.k === k) return;
+                xTargets.push(b.x, b.x + b.w / 2, b.x + b.w);
+                yTargets.push(b.y, b.y + b.h / 2, b.y + b.h);
+            });
+
+            let snapX = rawPosX, snapY = rawPosY;
+            const thresh = 6;
+            const xEdges = [curX, curX + bw / 2, curX + bw];
+            for (const tx of xTargets) {
+                let hit = false;
+                for (const ex of xEdges) {
+                    if (Math.abs(ex - tx) <= thresh) {
+                        snapX += Math.round(tx - ex);
+                        snapGuides.x.push(tx);
+                        hit = true;
+                        break;
+                    }
+                }
+                if (hit) break;
+            }
+            const yEdges = [curY, curY + bh / 2, curY + bh];
+            for (const ty of yTargets) {
+                let hit = false;
+                for (const ey of yEdges) {
+                    if (Math.abs(ey - ty) <= thresh) {
+                        snapY += Math.round(ty - ey);
+                        snapGuides.y.push(ty);
+                        hit = true;
+                        break;
+                    }
+                }
+                if (hit) break;
+            }
+            return [snapX, snapY];
+        }
+
         cv.onpointerdown = e => {
             const r = cv.getBoundingClientRect(), s = r.width / ASP[S.asp][0], x = (e.clientX - r.left) / s, y = (e.clientY - r.top) / s;
             const h = [...B].reverse().find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
             if (h) {
                 activeTarget = h.k;
-                dg = { k: h.k, x, y, p: [...S.pos[h.k]], s };
+                if (/^p\d+$/.test(h.k)) {
+                    activePhotoId = h.k;
+                    updatePhotoSlotTabs();
+                    syncPhotoControls();
+                }
+                dg = { k: h.k, x, y, p: [...getTargetPos(h.k)], box: { ...h }, s };
                 cv.setPointerCapture(e.pointerId);
                 updatePosControls();
                 render();
@@ -5354,12 +6053,13 @@
         };
 
         cv.onpointermove = e => {
-            const r = cv.getBoundingClientRect(), s = r.width / ASP[S.asp][0], x = (e.clientX - r.left) / s, y = (e.clientY - r.top) / s;
+            const [W, H] = ASP[S.asp];
+            const r = cv.getBoundingClientRect(), s = r.width / W, x = (e.clientX - r.left) / s, y = (e.clientY - r.top) / s;
             if (dg) {
-                S.pos[dg.k] = [
-                    Math.round(dg.p[0] + x - dg.x),
-                    Math.round(dg.p[1] + y - dg.y)
-                ];
+                const rawX = Math.round(dg.p[0] + x - dg.x);
+                const rawY = Math.round(dg.p[1] + y - dg.y);
+                const [sx, sy] = computeSnap(dg.k, rawX, rawY, dg.box, W, H);
+                setTargetPos(dg.k, sx, sy);
                 render();
                 updatePosControls();
             } else {
@@ -5371,6 +6071,8 @@
         cv.onpointerup = cv.onpointercancel = () => {
             if (dg) {
                 dg = null;
+                snapGuides = { x: [], y: [] };
+                render();
                 push();
             }
         };
