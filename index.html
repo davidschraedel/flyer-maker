@@ -5,8 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Flyer Maker</title>
+    <link rel="icon" type="image/svg+xml" href="flyer-maker-icon.svg">
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&family=Fraunces:wght@100..900&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300..700&family=Archivo:wght@100..900&family=Syne:wght@400..800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&family=Fraunces:wght@100..900&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300..700&family=Archivo:wght@100..900&family=Syne:wght@400..800&family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Jost:wght@300..800&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -126,9 +127,16 @@
 
         .header-title-group {
             display: flex;
-            align-items: baseline;
-            gap: 14px;
+            align-items: center;
+            gap: 12px;
             flex-wrap: wrap;
+        }
+
+        .header-logo {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: block;
         }
 
         h1 {
@@ -1175,6 +1183,7 @@
     <div class="app-shell">
         <header>
             <div class="header-title-group">
+                <img src="flyer-maker-icon.svg" alt="" class="header-logo">
                 <h1>Flyer <em>Maker</em></h1>
                 <p>Text and photos stay on device. Never sent anywhere.</p>
             </div>
@@ -1612,7 +1621,10 @@
             ['Fraunces', 'Space Grotesk'],
             ['Archivo', 'Archivo'],
             ['Syne', 'Space Mono'],
-            ['Space Grotesk', 'Fraunces']
+            ['Space Grotesk', 'Fraunces'],
+            ['Bodoni Moda', 'Space Grotesk'],
+            ['Jost', 'Space Grotesk'],
+            ['Bricolage Grotesque', 'Space Grotesk']
         ];
 
         // 16 curated high-contrast classic graphic design palettes
@@ -1640,7 +1652,11 @@
             ['#f7f3eb', '#2b2520', '#b08968'], // 20 Birch & Clay (Oat paper, Umber, Soft clay)
             ['#f5eff2', '#2d2329', '#8e5b73'], // 21 Dusty Rose (Soft blush, Plum ink, Muted mauve)
             ['#eff2ee', '#222823', '#6b705c'], // 22 Olive Paper (Soft sage mist, Charcoal moss, Muted olive)
-            ['#26282e', '#d8dce3', '#7aa2f0']  // 23 Mid-Slate Print (Neutral charcoal, Soft silver, Calm cobalt)
+            ['#26282e', '#d8dce3', '#7aa2f0'], // 23 Mid-Slate Print (Neutral charcoal, Soft silver, Calm cobalt)
+            ['#f8f7f4', '#161615', '#7c7870'], // 24 Quiet Editorial (Alabaster vellum, Severe obsidian, Museum stone)
+            ['#f3ead3', '#1e2d3d', '#c85a32'], // 25 Mid-Century Print (Cream newsprint, Slate navy, Burnt terracotta)
+            ['#ecebe6', '#0d0d0d', '#404040'], // 26 Painted & Photocopied (Raw cardstock, Xerox black, Toner charcoal)
+            ['#f5f2e9', '#111111', '#d62828']  // 27 Bauhaus Grid (Warm drafting paper, Bauhaus black, Primary vermilion)
         ];
 
         // Available textures
@@ -1661,7 +1677,11 @@
             mini: { n: '2020 minimalist', p: 2, f: 1, x: 'none', l: 2 },
             clip: { n: 'Clip-art Deluxe', p: 3, f: 4, x: 'none', l: 2 },
             print: { n: 'Old printer', p: 4, f: 3, x: 'dots', l: 0 },
-            zine: { n: 'Zine collage', p: 6, f: 0, x: 'coarse', l: 1 }
+            zine: { n: 'Zine collage', p: 6, f: 0, x: 'coarse', l: 1 },
+            editorial: { n: 'Quiet editorial', p: 24, f: 5, x: 'none', l: 2 },
+            midcentury: { n: 'Mid-century print', p: 25, f: 7, x: 'paper', l: 0 },
+            photocopy: { n: 'Painted & photocopied', p: 26, f: 3, x: 'coarse', l: 0 },
+            bauhaus: { n: 'Bauhaus', p: 27, f: 6, x: 'grid', l: 0 }
         };
 
         const ASP = {
@@ -2715,7 +2735,8 @@
             const [pa, a, b] = S.pal, r = rng(S.seed + 1), st = S.style, L = LAY[S.lay], f = S.f, [tf, bf] = PR[S.font], bx = [];
             const dens = S.density !== undefined ? S.density : 0.5;
             const densOffset = (dens - 0.5) * 2; // -1 (Quiet) to +1 (Loud)
-            const mw = W * (0.84 + densOffset * 0.08);
+            const marginRatio = st == 'editorial' ? 0.15 : (st == 'bauhaus' ? 0.10 : 0.08);
+            const mw = W * (st == 'editorial' ? (0.70 + densOffset * 0.06) : (0.84 + densOffset * 0.08));
             const marginMult = 1 - densOffset * 0.28;
             const baseDim = Math.min(W, H * 0.88);
             let bodyScale = (S.bs || 1) * (1 + densOffset * 0.08);
@@ -2848,6 +2869,154 @@
                     c.restore();
                 }
             }
+            if (st == 'editorial') {
+                c.save();
+                c.strokeStyle = b;
+                c.lineWidth = 0.75;
+                if (fmt === 'freeform') {
+                    c.globalAlpha = 0.55;
+                    c.beginPath();
+                    c.moveTo(W * 0.15, H * 0.055);
+                    c.lineTo(W * 0.85, H * 0.055);
+                    c.moveTo(W * 0.15, H * 0.945);
+                    c.lineTo(W * 0.85, H * 0.945);
+                    c.stroke();
+                    // Tiny editorial colophon diamond at top & bottom center
+                    c.fillStyle = b;
+                    c.globalAlpha = 0.65;
+                    [H * 0.055, H * 0.945].forEach(cy => {
+                        c.save();
+                        c.translate(W * 0.5, cy);
+                        c.rotate(PI / 4);
+                        c.fillRect(-2.5, -2.5, 5, 5);
+                        c.restore();
+                    });
+                } else {
+                    c.globalAlpha = 0.45;
+                    c.beginPath();
+                    c.moveTo(W * 0.10, H * 0.022);
+                    c.lineTo(W * 0.90, H * 0.022);
+                    c.moveTo(W * 0.10, H * 0.978);
+                    c.lineTo(W * 0.90, H * 0.978);
+                    c.stroke();
+                }
+                c.restore();
+            }
+            if (st == 'midcentury') {
+                c.save();
+                if (fmt === 'freeform') {
+                    // Geometric accent block with deliberate offset litho misregistration (2, -2)
+                    const gx = W * (0.72 + (r() - 0.5) * 0.08);
+                    const gy = H * (0.14 + (r() - 0.5) * 0.06);
+                    const gr = W * 0.12;
+                    c.fillStyle = b;
+                    c.globalAlpha = 0.18;
+                    c.beginPath();
+                    c.arc(gx, gy, gr, 0, PI, true);
+                    c.closePath();
+                    c.fill();
+                    c.save();
+                    c.translate(2, -2);
+                    c.strokeStyle = a;
+                    c.globalAlpha = 0.22;
+                    c.lineWidth = 1.5;
+                    c.beginPath();
+                    c.arc(gx, gy, gr, 0, PI, true);
+                    c.closePath();
+                    c.stroke();
+                    c.restore();
+                    // Clean municipal rules
+                    c.strokeStyle = a;
+                    c.globalAlpha = 0.7;
+                    c.lineWidth = 1.5;
+                    c.beginPath();
+                    c.moveTo(W * 0.08, H * 0.042);
+                    c.lineTo(W * 0.92, H * 0.042);
+                    c.moveTo(W * 0.08, H * 0.958);
+                    c.lineTo(W * 0.92, H * 0.958);
+                    c.stroke();
+                } else {
+                    c.strokeStyle = a;
+                    c.globalAlpha = 0.55;
+                    c.lineWidth = 1.5;
+                    c.beginPath();
+                    c.moveTo(W * 0.06, H * 0.02);
+                    c.lineTo(W * 0.94, H * 0.02);
+                    c.moveTo(W * 0.06, H * 0.98);
+                    c.lineTo(W * 0.94, H * 0.98);
+                    c.stroke();
+                }
+                c.restore();
+            }
+            if (st == 'photocopy') {
+                c.save();
+                if (fmt === 'freeform') {
+                    // High-contrast binarized photocopy toner specks & scanner edge streak
+                    c.fillStyle = a;
+                    c.globalAlpha = 0.28;
+                    for (let i = 0; i < 160; i++) {
+                        const sx = r() * W, sy = r() * H, sz = 0.8 + r() * 2.2;
+                        c.fillRect(sx, sy, sz, sz);
+                    }
+                    // Left scanner edge toner drag
+                    c.globalAlpha = 0.18;
+                    for (let i = 0; i < 28; i++) {
+                        const sy = r() * H;
+                        c.fillRect(W * 0.012 + (r() - 0.5) * 4, sy, 1.5 + r() * 2, 6 + r() * 24);
+                    }
+                    // Rough hand-painted gouache accent bar at bottom margin
+                    c.globalAlpha = 0.85;
+                    c.beginPath();
+                    const bx0 = W * 0.08, bx1 = W * 0.92, by0 = H * 0.952;
+                    c.moveTo(bx0, by0 - 2 + (r() - 0.5) * 2);
+                    for (let x = bx0; x <= bx1; x += 24) {
+                        c.lineTo(x, by0 - 2 + (r() - 0.5) * 2.5);
+                    }
+                    for (let x = bx1; x >= bx0; x -= 24) {
+                        c.lineTo(x, by0 + 3 + (r() - 0.5) * 2.5);
+                    }
+                    c.closePath();
+                    c.fill();
+                } else {
+                    c.fillStyle = a;
+                    c.globalAlpha = 0.22;
+                    for (let i = 0; i < 70; i++) {
+                        const edge = r() < 0.5 ? r() * W * 0.04 : W * (0.96 + r() * 0.04);
+                        c.fillRect(edge, r() * H, 1.5, 1.5);
+                    }
+                }
+                c.restore();
+            }
+            if (st == 'bauhaus') {
+                c.save();
+                if (fmt === 'freeform') {
+                    // Heavy geometric bars running to canvas bleed
+                    const barW = W * 0.032;
+                    c.fillStyle = b;
+                    c.globalAlpha = 0.95;
+                    c.fillRect(0, 0, barW, H);
+                    c.fillStyle = a;
+                    c.fillRect(barW, H * 0.035, W - barW, 10);
+                    c.fillRect(barW, H * 0.955, W - barW, 6);
+                    // Asymmetric primary geometric block accent
+                    c.fillStyle = b;
+                    c.globalAlpha = 0.22;
+                    c.beginPath();
+                    c.arc(W * 0.84, H * 0.18, W * 0.09, 0, PI * 2);
+                    c.fill();
+                    c.fillStyle = a;
+                    c.globalAlpha = 0.16;
+                    c.fillRect(W * 0.72, H * 0.18, W * 0.12, W * 0.12);
+                } else {
+                    const barW = W * 0.018;
+                    c.fillStyle = b;
+                    c.fillRect(0, 0, barW, H);
+                    c.fillStyle = a;
+                    c.fillRect(barW, H * 0.015, W - barW, 3);
+                    c.fillRect(barW, H * 0.982, W - barW, 3);
+                }
+                c.restore();
+            }
 
             // Shared typography formatting and line wrapping
             const groupFont = (gk, fallback) => (S.fontGroup && S.fontGroup[gk]) || fallback;
@@ -2946,8 +3115,8 @@
                 let baseX = customBaseX;
                 if (baseX === undefined) {
                     if (al === 1) baseX = W * 0.50;
-                    else if (al === 2) baseX = W * 0.92;
-                    else baseX = W * 0.08;
+                    else if (al === 2) baseX = W * (1 - marginRatio);
+                    else baseX = W * marginRatio;
                 } else {
                     if (al === 1) baseX += useMw / 2;
                     else if (al === 2) baseX += useMw;
@@ -4321,8 +4490,16 @@
                 let th = titleLines.length ? titleLines.length * ts * titleStepMult : 0;
 
                 // 2. Pre-calculate Info block
+                const toRomanYear = str => String(str || '').replace(/\b(19\d\d|20\d\d)\b/g, yr => {
+                    let n = parseInt(yr, 10);
+                    const vals = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+                    let res = '';
+                    for (const [v, sym] of vals) { while (n >= v) { res += sym; n -= v; } }
+                    return res;
+                });
+                const dateDisplay = st == 'editorial' ? toRomanYear(f.date) : f.date;
                 const infoList = [
-                    ['When', [f.date, f.time].filter(Boolean).join(' · ')],
+                    ['When', [dateDisplay, f.time].filter(Boolean).join(' · ')],
                     ['Where', [f.venue, f.addr].filter(Boolean).join('\n')],
                     ['Host', f.host]
                 ].filter(([_, v]) => Boolean(v));
@@ -4363,8 +4540,8 @@
                 // 4. Dynamic Auto-Fit Calculation
                 const safeTopMin = S.safe ? (H * 0.105 + 12) : 0;
                 const safeBotMin = S.safe ? (H * 0.125 + 12) : 0;
-                const topMargin = Math.max(20, H * 0.052 * marginMult, safeTopMin);
-                const botMargin = Math.max(20, H * 0.052 * marginMult, safeBotMin);
+                const topMargin = Math.max(20, H * (st == 'editorial' ? 0.085 : 0.052) * marginMult, safeTopMin);
+                const botMargin = Math.max(20, H * (st == 'editorial' ? 0.085 : 0.052) * marginMult, safeBotMin);
                 const availH = H - topMargin - botMargin;
                 let totH = th + ih + mh;
 
@@ -4415,21 +4592,85 @@
                 blk('t', () => {
                     F(S.tw, ts, tfGroup, 't');
                     titleLines.forEach((l, i) => {
+                        const ly = i * ts * titleStepMult;
                         if (st == 'clip') {
                             c.fillStyle = b;
-                            drawTextLS(l, 3, i * ts * titleStepMult + 3, 't');
+                            drawTextLS(l, 3, ly + 3, 't');
+                        } else if (st == 'midcentury') {
+                            c.save();
+                            c.translate(2, -2);
+                            c.globalAlpha = 0.35;
+                            c.fillStyle = b;
+                            drawTextLS(l, 0, ly, 't');
+                            c.restore();
                         }
                         c.fillStyle = a;
-                        drawTextLS(l, 0, i * ts * titleStepMult, 't');
+                        drawTextLS(l, 0, ly, 't');
                     });
+                    if (st == 'photocopy' && titleLines.length) {
+                        // Rough toner-bite & hand-painted underline
+                        c.save();
+                        c.fillStyle = pa;
+                        const padX = c.textAlign === 'center' ? -mw * 0.35 : (c.textAlign === 'right' ? -mw * 0.7 : 0);
+                        for (let k2 = 0; k2 < 24; k2++) {
+                            c.fillRect(padX + r() * mw * 0.7, r() * th, 1 + r() * 2.5, 1 + r() * 2);
+                        }
+                        c.fillStyle = b;
+                        c.globalAlpha = 0.75;
+                        const ulW = Math.min(mw * 0.75, Math.max(...titleLines.map(l => c.measureText(l).width)));
+                        const ulX = c.textAlign === 'center' ? -ulW / 2 : (c.textAlign === 'right' ? -ulW : 0);
+                        c.fillRect(ulX, th + 2, ulW, 3);
+                        c.restore();
+                    }
+                    if (st == 'editorial' && titleLines.length) {
+                        c.save();
+                        c.strokeStyle = b;
+                        c.globalAlpha = 0.55;
+                        c.lineWidth = 0.75;
+                        const ruleW = Math.min(mw, 120);
+                        const rx = c.textAlign === 'center' ? -ruleW / 2 : (c.textAlign === 'right' ? -ruleW : 0);
+                        c.beginPath();
+                        c.moveTo(rx, th + 8);
+                        c.lineTo(rx + ruleW, th + 8);
+                        c.stroke();
+                        c.restore();
+                    }
+                    if (st == 'bauhaus' && titleLines.length) {
+                        c.save();
+                        c.fillStyle = a;
+                        const ruleW = Math.min(mw, 180);
+                        const rx = c.textAlign === 'center' ? -ruleW / 2 : (c.textAlign === 'right' ? -ruleW : 0);
+                        c.fillRect(rx, th + 6, ruleW, 4);
+                        c.restore();
+                    }
                     return th;
                 }, undefined, undefined, undefined, th);
 
                 // Render Info block (i)
                 blk('i', () => {
+                    if (st == 'midcentury' && ih > 0) {
+                        // Curved rounded rectangular copy pod
+                        c.save();
+                        const podPad = 12;
+                        const podX = c.textAlign === 'center' ? -mw / 2 : (c.textAlign === 'right' ? -mw : 0);
+                        c.fillStyle = b;
+                        c.globalAlpha = 0.08;
+                        c.beginPath();
+                        if (c.roundRect) c.roundRect(podX - podPad, -podPad * 0.6, mw + podPad * 2, ih + podPad * 0.8, 14);
+                        else c.rect(podX - podPad, -podPad * 0.6, mw + podPad * 2, ih + podPad * 0.8);
+                        c.fill();
+                        c.strokeStyle = a;
+                        c.globalAlpha = 0.35;
+                        c.lineWidth = 1.5;
+                        c.stroke();
+                        c.restore();
+                    }
                     let y = 0;
                     measuredInfo.forEach(({ label, valLines }) => {
                         F(700, Math.max(9, baseDim * 0.023 * infoScale), bfInfo, 'i');
+                        if (st == 'editorial' && !(S.letterSpacing && S.letterSpacing.i) && 'letterSpacing' in c) {
+                            c.letterSpacing = '2px';
+                        }
                         c.fillStyle = b;
                         drawTextLS(applyCase(label, 'i', true), 0, y, 'i');
                         y += infoHeaderAdv;
