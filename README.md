@@ -16,11 +16,15 @@ Most generated invites share the same tells: neon palettes, confetti, clip-art i
 ## Features
 
 ### Content & Typography
-- **Structured event copy**: Editable title, host, date and time, venue, address, selling line, things to bring, perks, hidden-question notes, and next step.
-- **Six starting design styles**: Riso two-ink, Swiss grid, 2020 minimalist, Clip-art Deluxe, Old printer, and Zine collage.
-- **Type pairings & weights**: 5 curated pairings (Bricolage Grotesque, Fraunces, Space Grotesk, Space Mono, Archivo, Syne) with adjustable title weight (300–900), body weight (300–700), title size scale (20%–160%), and body text size scale (50%–150%).
-- **Curated color palettes**: 16 high-contrast classic palettes + procedural harmonic color generation, with manual color pickers for paper and inks.
-- **Tactile textures**: Grain, halftone dots, coarse fiber, vintage paper, subtle grid, or clean ink.
+- **41 Document Formats**: Categorized format picker (`Freeform`, `Note Passed in Class`, `Museum Wall Label`, `Production Call Sheet`, `Classifieds`, reusable `Opening Crawl`, `Billing Block`, and `Held Sign / Phone`, plus 33 signature real-world document formats including `Tear-off Tabs`, `Redacted Case File`, `Library Checkout Card`, `Race Bib`, `Official Street-Closure Notice`, `Garment Care Tag`, `Prix Fixe Menu`, `Terminal / Man Page`, `Sign-up Sheet`, `Mundane Notice`, `Almanac / Tide Table`, `Listing`, `Band Farewell-Tour Poster`, `Judge's Scorecard & Ballot`, `Entry Form with Stub`, `Name Tag`, `Buy-in Receipt`, `Scantron Sheet`, `Fight Card`, `Song Request Slip`, `Channel Selector`, `Lanyard Badge`, `Change-of-Address Card`, `Family Tree / Yearbook Page`, `Route Grade Card`, `Trail Sign`, `Ticket Stub / Film Slate`, `Paint-by-Numbers`, `Produce Crate Label`, `Hang Tag`, `Order Ticket`, `Appointment Card`, and `Work Order`), each with tailored field labels, hints, and keyed example copy pools.
+- **Structured event copy**: Editable title, host, crew/roles (for call sheets), date and time, venue, address, selling line, things to bring/details, perks, hidden-question notes (with quick-add chips), and next step/RSVP.
+- **14 Design Styles**:
+  - *Core*: Riso two-ink, Swiss grid, 2020 minimalist, Clip-art Deluxe, Old printer, and Zine collage.
+  - *Print & Editorial*: Quiet editorial, Mid-century print, Painted & photocopied, and Bauhaus.
+  - *High-Concept*: Cinematic / Movie poster (with Late-70s Space Opera, 90s Thriller, and Early-2000s Blockbuster variants), Stick-figure sign holder (with sign/flyer/phone prop, scale, position, tilt dice, and head cutout shapes), Rave '95, and 90s internet cat.
+- **Type pairings & per-element typography**: 12 curated pairings (including Bricolage Grotesque, Fraunces, Space Grotesk, Space Mono, Archivo, Syne, Bodoni Moda, Jost, Cinzel, Oswald, and Anton) with adjustable title weight (300–900), body weight (300–700), title size scale (20%–160%), body text size scale (50%–150%), and per-element font, casing, letter-spacing, and line-height overrides.
+- **Curated color palettes**: 32 high-contrast palettes + procedural harmonic color generation, with manual color pickers for paper and inks.
+- **Tactile textures**: Riso grain, Halftone dots, Angled scanlines, Swiss grid, Photocopy Xerox, Dot screen, Pulp paper, or None (Clean).
 
 ### Precision Placement & Spacing
 - **Direct canvas manipulation**: Click and drag title, info, copy, or photo right on the flyer preview with touch support for phones.
@@ -29,25 +33,22 @@ Most generated invites share the same tells: neon palettes, confetti, clip-art i
 - **Tilt & angle control**: Tilt any element from -20° to +20° to give layouts hand-pasted character.
 - **D-Pad nudging**: Step buttons (↑, ↓, ←, →) with 4px fine and 16px coarse increments.
 - **Alignment controls**: Quick Left, Center, or Right alignment per element or across the flyer.
-- **Vertical rhythm**: Block gap multiplier (0.2x–2.0x) and a 1-click **Auto-Fit & Space** tool to naturally distribute content.
+- **Vertical rhythm & density**: Block gap multiplier, global layout density slider, and a 1-click **Auto-Fit & Space** tool to naturally distribute content.
+- **Layer ordering**: Reorder text blocks, photos, decorations, and QR code layers.
 
 ### Controlled Randomness
-- **4-way shuffle grid**:
-  - **Layout**: Cycle composition structures and text anchor placements.
-  - **Texture**: Roll texture overlays.
-  - **Scatter & Tilt**: Randomize element angles and scatter for copy and photo only, keeping background decor intact.
-  - **Background Decor**: Randomize procedural background ornaments (riso ink circles, zine tape and squiggles, clip-art starbursts) without disturbing text layout or photo positions.
-- **Per-control dice**: Quick randomizers for color palette, font pairing, and example copy.
+- **Dice & per-control locks**: Randomize layout, scatter & tilt, background decor (with editable/copyable seed), color palette, font pairing, texture, and example copy—with individual lock buttons to protect any setting from shuffling.
 
-### Photos & Imagery
-- **Photo uploads**: Add, reposition, scale (30%–180%), and tilt photos directly on the flyer.
+### Photos, Decorations & QR Codes
+- **Multi-photo & decoration slots**: Upload multiple photos or custom/procedural decorations (tape, stamps, deckle edges, shapes), and reposition, scale, and tilt them directly on the flyer.
 - **Style-aware blend modes**: Switch between translucent **Riso Ink Blend** (multiply pass overlapping background inks) and solid **Opaque Cutout** when working in the Riso style.
+- **Built-in QR code slot**: Toggleable, crisp nearest-neighbor QR code block for RSVP links or event pages.
 
-### Formats, Safety & Export
-- **Canvas sizes**: Poster (4:5), Square (1:1), Story (9:16), and Letter (Print), with an optional Story safe-zone guide.
+### Canvas Sizes, Safety & Export
+- **Canvas sizes**: Poster (4:5), Square (1:1), Story (9:16), Print: Letter, and Print: 5×7", with an optional Story safe-zone guide and 1-Ink B&W photocopy preview.
 - **Readability guard & copy lint**: Live WCAG contrast checks and canvas overflow alerts that guide without blocking.
 - **Undo, redo & autosave**: Full history with `Cmd/Ctrl+Z` shortcuts and automatic local storage persistence.
-- **High-resolution export**: Instant PNG export at web sizes (1080px, 1600px) and print-ready 300 DPI (2550px).
+- **High-resolution export**: Instant PNG export at web sizes (1080px, 1600px) and print-ready 300 DPI matching the active preset (1500px for 5×7", 2400px for Poster/Square, 2550px for Letter).
 - **Recipe files**: Save complete flyer recipes (`.json`) to recreate a design exactly, or load "look only" to apply a saved visual style to new event words.
 - **Theme support**: Dark and light modes with system preference auto-detection.
 
