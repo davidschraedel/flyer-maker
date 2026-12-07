@@ -239,8 +239,7 @@
         }
 
         .controls-col::-webkit-scrollbar-thumb {
-            background: var(--fg);
-            opacity: 0.3;
+            background: color-mix(in srgb, var(--fg) 25%, transparent);
             border-radius: 4px;
         }
 
@@ -353,7 +352,7 @@
         }
 
         .target-tab:hover:not(.active) {
-            background: rgba(0, 0, 0, 0.06);
+            background: color-mix(in srgb, var(--fg) 8%, transparent);
         }
 
         .target-tab.active {
@@ -367,7 +366,7 @@
         .format-section {
             margin-bottom: 12px;
             padding-bottom: 10px;
-            border-bottom: 1px dashed var(--fg);
+            border-bottom: 1px dashed var(--border);
         }
 
         .format-header {
@@ -446,7 +445,7 @@
             margin: 6px 0 10px;
             padding: 8px 10px;
             background: var(--bg);
-            border: 1px solid var(--fg);
+            border: var(--border-width) solid var(--border);
             border-radius: 8px;
         }
 
@@ -466,12 +465,12 @@
         .chip-btn {
             font: 700 11px/1 "Space Grotesk", system-ui, sans-serif;
             background: var(--card);
-            border: 1px solid var(--fg);
+            border: 1px solid var(--border);
             border-radius: 999px;
             padding: 5px 9px;
             color: var(--fg);
             cursor: pointer;
-            box-shadow: 1px 1px 0 var(--fg);
+            box-shadow: 1px 1px 0 var(--border);
             transition: all 0.12s ease;
             user-select: none;
             min-height: 26px;
@@ -481,9 +480,10 @@
 
         .chip-btn:hover {
             background: var(--acc);
-            color: #fff;
+            color: var(--acc-fg);
+            border-color: var(--acc);
             transform: translateY(-1px);
-            box-shadow: 2px 2px 0 var(--fg);
+            box-shadow: 2px 2px 0 var(--border);
         }
 
         .chip-btn:active {
@@ -498,8 +498,8 @@
             margin: 6px 0 8px;
             padding: 6px 8px;
             background: var(--bg);
-            border: 1px solid var(--fg);
-            border-radius: 6px;
+            border: var(--border-width) solid var(--border);
+            border-radius: 8px;
         }
 
         .pos-active-title {
@@ -521,7 +521,7 @@
             font-size: 11px !important;
             font-weight: 700;
             border-radius: 5px !important;
-            box-shadow: 1px 1px 0 var(--fg) !important;
+            box-shadow: 1px 1px 0 var(--border) !important;
         }
 
         .align-btn.active {
@@ -554,7 +554,7 @@
             font-family: "Space Mono", monospace;
             font-size: 11px;
             background: var(--bg);
-            border: 1px solid var(--fg);
+            border: 1px solid var(--border);
             padding: 1px 6px;
             border-radius: 4px;
             min-width: 46px;
@@ -564,7 +564,7 @@
         .btn-micro {
             font: 700 10px "Space Mono", monospace;
             background: var(--bg);
-            border: 1px solid var(--fg);
+            border: 1px solid var(--border);
             color: var(--fg);
             border-radius: 4px;
             padding: 1px 5px;
@@ -574,13 +574,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.1s, color 0.1s;
+            transition: background 0.1s, color 0.1s, border-color 0.1s;
         }
 
         .btn-micro:hover:not(:disabled) {
             background: var(--acc);
-            color: #fff;
-            border-color: var(--fg);
+            color: var(--acc-fg);
+            border-color: var(--acc);
         }
 
         .btn-micro:disabled {
@@ -610,7 +610,7 @@
             margin: 10px 0;
             padding: 8px 10px;
             background: var(--bg);
-            border: 1.5px dashed var(--fg);
+            border: 1.5px dashed var(--border);
             border-radius: 8px;
         }
 
@@ -625,7 +625,7 @@
             gap: 2px;
             background: var(--card);
             padding: 2px;
-            border: 1px solid var(--fg);
+            border: 1px solid var(--border);
             border-radius: 6px;
         }
 
@@ -643,18 +643,18 @@
 
         .nudge-step.active {
             background: var(--acc) !important;
-            color: #fff !important;
+            color: var(--acc-fg) !important;
             border-radius: 4px !important;
             font-weight: 700;
         }
 
         .layout-distribution-card {
             background: var(--bg);
-            border: var(--border-width) solid var(--fg);
+            border: var(--border-width) solid var(--border);
             border-radius: 8px;
             padding: 8px 10px;
             margin: 10px 0 8px;
-            box-shadow: 2px 2px 0 var(--fg);
+            box-shadow: var(--shadow);
         }
 
         .dist-header {
@@ -674,7 +674,7 @@
         /* Action card for Export and Recipes */
         .actions-card {
             background: var(--card);
-            border: var(--border-width) solid var(--fg);
+            border: var(--border-width) solid var(--border);
             border-radius: var(--radius);
             padding: 12px 14px;
             box-shadow: var(--shadow);
@@ -836,7 +836,7 @@
             margin-top: 8px;
             padding: 6px 10px;
             background: var(--bg);
-            border: 1.5px solid var(--fg);
+            border: var(--border-width) solid var(--border);
             border-radius: 8px;
             font-size: 12px;
             font-weight: 700;
@@ -881,6 +881,11 @@
             transition: opacity 0.12s, background 0.12s, border-color 0.12s;
         }
 
+        .lock-btn svg {
+            width: 15px;
+            height: 15px;
+            pointer-events: none;
+        }
         .lock-btn:hover {
             opacity: 1;
             border-color: var(--acc) !important;
@@ -930,11 +935,6 @@
             text-align: center;
             cursor: default;
             user-select: none;
-        }
-
-        .shuffle-item:active {
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0 var(--fg);
         }
 
         .btn,
@@ -1144,7 +1144,7 @@
             }
 
             #cv {
-                box-shadow: 4px 4px 0 var(--fg);
+                box-shadow: 3px 3px 0 var(--border);
             }
         }
     </style>
@@ -1161,6 +1161,14 @@
                 <circle cx="8" cy="16" r="1.7" />
                 <circle cx="16" cy="16" r="1.7" />
             </g>
+        </symbol>
+        <symbol id="lock-open" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M8 11V7a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="lock-closed" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </symbol>
     </svg>
 
@@ -1390,7 +1398,7 @@
 
                         <!-- Decoration Color & Label Overrides (shown when a decoration is selected) -->
                         <div id="pos-decor-group"
-                            style="margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--fg);display:none;">
+                            style="margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--border);display:none;">
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                                 <label style="margin:0;font-size:12px;">Decor color
                                     <select id="pos-decor-color" style="margin-top:3px;">
@@ -1407,7 +1415,7 @@
 
                         <!-- Per-Text-Group Typography & Micro-Typography Overrides -->
                         <div id="pos-typo-group"
-                            style="margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--fg);display:none;">
+                            style="margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--border);display:none;">
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
                                 <label style="margin:0;font-size:12px;">Font family
                                     <select id="pos-font" style="margin-top:3px;"></select>
@@ -2930,8 +2938,8 @@
                 });
             };
 
-            // Universal flexible block renderer supporting alignment, jit tilt, pos offsets, and layer z-order
-            const blk = (k, fn, customBaseX, customBaseY, customMw) => {
+            // Universal flexible block renderer supporting alignment, center-pivot jit tilt, pos offsets, and layer z-order
+            const blk = (k, fn, customBaseX, customBaseY, customMw, customH) => {
                 const defaultAl = [0, 0, 1, 2][(S.lay || 0) % 4];
                 const al = (S.al && S.al[k] !== undefined && S.al[k] !== null ? S.al[k] : defaultAl);
                 const useMw = customMw !== undefined ? customMw : mw;
@@ -2949,10 +2957,14 @@
                 const oy = baseYPos + (S.pos[k] ? S.pos[k][1] : 0);
                 const rot = (S.jit && S.jit[k] !== undefined ? S.jit[k] : 0);
                 const boxX = ox - [0, useMw / 2, useMw][al];
+                const hEst = customH !== undefined ? customH : 40;
+                const cx = boxX + useMw / 2;
+                const cy = oy + hEst / 2;
                 layerDrawers[k] = () => {
                     c.save();
-                    c.translate(ox, oy);
+                    c.translate(cx, cy);
                     c.rotate(rot * PI / 180);
+                    c.translate(ox - cx, oy - cy);
                     c.textAlign = ['left', 'center', 'right'][al];
                     c.textBaseline = 'top';
                     const h = fn(al, ox, oy, useMw) || 20;
@@ -3147,16 +3159,18 @@
                 // Render Title
                 blk('t', (al, ox, oy, useMw) => {
                     let y = 0;
-                    F(700, Math.max(11, baseDim * 0.026 * bodyScale), bf);
+                    const tfNote = groupFont('t', tf);
+                    const bfNote = groupFont('t', bf);
+                    F(700, Math.max(11, baseDim * 0.026 * bodyScale), bfNote, 't');
                     c.fillStyle = b;
-                    c.fillText(titleHeader, 0, y);
+                    drawTextLS(applyCase(titleHeader, 't', true), 0, y, 't');
                     y += titleHeaderH;
 
-                    F(S.tw, ts, tf);
+                    F(S.tw, ts, tfNote, 't');
                     c.fillStyle = a;
                     titleLines.forEach(l => {
-                        c.fillText(l, 0, y);
-                        y += ts * 1.06;
+                        drawTextLS(applyCase(l, 't', false), 0, y, 't');
+                        y += ts * ((S.lineHeight && S.lineHeight.t) || 1.06);
                     });
 
                     // Wavy underline
@@ -3174,37 +3188,42 @@
                     c.stroke();
                     c.restore();
                     return th;
-                }, mx, baseY.t, targetTitleW);
+                }, mx, baseY.t, targetTitleW, th);
 
                 // Render Info
                 blk('i', (al, ox, oy, useMw) => {
                     let y = 0;
+                    const bfNoteI = groupFont('i', bf);
+                    const infoLhScale = (S.lineHeight && S.lineHeight.i) ? (S.lineHeight.i / (48 / 38)) : 1;
                     infoLines.forEach(([lbl, v]) => {
-                        F(700, Math.max(11, baseDim * 0.026 * bodyScale), bf);
+                        F(700, Math.max(11, baseDim * 0.026 * bodyScale * (S.is || 1)), bfNoteI, 'i');
                         c.fillStyle = b;
-                        c.fillText(lbl + ':', 0, y);
-                        y += infoLabelH;
+                        drawTextLS(applyCase(lbl + ':', 'i', true), 0, y, 'i');
+                        y += infoLabelH * (S.is || 1);
 
-                        F(S.bw, Math.max(12, baseDim * 0.036 * bodyScale), bf);
+                        F(S.bw, Math.max(12, baseDim * 0.036 * bodyScale * (S.is || 1)), bfNoteI, 'i');
                         c.fillStyle = a;
-                        wrap(v, noteMw).forEach(l => {
-                            c.fillText(l, 0, y);
-                            y += infoStep;
+                        wrap(applyCase(v, 'i', false), noteMw).forEach(l => {
+                            drawTextLS(l, 0, y, 'i');
+                            y += infoStep * (S.is || 1) * infoLhScale;
                         });
                         y += baseDim * 0.010;
                     });
                     return ih;
-                }, mx, baseY.i, noteMw);
+                }, mx, baseY.i, noteMw, ih);
 
                 // Render Details & RSVP Checkboxes
                 blk('m', (al, ox, oy, useMw) => {
                     let y = 0;
+                    const bfNoteM = groupFont('m', bf);
+                    const mScale = S.ms || 1;
+                    const mLhScale = (S.lineHeight && S.lineHeight.m) ? (S.lineHeight.m / 1.28) : 1;
                     noteCopy.forEach(item => {
-                        F(item.bold ? 700 : S.bw, Math.max(10, item.sz), bf);
+                        F(item.bold ? 700 : S.bw, Math.max(10, item.sz * mScale), bfNoteM, 'm');
                         c.fillStyle = item.col;
                         item.lines.forEach(l => {
-                            c.fillText(l, 0, y);
-                            y += item.step;
+                            drawTextLS(applyCase(l, 'm', false), 0, y, 'm');
+                            y += item.step * mScale * mLhScale;
                         });
                         y += baseDim * 0.010;
                     });
@@ -3248,7 +3267,7 @@
                     });
 
                     return mh;
-                }, mx, baseY.m, noteMw);
+                }, mx, baseY.m, noteMw, mh);
 
             } else if (fmt === 'museum') {
                 // ----------------------------------------------------------------
@@ -3433,27 +3452,29 @@
                 // Render Title
                 blk('t', (al, ox, oy, useMw) => {
                     let y = 0;
-                    F(800, artistSz, bf);
+                    const tfMus = groupFont('t', tf);
+                    const bfMusT = groupFont('t', bf);
+                    F(800, artistSz, bfMusT, 't');
                     c.fillStyle = a;
                     artistLines.forEach(l => {
-                        c.fillText(l, 0, y);
+                        drawTextLS(applyCase(l, 't', true), 0, y, 't');
                         y += artistSz * 1.25;
                     });
                     y += 2;
 
-                    F(400, artistSubSz, bf);
+                    F(400, artistSubSz, bfMusT, 't');
                     c.fillStyle = b;
                     artistSubLines.forEach(l => {
-                        c.fillText(l, 0, y);
+                        drawTextLS(applyCase(l, 't', false), 0, y, 't');
                         y += artistSubSz * 1.35;
                     });
                     y += 2;
 
-                    F('italic ' + S.tw, titleSz, tf);
+                    F('italic ' + S.tw, titleSz, tfMus, 't');
                     c.fillStyle = a;
                     workLines.forEach(l => {
-                        c.fillText(l, 0, y);
-                        y += titleSz * 1.18;
+                        drawTextLS(applyCase(l, 't', false), 0, y, 't');
+                        y += titleSz * ((S.lineHeight && S.lineHeight.t) || 1.18);
                     });
 
                     // Hairline divider rule
@@ -3461,74 +3482,80 @@
                     c.fillStyle = a;
                     c.fillRect(0, y, useMw, 1);
                     return th;
-                }, mx, baseY.t, labelMw);
+                }, mx, baseY.t, labelMw, th);
 
                 // Render Info
                 blk('i', (al, ox, oy, useMw) => {
                     let y = 0;
+                    const bfMusI = groupFont('i', bf);
+                    const iScale = S.is || 1;
+                    const iLhScale = (S.lineHeight && S.lineHeight.i) ? (S.lineHeight.i / (48 / 38)) : 1;
                     wrappedInfo.forEach(({ lbl, lines }) => {
-                        F(700, infoLblSz, bf);
+                        F(700, infoLblSz * iScale, bfMusI, 'i');
                         c.fillStyle = b;
-                        c.fillText(lbl, 0, y);
-                        y += infoLblSz * 1.30;
+                        drawTextLS(applyCase(lbl, 'i', true), 0, y, 'i');
+                        y += infoLblSz * 1.30 * iScale;
 
-                        F(S.bw, infoValSz, bf);
+                        F(S.bw, infoValSz * iScale, bfMusI, 'i');
                         c.fillStyle = a;
                         lines.forEach(l => {
-                            c.fillText(l, 0, y);
-                            y += infoStep;
+                            drawTextLS(applyCase(l, 'i', false), 0, y, 'i');
+                            y += infoStep * iScale * iLhScale;
                         });
                         y += baseDim * 0.014;
                     });
                     return ih;
-                }, mx, baseY.i, labelMw);
+                }, mx, baseY.i, labelMw, ih);
 
                 // Render Details
                 blk('m', (al, ox, oy, useMw) => {
                     let y = 0;
-                    F(500, medSz, bf);
+                    const bfMusM = groupFont('m', bf);
+                    const mScale = S.ms || 1;
+                    const mLhScale = (S.lineHeight && S.lineHeight.m) ? (S.lineHeight.m / 1.30) : 1;
+                    F(500, medSz * mScale, bfMusM, 'm');
                     c.fillStyle = a;
                     medLines.forEach(l => {
-                        c.fillText(l, 0, y);
-                        y += medSz * 1.28;
+                        drawTextLS(applyCase(l, 'm', false), 0, y, 'm');
+                        y += medSz * 1.28 * mScale * mLhScale;
                     });
                     y += baseDim * 0.012;
 
                     if (wrappedNotes.length) {
-                        F(400, noteSz, bf);
+                        F(400, noteSz * mScale, bfMusM, 'm');
                         c.fillStyle = a;
                         wrappedNotes.forEach(lines => {
                             lines.forEach(l => {
-                                c.fillText(l, 0, y);
-                                y += noteSz * 1.30;
+                                drawTextLS(applyCase(l, 'm', false), 0, y, 'm');
+                                y += noteSz * 1.30 * mScale * mLhScale;
                             });
                         });
                         y += baseDim * 0.012;
                     }
 
-                    F(400, credSz, bf);
+                    F(400, credSz * mScale, bfMusM, 'm');
                     c.fillStyle = b;
                     credLines.forEach(l => {
-                        c.fillText(l, 0, y);
-                        y += credSz * 1.32;
+                        drawTextLS(applyCase(l, 'm', false), 0, y, 'm');
+                        y += credSz * 1.32 * mScale * mLhScale;
                     });
                     y += baseDim * 0.010;
 
                     if (hidLines.length) {
-                        F(400, credSz, bf);
+                        F(400, credSz * mScale, bfMusM, 'm');
                         c.fillStyle = a;
                         hidLines.forEach(l => {
-                            c.fillText(l, 0, y);
-                            y += credSz * 1.32;
+                            drawTextLS(applyCase(l, 'm', false), 0, y, 'm');
+                            y += credSz * 1.32 * mScale * mLhScale;
                         });
                         y += baseDim * 0.008;
                     }
 
-                    F(700, rsvpSz, bf);
+                    F(700, rsvpSz * mScale, bfMusM, 'm');
                     c.fillStyle = a;
                     rsvpLines.forEach((l, idx) => {
-                        c.fillText(l, 0, y);
-                        if (idx < rsvpLines.length - 1) y += rsvpSz * 1.32;
+                        drawTextLS(applyCase(l, 'm', false), 0, y, 'm');
+                        if (idx < rsvpLines.length - 1) y += rsvpSz * 1.32 * mScale * mLhScale;
                     });
 
                     F(700, Math.max(9, baseDim * 0.022), 'Space Mono');
@@ -3550,7 +3577,7 @@
                     }
 
                     return mh;
-                }, mx, baseY.m, labelMw);
+                }, mx, baseY.m, labelMw, mh);
 
             } else if (fmt === 'callsheet') {
                 // ----------------------------------------------------------------
@@ -3757,16 +3784,17 @@
                 // Render Title & Call Time Block
                 blk('t', (al, ox, oy, useMw) => {
                     let y = 0;
-                    F(700, titleHeaderSz, 'Space Mono');
+                    const tfCall = groupFont('t', tf);
+                    F(700, titleHeaderSz, 'Space Mono', 't');
                     c.fillStyle = b;
-                    c.fillText('PRODUCTION TITLE', 0, y);
+                    drawTextLS(applyCase('PRODUCTION TITLE', 't', true), 0, y, 't');
                     y += titleHeaderH;
 
-                    F(S.tw, ts, tf);
+                    F(S.tw, ts, tfCall, 't');
                     c.fillStyle = a;
                     titleLines.forEach(l => {
-                        c.fillText(l, 0, y);
-                        y += ts * 1.05;
+                        drawTextLS(applyCase(l, 't', true), 0, y, 't');
+                        y += ts * ((S.lineHeight && S.lineHeight.t) || 1.05);
                     });
                     y += tPad;
 
@@ -3790,18 +3818,21 @@
                     c.restore();
 
                     return th;
-                }, W * 0.06, baseY.t, targetTitleW);
+                }, W * 0.06, baseY.t, targetTitleW, th);
 
                 // Render Location & Basecamp Block
                 blk('i', (al, ox, oy, useMw) => {
                     let y = 0;
+                    const bfCallI = groupFont('i', bf);
+                    const iScale = S.is || 1;
+                    const iLhScale = (S.lineHeight && S.lineHeight.i) ? (S.lineHeight.i / (48 / 38)) : 1;
                     c.save();
                     c.strokeStyle = a;
                     c.lineWidth = 1;
                     c.strokeRect(0, y, useMw, ih);
                     c.fillStyle = b;
                     c.fillRect(0, y, useMw, deptHeaderH);
-                    F(700, Math.max(10, baseDim * 0.020 * bodyScale), 'Space Mono');
+                    F(700, Math.max(10, baseDim * 0.020 * bodyScale), 'Space Mono', 'i');
                     c.fillStyle = pa;
                     c.textBaseline = 'middle';
                     c.fillText('DEPARTMENT: LOCATION & BASECAMP', 8, y + deptHeaderH / 2);
@@ -3809,32 +3840,35 @@
 
                     y += deptHeaderH + 10;
                     wrappedLocs.forEach(({ lbl, lines }) => {
-                        F(700, locLblSz, bf);
+                        F(700, locLblSz * iScale, bfCallI, 'i');
                         c.fillStyle = b;
-                        c.fillText(lbl + ':', 10, y);
+                        drawTextLS(applyCase(lbl + ':', 'i', true), 10, y, 'i');
 
-                        F(S.bw, locValSz, bf);
+                        F(S.bw, locValSz * iScale, bfCallI, 'i');
                         c.fillStyle = a;
                         lines.forEach(l => {
-                            c.fillText(l, 10 + labelW, y);
-                            y += infoStep;
+                            drawTextLS(applyCase(l, 'i', false), 10 + labelW, y, 'i');
+                            y += infoStep * iScale * iLhScale;
                         });
                         y += baseDim * 0.010;
                     });
                     c.restore();
                     return ih;
-                }, W * 0.06, baseY.i, callMw);
+                }, W * 0.06, baseY.i, callMw, ih);
 
                 // Render Crew Roster, Wardrobe, Catering, Confirmation
                 blk('m', (al, ox, oy, useMw) => {
                     let y = 0;
+                    const bfCallM = groupFont('m', bf);
+                    const mScale = S.ms || 1;
+                    const mLhScale = (S.lineHeight && S.lineHeight.m) ? (S.lineHeight.m / 1.30) : 1;
                     c.save();
                     c.strokeStyle = a;
                     c.lineWidth = 1;
                     c.strokeRect(0, y, useMw, mh);
                     c.fillStyle = b;
                     c.fillRect(0, y, useMw, deptHeaderH);
-                    F(700, Math.max(10, baseDim * 0.020 * bodyScale), 'Space Mono');
+                    F(700, Math.max(10, baseDim * 0.020 * bodyScale), 'Space Mono', 'm');
                     c.fillStyle = pa;
                     c.textBaseline = 'middle';
                     c.fillText('DEPARTMENT HEADS & CREW ROSTER', 8, y + deptHeaderH / 2);
@@ -3842,11 +3876,11 @@
                     y += deptHeaderH + 10;
 
                     // Crew rows
-                    F(S.bw, crewItemSz, bf);
+                    F(S.bw, crewItemSz * mScale, bfCallM, 'm');
                     c.fillStyle = a;
                     crewRoster.slice(0, 4).forEach(r => {
-                        c.fillText('• ' + r, 10, y);
-                        y += crewItemSz * 1.30;
+                        drawTextLS(applyCase('• ' + r, 'm', false), 10, y, 'm');
+                        y += crewItemSz * 1.30 * mScale * mLhScale;
                     });
                     y += 4;
 
@@ -3909,7 +3943,7 @@
 
                     c.restore();
                     return mh;
-                }, W * 0.06, baseY.m, callMw);
+                }, W * 0.06, baseY.m, callMw, mh);
 
             } else if (fmt === 'classifieds') {
                 // ----------------------------------------------------------------
@@ -4120,73 +4154,81 @@
                 // Column 1 - Title / Lead Notice Block
                 blk('t', (al, ox, oy, useMw) => {
                     let y = 0;
+                    const tfCls = groupFont('t', tf);
+                    const bfClsT = groupFont('t', bf);
                     y += catHeader('FOR SALE / SPECIAL NOTICE', y, colW);
 
-                    F(800, titleLeadSz, tf);
+                    F(800, titleLeadSz, tfCls, 't');
                     c.fillStyle = a;
-                    const lines = wrap(f.title || 'SATURDAY NIGHT FOR SALE', colW);
+                    const lines = wrap(applyCase(f.title || 'SATURDAY NIGHT FOR SALE', 't', false), colW);
                     lines.forEach(l => {
-                        c.fillText(l, 0, y);
-                        y += titleLeadSz * 1.10;
+                        drawTextLS(l, 0, y, 't');
+                        y += titleLeadSz * ((S.lineHeight && S.lineHeight.t) || 1.10);
                     });
                     y += baseDim * 0.012;
 
                     if (f.sell) {
-                        F(500, sellSz, bf);
+                        F(500, sellSz, bfClsT, 't');
                         c.fillStyle = a;
-                        wrap(f.sell, colW).forEach(l => {
-                            c.fillText(l, 0, y);
+                        wrap(applyCase(f.sell, 't', false), colW).forEach(l => {
+                            drawTextLS(l, 0, y, 't');
                             y += sellSz * 1.25;
                         });
                         y += baseDim * 0.008;
                     }
 
                     if (f.host) {
-                        F(700, hostSz, bf);
+                        F(700, hostSz, bfClsT, 't');
                         c.fillStyle = b;
-                        const hostLines = wrap('ADVERTISER: ' + f.host, colW);
+                        const hostLines = wrap(applyCase('ADVERTISER: ' + f.host, 't', false), colW);
                         hostLines.forEach(l => {
-                            c.fillText(l, 0, y);
+                            drawTextLS(l, 0, y, 't');
                             y += hostSz * 1.25;
                         });
                     }
                     return th;
-                }, posT_x, posT_y, colW);
+                }, posT_x, posT_y, colW, th);
 
                 // Schedule & Logistics Block
                 blk('i', (al, ox, oy, useMw) => {
                     let y = 0;
+                    const bfClsI = groupFont('i', bf);
+                    const iScale = S.is || 1;
+                    const iLhScale = (S.lineHeight && S.lineHeight.i) ? (S.lineHeight.i / (48 / 38)) : 1;
                     y += catHeader('TIME & LOCATION', y, colW);
 
                     items.forEach(([lbl, v]) => {
-                        F(700, infoLblSz, 'Space Mono');
+                        F(700, infoLblSz * iScale, 'Space Mono', 'i');
                         c.fillStyle = b;
-                        c.fillText(lbl + ':', 0, y);
+                        drawTextLS(applyCase(lbl + ':', 'i', true), 0, y, 'i');
                         const lw = Math.max(46, c.measureText(lbl + ': ').width);
 
-                        F(S.bw, infoValSz, bf);
+                        F(S.bw, infoValSz * iScale, bfClsI, 'i');
                         c.fillStyle = a;
-                        wrap(v, colW - lw - 4).forEach(l => {
-                            c.fillText(l, lw + 2, y);
-                            y += infoValSz * 1.25;
+                        wrap(applyCase(v, 'i', false), colW - lw - 4).forEach(l => {
+                            drawTextLS(l, lw + 2, y, 'i');
+                            y += infoValSz * 1.25 * iScale * iLhScale;
                         });
                         y += 2;
                     });
                     return ih;
-                }, posI_x, posI_y, colW);
+                }, posI_x, posI_y, colW, ih);
 
                 // Details, Terms & Inquiries Block
                 blk('m', (al, ox, oy, useMw) => {
                     let y = 0;
+                    const bfClsM = groupFont('m', bf);
+                    const mScale = S.ms || 1;
+                    const mLhScale = (S.lineHeight && S.lineHeight.m) ? (S.lineHeight.m / 1.25) : 1;
 
                     if (f.details) {
                         y += catHeader('TERMS & CONDITIONS', y, colW);
-                        F(S.bw, detailSz, bf);
+                        F(S.bw, detailSz * mScale, bfClsM, 'm');
                         c.fillStyle = a;
                         f.details.split('\n').filter(Boolean).forEach(d => {
-                            wrap('• ' + d, colW).forEach(l => {
-                                c.fillText(l, 0, y);
-                                y += detailSz * 1.25;
+                            wrap(applyCase('• ' + d, 'm', false), colW).forEach(l => {
+                                drawTextLS(l, 0, y, 'm');
+                                y += detailSz * 1.25 * mScale * mLhScale;
                             });
                         });
                         y += baseDim * 0.010;
@@ -4194,37 +4236,37 @@
 
                     if (f.perks) {
                         y += catHeader('INCLUSIONS & PERKS', y, colW);
-                        F(S.bw, detailSz, bf);
+                        F(S.bw, detailSz * mScale, bfClsM, 'm');
                         c.fillStyle = a;
-                        wrap('★ ' + f.perks, colW).forEach(l => {
-                            c.fillText(l, 0, y);
-                            y += detailSz * 1.25;
+                        wrap(applyCase('★ ' + f.perks, 'm', false), colW).forEach(l => {
+                            drawTextLS(l, 0, y, 'm');
+                            y += detailSz * 1.25 * mScale * mLhScale;
                         });
                         y += baseDim * 0.010;
                     }
 
                     if (f.hidden) {
                         y += catHeader('FINE PRINT & RULES', y, colW);
-                        F(400, detailSz * 0.90, bf);
+                        F(400, detailSz * 0.90 * mScale, bfClsM, 'm');
                         c.fillStyle = b;
-                        wrap(f.hidden, colW).forEach(l => {
-                            c.fillText(l, 0, y);
-                            y += detailSz * 1.15;
+                        wrap(applyCase(f.hidden, 'm', false), colW).forEach(l => {
+                            drawTextLS(l, 0, y, 'm');
+                            y += detailSz * 1.15 * mScale * mLhScale;
                         });
                         y += baseDim * 0.010;
                     }
 
                     y += catHeader('HOW TO INQUIRE', y, colW);
-                    F(700, rsvpSz, bf);
+                    F(700, rsvpSz * mScale, bfClsM, 'm');
                     c.fillStyle = a;
-                    const rsvpLines = wrap(f.rsvp ? ('Next step: ' + f.rsvp) : 'Reply directly to advertiser', colW);
+                    const rsvpLines = wrap(applyCase(f.rsvp ? ('Next step: ' + f.rsvp) : 'Reply directly to advertiser', 'm', false), colW);
                     rsvpLines.forEach(l => {
-                        c.fillText(l, 0, y);
-                        y += rsvpSz * 1.25;
+                        drawTextLS(l, 0, y, 'm');
+                        y += rsvpSz * 1.25 * mScale * mLhScale;
                     });
 
                     return mh;
-                }, posM_x, posM_y, colW);
+                }, posM_x, posM_y, colW, mh);
 
             } else {
                 // ----------------------------------------------------------------
@@ -4381,7 +4423,7 @@
                         drawTextLS(l, 0, i * ts * titleStepMult, 't');
                     });
                     return th;
-                });
+                }, undefined, undefined, undefined, th);
 
                 // Render Info block (i)
                 blk('i', () => {
@@ -4400,7 +4442,7 @@
                         y += infoItemGap;
                     });
                     return ih;
-                });
+                }, undefined, undefined, undefined, ih);
 
                 // Render Main details block (m)
                 blk('m', () => {
@@ -4415,7 +4457,7 @@
                         y += it.padH;
                     });
                     return mh;
-                });
+                }, undefined, undefined, undefined, mh);
             }
 
             // Textures rendering
@@ -5195,7 +5237,7 @@
             document.querySelectorAll('.lock-btn[data-lock]').forEach(btn => {
                 const locked = !!locks[btn.dataset.lock];
                 btn.classList.toggle('locked', locked);
-                btn.textContent = locked ? '🔒' : '🔓';
+                btn.innerHTML = `<svg><use href="#${locked ? 'lock-closed' : 'lock-open'}"/></svg>`;
                 btn.setAttribute('aria-pressed', locked ? 'true' : 'false');
             });
         }
@@ -5313,7 +5355,7 @@
             const title = act === 'bg' ? 'Shuffle background decorations' :
                 act === 'jit' ? 'Scatter & tilt copy and photo' :
                     `Shuffle ${act}`;
-            i.outerHTML = `<span class="dice-lock-wrap"><button type="button" class="dice" data-d="${act}" aria-label="${title}" title="${title}"><svg><use href="#die"/></svg></button><button type="button" class="lock-btn" data-lock="${act}" title="Lock ${act} from randomizing" aria-label="Lock ${act}">🔓</button></span>`;
+            i.outerHTML = `<span class="dice-lock-wrap"><button type="button" class="dice" data-d="${act}" aria-label="${title}" title="${title}"><svg><use href="#die"/></svg></button><button type="button" class="lock-btn" data-lock="${act}" title="Lock ${act} from randomizing" aria-label="Lock ${act}"><svg><use href="#lock-open"/></svg></button></span>`;
         });
         document.querySelectorAll('.lock-btn[data-lock]').forEach(btn => {
             btn.onclick = (e) => {
