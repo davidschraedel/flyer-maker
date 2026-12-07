@@ -10,18 +10,21 @@
         rel="stylesheet">
     <style>
         :root {
-            --bg: #f4ead3;
-            --fg: #1a1a1a;
-            --card: #fffaf0;
-            --acc: #ff4f2e;
+            --bg: #f4f2ed;
+            --fg: #222629;
+            --card: #fbfaf7;
+            --border: #9e9a8e;
+            --acc: #3b6fd8;
+            --acc-fg: #ffffff;
             --acc2: #ffd23f;
-            --ok-bg: #d7f5dd;
-            --ok-fg: #0d4a22;
+            --acc2-fg: #222629;
+            --ok-bg: #dff2e4;
+            --ok-fg: #184e2a;
             --warn-bg: #ffd23f;
-            --warn-fg: #1a1a1a;
-            --border-width: 2px;
+            --warn-fg: #222629;
+            --border-width: 1.5px;
             --radius: 10px;
-            --shadow: 3px 3px 0 var(--fg);
+            --shadow: 2px 2px 0 var(--border);
             color-scheme: light;
             box-sizing: border-box;
         }
@@ -34,42 +37,54 @@
 
         @media(prefers-color-scheme:dark) {
             :root:not([data-theme=light]) {
-                --bg: #201e19;
-                --fg: #eee6d6;
-                --card: #1b1913;
-                --acc: #ff6a4d;
+                --bg: #26282e;
+                --fg: #d1d5de;
+                --card: #30333b;
+                --border: #484c57;
+                --acc: #7aa2f0;
+                --acc-fg: #141923;
                 --acc2: #d9ae22;
-                --ok-bg: #173d24;
-                --ok-fg: #bdf0ce;
+                --acc2-fg: #1a1814;
+                --ok-bg: #234030;
+                --ok-fg: #b9ebd0;
                 --warn-bg: #d9ae22;
-                --warn-fg: #1a1a1a;
+                --warn-fg: #1a1814;
+                --shadow: 2px 2px 0 #1b1d22;
                 color-scheme: dark;
             }
         }
 
         :root[data-theme=dark] {
-            --bg: #1a1814;
-            --fg: #eee6d6;
-            --card: #26231b;
-            --acc: #ff6a4d;
+            --bg: #26282e;
+            --fg: #d1d5de;
+            --card: #30333b;
+            --border: #484c57;
+            --acc: #7aa2f0;
+            --acc-fg: #141923;
             --acc2: #d9ae22;
-            --ok-bg: #173d24;
-            --ok-fg: #bdf0ce;
+            --acc2-fg: #1a1814;
+            --ok-bg: #234030;
+            --ok-fg: #b9ebd0;
             --warn-bg: #d9ae22;
-            --warn-fg: #1a1a1a;
+            --warn-fg: #1a1814;
+            --shadow: 2px 2px 0 #1b1d22;
             color-scheme: dark;
         }
 
         :root[data-theme=light] {
-            --bg: #f4ead3;
-            --fg: #1a1a1a;
-            --card: #fffaf0;
-            --acc: #ff4f2e;
+            --bg: #f4f2ed;
+            --fg: #222629;
+            --card: #fbfaf7;
+            --border: #9e9a8e;
+            --acc: #3b6fd8;
+            --acc-fg: #ffffff;
             --acc2: #ffd23f;
-            --ok-bg: #d7f5dd;
-            --ok-fg: #0d4a22;
+            --acc2-fg: #222629;
+            --ok-bg: #dff2e4;
+            --ok-fg: #184e2a;
             --warn-bg: #ffd23f;
-            --warn-fg: #1a1a1a;
+            --warn-fg: #222629;
+            --shadow: 2px 2px 0 var(--border);
             color-scheme: light;
         }
 
@@ -103,7 +118,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            border-bottom: var(--border-width) solid var(--fg);
+            border-bottom: var(--border-width) solid var(--border);
             background: var(--bg);
             flex-shrink: 0;
             z-index: 10;
@@ -128,7 +143,7 @@
 
         h1 em {
             background: var(--acc);
-            color: #fff;
+            color: var(--acc-fg);
             padding: 0 .25em;
             font-style: normal;
             display: inline-block;
@@ -163,7 +178,7 @@
         .mobile-tabs {
             display: none;
             background: var(--card);
-            border-bottom: var(--border-width) solid var(--fg);
+            border-bottom: var(--border-width) solid var(--border);
             padding: 6px 12px;
             gap: 6px;
             overflow-x: auto;
@@ -179,15 +194,15 @@
             min-height: 28px;
             white-space: nowrap;
             background: var(--bg);
-            border: 1.5px solid var(--fg);
+            border: 1.5px solid var(--border);
             color: var(--fg);
             cursor: pointer;
         }
 
         .m-tab.active {
             background: var(--acc);
-            color: #fff;
-            border-color: var(--fg);
+            color: var(--acc-fg);
+            border-color: var(--acc);
         }
 
         /* Main application body: 2-column on desktop */
@@ -265,8 +280,8 @@
 
         #cv {
             max-width: 100%;
-            border: var(--border-width) solid var(--fg);
-            box-shadow: 6px 6px 0 var(--fg);
+            border: var(--border-width) solid var(--border);
+            box-shadow: var(--shadow);
             background: #fff;
             touch-action: pan-y;
             cursor: grab;
@@ -289,7 +304,7 @@
 
         details {
             background: var(--card);
-            border: var(--border-width) solid var(--fg);
+            border: var(--border-width) solid var(--border);
             border-radius: var(--radius);
             margin: 0;
             padding: 10px 14px;
@@ -315,7 +330,7 @@
             display: flex;
             gap: 4px;
             background: var(--bg);
-            border: var(--border-width) solid var(--fg);
+            border: var(--border-width) solid var(--border);
             border-radius: 8px;
             padding: 3px;
             margin: 6px 0 10px;
@@ -343,9 +358,9 @@
 
         .target-tab.active {
             background: var(--acc);
-            color: #fff;
-            border-color: var(--fg);
-            box-shadow: 1px 1px 0 var(--fg) !important;
+            color: var(--acc-fg);
+            border-color: var(--acc);
+            box-shadow: none !important;
         }
 
         /* Format Selector & Field Hints */
@@ -375,8 +390,9 @@
             font-family: "Space Mono", monospace;
             font-size: 10px;
             font-weight: 700;
-            background: var(--fg);
-            color: var(--bg);
+            background: var(--acc2);
+            color: var(--acc2-fg);
+            border: 1px solid var(--border);
             padding: 2px 7px;
             border-radius: 999px;
             text-transform: uppercase;
@@ -704,7 +720,7 @@
             box-sizing: border-box;
             font: inherit;
             padding: 7px 9px;
-            border: var(--border-width) solid var(--fg);
+            border: var(--border-width) solid var(--border);
             border-radius: 8px;
             background: var(--bg);
             color: var(--fg);
@@ -716,7 +732,14 @@
         select:focus {
             outline: none;
             border-color: var(--acc);
-            box-shadow: 0 0 0 2px var(--acc);
+            box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--acc) 22%, transparent);
+        }
+
+        input[type=range]:focus {
+            box-shadow: none;
+            outline: 1.5px solid color-mix(in srgb, var(--acc) 28%, transparent);
+            outline-offset: 2px;
+            border-radius: 6px;
         }
 
         textarea {
@@ -840,25 +863,35 @@
         }
 
         .lock-btn {
-            background: transparent;
-            border: 1.5px solid transparent;
-            border-radius: 6px;
-            padding: 2px 4px;
-            font-size: 12px;
+            background: var(--card) !important;
+            border: var(--border-width) solid var(--border) !important;
+            border-radius: 8px;
+            padding: 0 6px !important;
+            min-width: 34px;
+            min-height: 36px !important;
+            height: 36px;
+            box-shadow: none !important;
+            font-size: 15px;
             line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            opacity: 0.45;
+            opacity: 0.72;
             transition: opacity 0.12s, background 0.12s, border-color 0.12s;
         }
 
         .lock-btn:hover {
-            opacity: 0.9;
+            opacity: 1;
+            border-color: var(--acc) !important;
+            transform: none !important;
         }
 
         .lock-btn.locked {
             opacity: 1;
-            background: var(--bg);
-            border-color: var(--fg);
+            background: var(--acc2) !important;
+            color: var(--acc2-fg) !important;
+            border-color: var(--border) !important;
         }
 
         .layer-actions-row {
@@ -877,7 +910,7 @@
 
         .shuffle-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 8px;
             margin: 10px 0;
         }
@@ -889,20 +922,14 @@
             justify-content: center;
             gap: 6px;
             background: var(--bg);
-            border: var(--border-width) solid var(--fg);
+            border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 8px 4px;
+            padding: 8px 6px;
             font-size: 11px;
             font-weight: 700;
             text-align: center;
-            box-shadow: 2px 2px 0 var(--fg);
-            cursor: pointer;
-            transition: background 0.12s, transform 0.08s, box-shadow 0.08s;
+            cursor: default;
             user-select: none;
-        }
-
-        .shuffle-item:hover {
-            background: var(--card);
         }
 
         .shuffle-item:active {
@@ -913,12 +940,12 @@
         .btn,
         button {
             font: 700 13px "Space Grotesk", system-ui, sans-serif;
-            border: var(--border-width) solid var(--fg);
+            border: var(--border-width) solid var(--border);
             background: var(--card);
             color: var(--fg);
             border-radius: 8px;
             padding: 7px 12px;
-            box-shadow: 2px 2px 0 var(--fg);
+            box-shadow: var(--shadow);
             cursor: pointer;
             min-height: 36px;
             display: inline-flex;
@@ -931,14 +958,14 @@
 
         .btn:hover:not(:disabled),
         button:hover:not(:disabled) {
-            transform: translate(-1px, -1px);
-            box-shadow: 3px 3px 0 var(--fg);
+            transform: translateY(-1px);
+            border-color: var(--acc);
         }
 
         .btn:active:not(:disabled),
         button:active:not(:disabled) {
-            transform: translate(2px, 2px);
-            box-shadow: inset 2px 2px 0 var(--fg);
+            transform: translateY(1px);
+            box-shadow: none;
         }
 
         .btn:disabled,
@@ -946,18 +973,19 @@
             opacity: 0.45;
             cursor: not-allowed;
             transform: none !important;
-            box-shadow: 1px 1px 0 var(--fg) !important;
+            box-shadow: none !important;
         }
 
         .btn-primary {
             background: var(--acc);
-            color: #ffffff;
-            border-color: var(--fg);
+            color: var(--acc-fg);
+            border-color: var(--acc);
         }
 
         .btn-primary:hover:not(:disabled) {
-            background: #ff3b17;
-            color: #ffffff;
+            opacity: 0.92;
+            color: var(--acc-fg);
+            border-color: var(--acc);
         }
 
         .bar {
@@ -984,6 +1012,7 @@
             min-height: 36px;
             padding: 4px;
             background: var(--acc2);
+            color: var(--acc2-fg);
             border-radius: 8px;
             flex-shrink: 0;
             flex: 0 0 36px !important;
@@ -992,6 +1021,7 @@
         .dice svg {
             width: 100%;
             height: 100%;
+            pointer-events: none;
         }
 
         .roll svg {
@@ -1207,7 +1237,6 @@
                     <label>Body text size<input type="range" id="bs" min=".5" max="1.5" step=".05" value="1"></label>
                     <div class="shuffle-grid">
                         <div class="shuffle-item"><span>Layout</span><i data-d="lay"></i></div>
-                        <div class="shuffle-item"><span>Texture</span><i data-d="tex"></i></div>
                         <div class="shuffle-item"><span>Scatter &amp; tilt</span><i data-d="jit"></i></div>
                         <div class="shuffle-item"><span>Background decor</span><i data-d="bg"></i></div>
                     </div>
@@ -1330,12 +1359,18 @@
 
                         <!-- Layer Order, Alignment & Management -->
                         <div class="layer-actions-row">
-                            <button type="button" class="btn btn-sm" id="layer-fwd" title="Bring forward">↑ Forward</button>
-                            <button type="button" class="btn btn-sm" id="layer-back" title="Send backward">↓ Back</button>
-                            <button type="button" class="btn btn-sm" id="layer-cx" title="Center horizontally">Center X</button>
-                            <button type="button" class="btn btn-sm" id="layer-cy" title="Center vertically">Center Y</button>
-                            <button type="button" class="btn btn-sm" id="layer-dup" title="Duplicate active layer">Duplicate</button>
-                            <button type="button" class="btn btn-sm" id="layer-del" title="Delete active decoration or photo">Delete</button>
+                            <button type="button" class="btn btn-sm" id="layer-fwd" title="Bring forward">↑
+                                Forward</button>
+                            <button type="button" class="btn btn-sm" id="layer-back" title="Send backward">↓
+                                Back</button>
+                            <button type="button" class="btn btn-sm" id="layer-cx" title="Center horizontally">Center
+                                X</button>
+                            <button type="button" class="btn btn-sm" id="layer-cy" title="Center vertically">Center
+                                Y</button>
+                            <button type="button" class="btn btn-sm" id="layer-dup"
+                                title="Duplicate active layer">Duplicate</button>
+                            <button type="button" class="btn btn-sm" id="layer-del"
+                                title="Delete active decoration or photo">Delete</button>
                         </div>
 
                         <!-- Per-Text-Group Typography & Micro-Typography Overrides -->
@@ -1385,7 +1420,8 @@
                             <span>Overall Vertical Spacing</span>
                             <button type="button" class="btn btn-sm btn-primary" id="btn-auto-fit"
                                 title="Automatically space and fit all text on canvas"
-                                style="background:var(--acc);color:#fff;border-color:var(--fg);">✨ Auto-Fit &amp;
+                                style="background:var(--acc);color:var(--acc-fg);border-color:var(--acc);">✨ Auto-Fit
+                                &amp;
                                 Space</button>
                         </div>
                         <div class="pos-control-row" style="margin-top: 6px;">
@@ -1430,10 +1466,12 @@
                             <button type="button" class="btn btn-sm" id="btn-add-decor">+ Add Accent</button>
                         </div>
                         <div class="bar" style="margin-top:6px;">
-                            <label class="btn btn-sm">Upload SVG/PNG Decor<input type="file" id="decor-file" accept="image/svg+xml,image/png,image/jpeg,image/*" hidden></label>
+                            <label class="btn btn-sm">Upload SVG/PNG Decor<input type="file" id="decor-file"
+                                    accept="image/svg+xml,image/png,image/jpeg,image/*" hidden></label>
                         </div>
                     </div>
-                    <p class="note">Tip: Click and drag any text, photo, or decoration directly on the flyer preview. Use Arrow keys (Shift for 16px) to nudge.</p>
+                    <p class="note">Tip: Click and drag any text, photo, or decoration directly on the flyer preview.
+                        Use Arrow keys (Shift for 16px) to nudge.</p>
                 </details>
 
                 <details id="sec-photo">
@@ -2807,6 +2845,9 @@
                     if (al === 1) baseX = W * 0.50;
                     else if (al === 2) baseX = W * 0.92;
                     else baseX = W * 0.08;
+                } else {
+                    if (al === 1) baseX += useMw / 2;
+                    else if (al === 2) baseX += useMw;
                 }
                 const baseYPos = customBaseY !== undefined ? customBaseY : (baseY[k] || 0);
                 const ox = baseX + (S.pos[k] ? S.pos[k][0] : 0);
@@ -3386,11 +3427,15 @@
 
                     F(700, Math.max(9, baseDim * 0.022), 'Space Mono');
                     c.fillStyle = b;
-                    if (accNeedsOwnLine) {
+                    if (accNeedsOwnLine || al === 1) {
                         y += rsvpSz * 1.32 + 4;
-                        c.textAlign = 'left';
                         c.fillText(accStampText, 0, y);
                         y += Math.max(12, baseDim * 0.022);
+                    } else if (al === 2) {
+                        c.textAlign = 'left';
+                        c.fillText(accStampText, -useMw, y);
+                        c.textAlign = 'right';
+                        y += rsvpSz * 1.32;
                     } else {
                         c.textAlign = 'right';
                         c.fillText(accStampText, useMw, y);
@@ -4155,8 +4200,10 @@
                 }
 
                 // 4. Dynamic Auto-Fit Calculation
-                const topMargin = Math.max(20, H * 0.052 * marginMult);
-                const botMargin = Math.max(20, H * 0.052 * marginMult);
+                const safeTopMin = S.safe ? (H * 0.105 + 12) : 0;
+                const safeBotMin = S.safe ? (H * 0.125 + 12) : 0;
+                const topMargin = Math.max(20, H * 0.052 * marginMult, safeTopMin);
+                const botMargin = Math.max(20, H * 0.052 * marginMult, safeBotMin);
                 const availH = H - topMargin - botMargin;
                 let totH = th + ih + mh;
 
@@ -4386,17 +4433,35 @@
                 c.restore();
             }
 
-            // Accurate, standard Story safe zones (Top ~10.5%, Bottom ~12.5%)
+            // Accurate, standard Story safe zones (Top ~10.5%, Bottom ~12.5%) with frosted background blur
             if (pv && S.safe) {
                 const topH = H * 0.105;
                 const botY = H * 0.875;
                 const botH = H * 0.125;
 
-                c.fillStyle = 'rgba(255, 60, 60, 0.15)';
+                // Blur the underlying canvas content inside the safe-zone bands
+                if ('filter' in c && c.canvas && c.canvas.width > 0 && c.canvas.height > 0) {
+                    const tmp = document.createElement('canvas');
+                    tmp.width = c.canvas.width;
+                    tmp.height = c.canvas.height;
+                    tmp.getContext('2d').drawImage(c.canvas, 0, 0);
+
+                    c.save();
+                    c.beginPath();
+                    c.rect(0, 0, W, topH);
+                    c.rect(0, botY, W, botH);
+                    c.clip();
+                    c.setTransform(1, 0, 0, 1, 0, 0);
+                    c.filter = 'blur(4px)';
+                    c.drawImage(tmp, 0, 0);
+                    c.restore();
+                }
+
+                c.fillStyle = 'rgba(255, 60, 60, 0.14)';
                 c.fillRect(0, 0, W, topH);
                 c.fillRect(0, botY, W, botH);
 
-                c.strokeStyle = '#ff3b30';
+                c.strokeStyle = 'rgba(255, 59, 48, 0.85)';
                 c.lineWidth = 2;
                 c.setLineDash([6, 4]);
                 c.beginPath();
@@ -4408,6 +4473,7 @@
                 c.font = `700 ${Math.max(10, W * 0.02)}px "Space Mono", monospace`;
                 c.fillStyle = '#ff3b30';
                 c.textAlign = 'center';
+                c.textBaseline = 'middle';
                 c.fillText('TOP SAFE ZONE · AVATAR & CONTROLS (~10%)', W / 2, topH / 2);
                 c.fillText('BOTTOM SAFE ZONE · REPLY & ACTIONS (~12%)', W / 2, botY + botH / 2);
             }
@@ -5073,7 +5139,7 @@
             const title = act === 'bg' ? 'Shuffle background decorations' :
                 act === 'jit' ? 'Scatter & tilt copy and photo' :
                     `Shuffle ${act}`;
-            i.outerHTML = `<span class="dice-lock-wrap"><button class="dice" data-d="${act}" aria-label="${title}" title="${title}"><svg><use href="#die"/></svg></button><button type="button" class="lock-btn" data-lock="${act}" title="Lock ${act} from randomizing" aria-label="Lock ${act}">🔓</button></span>`;
+            i.outerHTML = `<span class="dice-lock-wrap"><button type="button" class="dice" data-d="${act}" aria-label="${title}" title="${title}"><svg><use href="#die"/></svg></button><button type="button" class="lock-btn" data-lock="${act}" title="Lock ${act} from randomizing" aria-label="Lock ${act}">🔓</button></span>`;
         });
         document.querySelectorAll('.lock-btn[data-lock]').forEach(btn => {
             btn.onclick = (e) => {
@@ -5448,6 +5514,8 @@
             S.gap = 1;
             S.bs = 1;
             S.ts = 1;
+            S.is = 1;
+            S.ms = 1;
             if (S.al) S.al = AL();
             updatePosControls();
             render();
@@ -5735,8 +5803,10 @@
             }
         };
 
-        document.querySelectorAll('.dice').forEach(b => b.onclick = () => {
+        document.querySelectorAll('.dice').forEach(b => b.addEventListener('click', (e) => {
+            e.stopPropagation();
             const act = b.dataset.d;
+            if (!act || !DICE[act]) return;
             if (S.locks && S.locks[act]) return;
             b.classList.remove('roll');
             void b.offsetWidth;
@@ -5744,16 +5814,7 @@
             DICE[act]();
             sync();
             push();
-        });
-
-        document.querySelectorAll('.shuffle-item').forEach(item => {
-            item.onclick = (e) => {
-                const b = item.querySelector('.dice');
-                if (b && e.target !== b && !b.contains(e.target)) {
-                    b.click();
-                }
-            };
-        });
+        }));
 
         $('#un').onclick = () => go(-1);
         $('#re').onclick = () => go(1);
