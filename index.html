@@ -1110,10 +1110,25 @@
 
             .stage {
                 order: -1;
+                position: sticky;
+                top: 44px;
+                z-index: 15;
                 height: auto;
                 min-height: unset;
                 overflow: visible;
-                padding: 6px 0 12px;
+                padding: 8px 0 10px;
+                background: var(--bg);
+                border-bottom: 1.5px solid var(--bd);
+            }
+
+            .btn,
+            .target-tab,
+            .align-btn,
+            .nudge-step,
+            .chip-btn,
+            .lock-btn,
+            .dice {
+                min-height: 44px !important;
             }
 
             .cvw {
@@ -1240,15 +1255,15 @@
                         <div class="shuffle-item"><span>Scatter &amp; tilt</span><i data-d="jit"></i></div>
                         <div class="shuffle-item"><span>Background decor</span><i data-d="bg"></i></div>
                     </div>
-                    <div class="seed-row" title="Reproducible seed for background decorations">
-                        <span>#seed:</span>
-                        <input type="number" id="seed-input" min="1" max="999999" step="1" aria-label="Decoration seed">
-                        <button type="button" class="btn-micro" id="seed-copy" title="Copy seed">Copy</button>
+                    <div class="seed-row" title="Seed for background decor &amp; texture (changed by the Background decor dice)">
+                        <span>Background seed:</span>
+                        <input type="number" id="seed-input" min="1" max="999999" step="1" aria-label="Background decor seed">
+                        <button type="button" class="btn-micro" id="seed-copy" title="Copy background seed">Copy</button>
                     </div>
                 </details>
 
                 <!-- Dedicated Position & Spacing Controls -->
-                <details id="sec-pos" open>
+                <details id="sec-pos">
                     <summary>Position &amp; Spacing</summary>
 
                     <!-- Element Selector Tabs -->
@@ -1373,6 +1388,23 @@
                                 title="Delete active decoration or photo">Delete</button>
                         </div>
 
+                        <!-- Decoration Color & Label Overrides (shown when a decoration is selected) -->
+                        <div id="pos-decor-group"
+                            style="margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--fg);display:none;">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                <label style="margin:0;font-size:12px;">Decor color
+                                    <select id="pos-decor-color" style="margin-top:3px;">
+                                        <option value="b">Ink 2 (Accent)</option>
+                                        <option value="a">Ink 1 (Main)</option>
+                                        <option value="pa">Paper</option>
+                                    </select>
+                                </label>
+                                <label id="pos-decor-text-wrap" style="margin:0;font-size:12px;display:none;">Stamp / Sticker text
+                                    <input type="text" id="pos-decor-text" maxlength="18" placeholder="RSVP" style="margin-top:3px;">
+                                </label>
+                            </div>
+                        </div>
+
                         <!-- Per-Text-Group Typography & Micro-Typography Overrides -->
                         <div id="pos-typo-group"
                             style="margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--fg);display:none;">
@@ -1419,10 +1451,9 @@
                         <div class="dist-header">
                             <span>Overall Vertical Spacing</span>
                             <button type="button" class="btn btn-sm btn-primary" id="btn-auto-fit"
-                                title="Automatically space and fit all text on canvas"
-                                style="background:var(--acc);color:var(--acc-fg);border-color:var(--acc);">✨ Auto-Fit
-                                &amp;
-                                Space</button>
+                                title="Reset all positions, tilts, and scales to default"
+                                style="background:var(--acc);color:var(--acc-fg);border-color:var(--acc);">↺ Reset
+                                Layout</button>
                         </div>
                         <div class="pos-control-row" style="margin-top: 6px;">
                             <div class="pos-control-label">
@@ -2562,31 +2593,41 @@
             } else if (d.styleType === 'stamp') {
                 c.strokeStyle = col;
                 c.fillStyle = col;
-                c.globalAlpha = 0.82;
-                c.lineWidth = Math.max(2, w * 0.03);
+                c.globalAlpha = 0.84;
+                const rad = Math.min(w, h) * 0.45;
+                c.lineWidth = Math.max(2, w * 0.032);
+                c.setLineDash([rad * 0.55, 2.5, rad * 0.35, 1.5]);
                 c.beginPath();
-                c.arc(0, 0, Math.min(w, h) * 0.45, 0, Math.PI * 2);
+                c.arc(0, 0, rad, 0, Math.PI * 2);
                 c.stroke();
+                c.setLineDash([]);
                 c.lineWidth = 1;
                 c.beginPath();
                 c.arc(0, 0, Math.min(w, h) * 0.36, 0, Math.PI * 2);
                 c.stroke();
-                c.font = `700 ${Math.max(9, Math.round(w * 0.14))}px "Space Mono", monospace`;
+                const stampTxt = (d.text || 'RSVP').toUpperCase();
+                let fsz = Math.max(9, Math.round(w * 0.14));
+                c.font = `700 ${fsz}px "Space Mono", monospace`;
+                while (c.measureText(stampTxt).width > rad * 1.45 && fsz > 7) {
+                    fsz -= 1;
+                    c.font = `700 ${fsz}px "Space Mono", monospace`;
+                }
                 c.textAlign = 'center';
                 c.textBaseline = 'middle';
-                c.fillText('APPROVED', 0, 0);
+                c.fillText(stampTxt, 0, 0);
             } else if (d.styleType === 'squiggle') {
                 c.strokeStyle = col;
-                c.lineWidth = Math.max(2.5, h * 0.12);
+                c.lineWidth = Math.max(2.5, h * 0.13);
                 c.lineCap = 'round';
                 c.lineJoin = 'round';
                 c.beginPath();
-                const segs = 10;
-                for (let i = 0; i <= segs; i++) {
-                    const sx = -w / 2 + (w * i) / segs;
-                    const sy = (i % 2 === 0 ? -h * 0.25 : h * 0.25);
-                    if (i === 0) c.moveTo(sx, sy);
-                    else c.lineTo(sx, sy);
+                const waves = 5;
+                const stepW = w / waves;
+                c.moveTo(-w / 2, 0);
+                for (let i = 0; i < waves; i++) {
+                    const sx = -w / 2 + i * stepW;
+                    const dir = i % 2 === 0 ? -1 : 1;
+                    c.quadraticCurveTo(sx + stepW * 0.5, dir * h * 0.48, sx + stepW, 0);
                 }
                 c.stroke();
             } else if (d.styleType === 'rule') {
@@ -2609,28 +2650,45 @@
                 c.fillStyle = col;
                 c.fillRect(-w / 2, -h / 2, w, h);
             } else if (d.styleType === 'sticker') {
-                const rad = Math.min(w, h) * 0.22;
+                const rad = Math.min(w, h) * 0.24;
+                c.shadowColor = 'rgba(0,0,0,0.16)';
+                c.shadowBlur = 6;
+                c.shadowOffsetY = 2;
                 c.fillStyle = '#ffffff';
                 c.beginPath();
                 c.roundRect(-w / 2 - 5, -h / 2 - 5, w + 10, h + 10, rad + 4);
                 c.fill();
+                c.shadowBlur = 0;
+                c.shadowOffsetY = 0;
                 c.fillStyle = col;
                 c.beginPath();
                 c.roundRect(-w / 2, -h / 2, w, h, rad);
                 c.fill();
-                c.strokeStyle = '#111111';
-                c.lineWidth = 2;
+                c.strokeStyle = a;
+                c.lineWidth = 1.5;
                 c.stroke();
+                if (d.text) {
+                    let fsz = Math.max(10, Math.round(h * 0.34));
+                    c.font = `700 ${fsz}px "Space Mono", monospace`;
+                    while (c.measureText(d.text.toUpperCase()).width > w - 16 && fsz > 8) {
+                        fsz -= 1;
+                        c.font = `700 ${fsz}px "Space Mono", monospace`;
+                    }
+                    c.fillStyle = getContrast('#ffffff', col) >= 3 ? '#ffffff' : a;
+                    c.textAlign = 'center';
+                    c.textBaseline = 'middle';
+                    c.fillText(d.text.toUpperCase(), 0, 1);
+                }
             } else if (d.styleType === 'deckle') {
                 c.fillStyle = col;
                 c.globalAlpha = 0.85;
                 c.beginPath();
                 c.moveTo(-w / 2, -h / 2);
-                const steps = 18;
+                const steps = 28;
                 for (let i = 0; i <= steps; i++) {
                     const px = -w / 2 + (w * i) / steps;
-                    const py = -h / 2 + ((i * 7) % 5) * 2;
-                    c.lineTo(px, py);
+                    const jitter = Math.sin(i * 1.9) * 3.5 + Math.cos(i * 4.3) * 2.5;
+                    c.lineTo(px, -h / 2 + 4 + jitter);
                 }
                 c.lineTo(w / 2, h / 2);
                 c.lineTo(-w / 2, h / 2);
@@ -2843,7 +2901,36 @@
                 return m ? m[1] : new Date().getFullYear();
             };
 
-            // Universal flexible block renderer supporting alignment, jit tilt, and pos offsets
+            // Layer drawer registry so S.layers controls real z-order across all elements
+            const layerDrawers = {};
+            const drawExtraPhotos = (startIdx = 1) => {
+                (S.photos || []).slice(startIdx).forEach((phSlot, i) => {
+                    const idx = startIdx + i;
+                    const entry = PH[phSlot.id];
+                    const img = entry && entry.img;
+                    if (!img) return;
+                    const w = W * .38 * (phSlot.s || 1), h = w * img.height / img.width;
+                    const x = W * (.52 - idx * 0.12) + (phSlot.x || 0), y = H * (.28 + idx * 0.14) + (phSlot.y || 0);
+                    layerDrawers[phSlot.id] = () => {
+                        c.save();
+                        c.translate(x + w / 2, y + h / 2);
+                        c.rotate((phSlot.rot || 0) * PI / 180);
+                        const isOpaque = (phSlot.blend || S.photoBlend) === 'opaque';
+                        c.globalCompositeOperation = (!isOpaque && st == 'riso') ? 'multiply' : 'source-over';
+                        c.drawImage(img, -w / 2, -h / 2, w, h);
+                        c.globalCompositeOperation = 'source-over';
+                        if (st == 'zine' || st == 'clip') {
+                            c.strokeStyle = '#fff';
+                            c.lineWidth = 6;
+                            c.strokeRect(-w / 2, -h / 2, w, h);
+                        }
+                        c.restore();
+                        bx.push({ k: phSlot.id, x, y, w, h });
+                    };
+                });
+            };
+
+            // Universal flexible block renderer supporting alignment, jit tilt, pos offsets, and layer z-order
             const blk = (k, fn, customBaseX, customBaseY, customMw) => {
                 const defaultAl = [0, 0, 1, 2][(S.lay || 0) % 4];
                 const al = (S.al && S.al[k] !== undefined && S.al[k] !== null ? S.al[k] : defaultAl);
@@ -2861,15 +2948,17 @@
                 const ox = baseX + (S.pos[k] ? S.pos[k][0] : 0);
                 const oy = baseYPos + (S.pos[k] ? S.pos[k][1] : 0);
                 const rot = (S.jit && S.jit[k] !== undefined ? S.jit[k] : 0);
-                c.save();
-                c.translate(ox, oy);
-                c.rotate(rot * PI / 180);
-                c.textAlign = ['left', 'center', 'right'][al];
-                c.textBaseline = 'top';
-                const h = fn(al, ox, oy, useMw) || 20;
-                c.restore();
                 const boxX = ox - [0, useMw / 2, useMw][al];
-                bx.push({ k, x: boxX, y: oy, w: useMw, h });
+                layerDrawers[k] = () => {
+                    c.save();
+                    c.translate(ox, oy);
+                    c.rotate(rot * PI / 180);
+                    c.textAlign = ['left', 'center', 'right'][al];
+                    c.textBaseline = 'top';
+                    const h = fn(al, ox, oy, useMw) || 20;
+                    c.restore();
+                    bx.push({ k, x: boxX, y: oy, w: useMw, h });
+                };
             };
 
             const baseY = { t: 0, i: 0, m: 0 };
@@ -2932,43 +3021,47 @@
                 }
                 c.restore();
 
-                // Photo as taped polaroid snapshot
+                // Photo as taped polaroid snapshot (p1) + any extra photos
                 if (PH.img) {
-                    const pw = W * 0.30 * S.ps, ph = Math.min(H * 0.22, pw * PH.img.height / PH.img.width);
-                    const px = W * 0.60 + S.pos.p[0], py = topMargin + S.pos.p[1];
-                    c.save();
-                    c.translate(px + pw / 2, py + ph / 2);
-                    c.rotate((S.jit.p || 0) * PI / 180);
-                    c.fillStyle = '#ffffff';
-                    c.shadowColor = 'rgba(0,0,0,0.14)';
-                    c.shadowBlur = 6;
-                    c.fillRect(-pw / 2 - 4, -ph / 2 - 4, pw + 8, ph + 16);
-                    c.shadowBlur = 0;
-                    c.drawImage(PH.img, -pw / 2, -ph / 2, pw, ph);
-                    c.strokeStyle = 'rgba(0,0,0,0.12)';
-                    c.lineWidth = 1;
-                    c.strokeRect(-pw / 2, -ph / 2, pw, ph);
+                    const p1 = (S.photos && S.photos[0]) || { s: S.ps, x: S.pos.p[0], y: S.pos.p[1], rot: S.jit.p };
+                    const pw = W * 0.30 * (p1.s || S.ps || 1), ph = Math.min(H * 0.22, pw * PH.img.height / PH.img.width);
+                    const px = W * 0.60 + (p1.x || 0), py = topMargin + (p1.y || 0);
+                    layerDrawers['p1'] = () => {
+                        c.save();
+                        c.translate(px + pw / 2, py + ph / 2);
+                        c.rotate((p1.rot || 0) * PI / 180);
+                        c.fillStyle = '#ffffff';
+                        c.shadowColor = 'rgba(0,0,0,0.14)';
+                        c.shadowBlur = 6;
+                        c.fillRect(-pw / 2 - 4, -ph / 2 - 4, pw + 8, ph + 16);
+                        c.shadowBlur = 0;
+                        c.drawImage(PH.img, -pw / 2, -ph / 2, pw, ph);
+                        c.strokeStyle = 'rgba(0,0,0,0.12)';
+                        c.lineWidth = 1;
+                        c.strokeRect(-pw / 2, -ph / 2, pw, ph);
 
-                    // Translucent masking tape
-                    c.fillStyle = 'rgba(255, 238, 160, 0.78)';
-                    c.strokeStyle = 'rgba(215, 195, 120, 0.4)';
-                    c.lineWidth = 1;
-                    c.save();
-                    c.translate(-pw / 2 + 5, -ph / 2 - 2);
-                    c.rotate(-0.22);
-                    c.fillRect(-14, -5, 28, 12);
-                    c.strokeRect(-14, -5, 28, 12);
-                    c.restore();
-                    c.save();
-                    c.translate(pw / 2 - 5, -ph / 2 - 2);
-                    c.rotate(0.20);
-                    c.fillRect(-14, -5, 28, 12);
-                    c.strokeRect(-14, -5, 28, 12);
-                    c.restore();
+                        // Translucent masking tape
+                        c.fillStyle = 'rgba(255, 238, 160, 0.78)';
+                        c.strokeStyle = 'rgba(215, 195, 120, 0.4)';
+                        c.lineWidth = 1;
+                        c.save();
+                        c.translate(-pw / 2 + 5, -ph / 2 - 2);
+                        c.rotate(-0.22);
+                        c.fillRect(-14, -5, 28, 12);
+                        c.strokeRect(-14, -5, 28, 12);
+                        c.restore();
+                        c.save();
+                        c.translate(pw / 2 - 5, -ph / 2 - 2);
+                        c.rotate(0.20);
+                        c.fillRect(-14, -5, 28, 12);
+                        c.strokeRect(-14, -5, 28, 12);
+                        c.restore();
 
-                    c.restore();
-                    bx.push({ k: 'p', x: px, y: py, w: pw, h: ph + 16 });
+                        c.restore();
+                        bx.push({ k: 'p1', x: px, y: py, w: pw, h: ph + 16 });
+                    };
                 }
+                drawExtraPhotos(1);
 
                 const targetTitleW = (PH.img ? noteMw * 0.52 : noteMw);
                 const titleHeader = 'FROM: ' + (f.host || 'DESK 3').toUpperCase() + ' · TOP SECRET';
@@ -3166,30 +3259,35 @@
 
                 let plaqueStartY = H * 0.08;
                 if (PH.img) {
-                    const pw = Math.min(labelMw, W * 0.52 * S.ps);
+                    const p1 = (S.photos && S.photos[0]) || { s: S.ps, x: S.pos.p[0], y: S.pos.p[1], rot: S.jit.p };
+                    const pw = Math.min(labelMw, W * 0.52 * (p1.s || S.ps || 1));
                     const ph = Math.min(H * 0.38, pw * PH.img.height / PH.img.width);
-                    const px = (W - pw) / 2 + S.pos.p[0];
-                    const py = H * 0.06 + S.pos.p[1];
+                    const px = (W - pw) / 2 + (p1.x || 0);
+                    const py = H * 0.06 + (p1.y || 0);
 
-                    c.save();
-                    c.fillStyle = '#ffffff';
-                    c.shadowColor = 'rgba(0,0,0,0.14)';
-                    c.shadowBlur = 8;
-                    c.fillRect(px - 8, py - 8, pw + 16, ph + 16);
-                    c.shadowBlur = 0;
-                    c.strokeStyle = b;
-                    c.lineWidth = 2;
-                    c.strokeRect(px - 8, py - 8, pw + 16, ph + 16);
-                    c.drawImage(PH.img, px, py, pw, ph);
-                    c.restore();
-
-                    bx.push({ k: 'p', x: px, y: py, w: pw, h: ph + 16 });
+                    layerDrawers['p1'] = () => {
+                        c.save();
+                        c.translate(px + pw / 2, py + ph / 2);
+                        c.rotate((p1.rot || 0) * PI / 180);
+                        c.fillStyle = '#ffffff';
+                        c.shadowColor = 'rgba(0,0,0,0.14)';
+                        c.shadowBlur = 8;
+                        c.fillRect(-pw / 2 - 8, -ph / 2 - 8, pw + 16, ph + 16);
+                        c.shadowBlur = 0;
+                        c.strokeStyle = b;
+                        c.lineWidth = 2;
+                        c.strokeRect(-pw / 2 - 8, -ph / 2 - 8, pw + 16, ph + 16);
+                        c.drawImage(PH.img, -pw / 2, -ph / 2, pw, ph);
+                        c.restore();
+                        bx.push({ k: 'p1', x: px, y: py, w: pw, h: ph + 16 });
+                    };
                     plaqueStartY = py + ph + Math.max(20, H * 0.035);
                 }
+                drawExtraPhotos(1);
 
                 // 1. Artist / Host & Title of Work
                 const artistText = (f.host || 'Artist Unknown').toUpperCase();
-                const artistSub = 'American, active ' + year;
+                const artistSub = 'Active ' + year;
                 const workTitle = f.title || 'Untitled Composition';
 
                 let artistSz = Math.max(15, baseDim * 0.048 * titleScale);
@@ -3492,21 +3590,27 @@
 
                 // Photo slot as Location Still plate
                 if (PH.img) {
-                    const pw = W * 0.30 * S.ps, ph = Math.min(H * 0.20, pw * PH.img.height / PH.img.width);
-                    const px = W * 0.64 + S.pos.p[0], py = contentStartY + S.pos.p[1];
-                    c.save();
-                    c.strokeStyle = a;
-                    c.lineWidth = 1.5;
-                    c.strokeRect(px, py, pw, ph);
-                    c.drawImage(PH.img, px, py, pw, ph);
-                    c.fillStyle = a;
-                    c.fillRect(px, py + ph - 16, pw, 16);
-                    F(700, 9, 'Space Mono');
-                    c.fillStyle = pa;
-                    c.fillText('LOCATION STILL · CAM A', px + 6, py + ph - 4);
-                    c.restore();
-                    bx.push({ k: 'p', x: px, y: py, w: pw, h: ph });
+                    const p1 = (S.photos && S.photos[0]) || { s: S.ps, x: S.pos.p[0], y: S.pos.p[1], rot: S.jit.p };
+                    const pw = W * 0.30 * (p1.s || S.ps || 1), ph = Math.min(H * 0.20, pw * PH.img.height / PH.img.width);
+                    const px = W * 0.64 + (p1.x || 0), py = contentStartY + (p1.y || 0);
+                    layerDrawers['p1'] = () => {
+                        c.save();
+                        c.translate(px + pw / 2, py + ph / 2);
+                        c.rotate((p1.rot || 0) * PI / 180);
+                        c.strokeStyle = a;
+                        c.lineWidth = 1.5;
+                        c.strokeRect(-pw / 2, -ph / 2, pw, ph);
+                        c.drawImage(PH.img, -pw / 2, -ph / 2, pw, ph);
+                        c.fillStyle = a;
+                        c.fillRect(-pw / 2, ph / 2 - 16, pw, 16);
+                        F(700, 9, 'Space Mono');
+                        c.fillStyle = pa;
+                        c.fillText('LOCATION STILL · CAM A', -pw / 2 + 6, ph / 2 - 4);
+                        c.restore();
+                        bx.push({ k: 'p1', x: px, y: py, w: pw, h: ph });
+                    };
                 }
+                drawExtraPhotos(1);
 
                 const targetTitleW = (PH.img ? callMw * 0.54 : callMw);
 
@@ -3859,25 +3963,30 @@
                 // Photo slot as classified newspaper thumbnail in column 2
                 let colPhotoH = 0;
                 if (PH.img) {
-                    const pw = colW * S.ps;
+                    const p1 = (S.photos && S.photos[0]) || { s: S.ps, x: S.pos.p[0], y: S.pos.p[1], rot: S.jit.p };
+                    const pw = colW * (p1.s || S.ps || 1);
                     const ph = Math.min(H * 0.22, pw * PH.img.height / PH.img.width);
-                    const col2X = mx + (colW + colGap) + S.pos.p[0];
-                    const py = contentStartY + S.pos.p[1];
+                    const col2X = mx + (colW + colGap) + (p1.x || 0);
+                    const py = contentStartY + (p1.y || 0);
 
-                    c.save();
-                    c.strokeStyle = a;
-                    c.lineWidth = 1;
-                    c.strokeRect(col2X, py, pw, ph);
-                    c.drawImage(PH.img, col2X, py, pw, ph);
+                    layerDrawers['p1'] = () => {
+                        c.save();
+                        c.translate(col2X + pw / 2, py + ph / 2);
+                        c.rotate((p1.rot || 0) * PI / 180);
+                        c.strokeStyle = a;
+                        c.lineWidth = 1;
+                        c.strokeRect(-pw / 2, -ph / 2, pw, ph);
+                        c.drawImage(PH.img, -pw / 2, -ph / 2, pw, ph);
 
-                    F(500, Math.max(9, baseDim * 0.020), bf);
-                    c.fillStyle = b;
-                    c.fillText('Fig. 1: ' + (f.title || 'Notice Illustration'), col2X, py + ph + 4);
-                    c.restore();
-
-                    bx.push({ k: 'p', x: col2X, y: py, w: pw, h: ph + 16 });
+                        F(500, Math.max(9, baseDim * 0.020), bf);
+                        c.fillStyle = b;
+                        c.fillText('Fig. 1: ' + (f.title || 'Notice Illustration'), -pw / 2, ph / 2 + 4);
+                        c.restore();
+                        bx.push({ k: 'p1', x: col2X, y: py, w: pw, h: ph + 16 });
+                    };
                     colPhotoH = ph + 22;
                 }
+                drawExtraPhotos(1);
 
                 // Inverted crisp Category Header Banner helper
                 const catHeaderH = Math.max(18, baseDim * 0.030 * bodyScale);
@@ -4129,24 +4238,26 @@
                     if (!img) return;
                     const w = W * .38 * (phSlot.s || 1), h = w * img.height / img.width;
                     const x = W * (.52 - idx * 0.12) + (phSlot.x || 0), y = H * (.28 + idx * 0.14) + (phSlot.y || 0);
-                    c.save();
-                    c.translate(x + w / 2, y + h / 2);
-                    c.rotate((phSlot.rot || 0) * PI / 180);
-                    const isOpaque = (phSlot.blend || S.photoBlend) === 'opaque';
-                    if (!isOpaque && st == 'riso') {
-                        c.globalCompositeOperation = 'multiply';
-                    } else {
+                    layerDrawers[phSlot.id] = () => {
+                        c.save();
+                        c.translate(x + w / 2, y + h / 2);
+                        c.rotate((phSlot.rot || 0) * PI / 180);
+                        const isOpaque = (phSlot.blend || S.photoBlend) === 'opaque';
+                        if (!isOpaque && st == 'riso') {
+                            c.globalCompositeOperation = 'multiply';
+                        } else {
+                            c.globalCompositeOperation = 'source-over';
+                        }
+                        c.drawImage(img, -w / 2, -h / 2, w, h);
                         c.globalCompositeOperation = 'source-over';
-                    }
-                    c.drawImage(img, -w / 2, -h / 2, w, h);
-                    c.globalCompositeOperation = 'source-over';
-                    if (st == 'zine' || st == 'clip') {
-                        c.strokeStyle = '#fff';
-                        c.lineWidth = 6;
-                        c.strokeRect(-w / 2, -h / 2, w, h);
-                    }
-                    c.restore();
-                    bx.push({ k: phSlot.id, x, y, w, h });
+                        if (st == 'zine' || st == 'clip') {
+                            c.strokeStyle = '#fff';
+                            c.lineWidth = 6;
+                            c.strokeRect(-w / 2, -h / 2, w, h);
+                        }
+                        c.restore();
+                        bx.push({ k: phSlot.id, x, y, w, h });
+                    };
                 });
 
                 // 1. Pre-calculate Title
@@ -4401,25 +4512,36 @@
                 const qs = Math.round(Math.min(W, H) * 0.16 * (S.qr.s || 1));
                 const qx = W - qs - W * 0.055 + (S.pos && S.pos.q ? S.pos.q[0] : 0);
                 const qy = H - qs - H * 0.055 + (S.pos && S.pos.q ? S.pos.q[1] : 0);
-                c.save();
-                c.translate(qx + qs / 2, qy + qs / 2);
-                c.rotate(((S.jit && S.jit.q) || 0) * PI / 180);
-                const pad = 4;
-                c.fillStyle = '#ffffff';
-                c.fillRect(-qs / 2 - pad, -qs / 2 - pad, qs + pad * 2, qs + pad * 2);
-                c.imageSmoothingEnabled = false;
-                c.drawImage(QR.img, -qs / 2, -qs / 2, qs, qs);
-                c.imageSmoothingEnabled = true;
-                c.restore();
-                bx.push({ k: 'q', x: qx, y: qy, w: qs, h: qs });
+                layerDrawers['q'] = () => {
+                    c.save();
+                    c.translate(qx + qs / 2, qy + qs / 2);
+                    c.rotate(((S.jit && S.jit.q) || 0) * PI / 180);
+                    const pad = 4;
+                    c.fillStyle = '#ffffff';
+                    c.fillRect(-qs / 2 - pad, -qs / 2 - pad, qs + pad * 2, qs + pad * 2);
+                    c.imageSmoothingEnabled = false;
+                    c.drawImage(QR.img, -qs / 2, -qs / 2, qs, qs);
+                    c.imageSmoothingEnabled = true;
+                    c.restore();
+                    bx.push({ k: 'q', x: qx, y: qy, w: qs, h: qs });
+                };
             }
 
-            // Custom & Procedural Decorations rendered in S.layers order
+            // Custom & Procedural Decorations registered in layerDrawers
             if (S.decors && S.decors.length) {
-                const order = S.layers || [];
-                const sortedDecors = [...S.decors].sort((d1, d2) => order.indexOf(d1.id) - order.indexOf(d2.id));
-                sortedDecors.forEach(d => drawDecorItem(c, d, W, H, pa, a, b, bx));
+                S.decors.forEach(d => {
+                    layerDrawers[d.id] = () => drawDecorItem(c, d, W, H, pa, a, b, bx);
+                });
             }
+
+            // Execute all layers in S.layers order (followed by any unlisted layers)
+            const orderedIds = [...(S.layers || [])];
+            Object.keys(layerDrawers).forEach(id => {
+                if (!orderedIds.includes(id)) orderedIds.push(id);
+            });
+            orderedIds.forEach(id => {
+                if (layerDrawers[id]) layerDrawers[id]();
+            });
 
             // 1-Ink B&W photocopy threshold + ordered dithering (applied before preview overlays)
             if (forceOneInk || S.oneInk) {
@@ -4515,7 +4637,10 @@
                         classifieds: { t: 'Listing Headline', i: 'Time & Place', m: 'Terms & Disclaimers', p: 'Listing Image', q: 'QR Code' }
                     };
                     const nameMap = formatNames[S.format || 'freeform'] || formatNames.freeform;
-                    const label = '✦ ' + (nameMap[activeTarget] || activeTarget);
+                    let targetLabel = nameMap[activeTarget] || activeTarget;
+                    if (/^p\d+$/.test(activeTarget)) targetLabel = `${nameMap.p} ${activeTarget.slice(1)}`;
+                    else if (/^d\d+$/.test(activeTarget)) targetLabel = `Decor ${activeTarget.slice(1)}`;
+                    const label = '✦ ' + targetLabel;
                     c.font = '700 11px "Space Mono", monospace';
                     const tw = c.measureText(label).width;
                     const by = Math.max(3, activeBox.y - pad - 19);
@@ -4536,8 +4661,8 @@
             const w = [], [pa, a, b] = S.pal;
             if (getContrast(a, pa) < 4.5) w.push('Main text on paper is low contrast (' + getContrast(a, pa).toFixed(1) + ':1).');
             if (getContrast(b, pa) < 3) w.push('Accent color is hard to read on paper.');
-            if (bx.some(x => x.k != 'p' && x.k != 'q' && (x.y + x.h > H - 4 || x.y < 0))) {
-                w.push('Text extends beyond the canvas edge. <button type="button" class="btn btn-sm" id="btn-fix-fit" style="margin-left:8px;padding:2px 8px!important;min-height:22px!important;font-size:11px!important;background:var(--acc);color:#fff;">✨ Auto-Fit to Canvas</button>');
+            if (bx.some(x => ['t', 'i', 'm'].includes(x.k) && (x.y + x.h > H - 4 || x.y < 0))) {
+                w.push('Text extends beyond the canvas edge. <button type="button" class="btn btn-sm" id="btn-fix-fit" style="margin-left:8px;padding:2px 8px!important;min-height:22px!important;font-size:11px!important;background:var(--acc);color:#fff;">✨ Reset Fit</button>');
             }
             if (bx.some(x => x.k === 'q' && (x.x < 2 || x.y < 2 || x.x + x.w > W - 2 || x.y + x.h > H - 2))) {
                 w.push('QR code is close to or outside the canvas edge.');
@@ -4548,7 +4673,7 @@
             const all = Object.values(S.f).join(' ');
             if (/good vibes|great people|good times|fun hangs|you.?re invited to a/i.test(all)) w.push('Copy lint: say what happens instead of announcing the vibe.');
             if (/!!/.test(all)) w.push('Copy lint: stacked exclamation marks.');
-            if ((S.f.details || S.f.perks) && !S.f.rsvp) w.push('No next step yet. How should people reply?');
+            if ((S.f.details || S.f.perks) && !S.f.rsvp && !(S.qr && S.qr.show)) w.push('No next step yet. How should people reply?');
 
             // Extended Readability & Quality Guards (Milestone 3.4)
             const baseDim = Math.min(W, H * 0.88);
@@ -4558,9 +4683,9 @@
             if (lastDrawStats.titleSize > 0 && lastDrawStats.bodyMaxSize > 0 && lastDrawStats.titleSize < lastDrawStats.bodyMaxSize) {
                 w.push('Title is smaller than body text; consider increasing Title size.');
             }
-            // Bounding-box collision detection among text/QR blocks
+            // Bounding-box collision detection among text/QR blocks (exclude photos & decors)
             const elLabels = { t: 'Title', i: 'Info', m: 'Details', q: 'QR' };
-            const checkBoxes = bx.filter(x => x.k !== 'p' && x.w > 0 && x.h > 0);
+            const checkBoxes = bx.filter(x => ['t', 'i', 'm', 'q'].includes(x.k) && x.w > 0 && x.h > 0);
             for (let idxA = 0; idxA < checkBoxes.length; idxA++) {
                 for (let idxB = idxA + 1; idxB < checkBoxes.length; idxB++) {
                     const bA = checkBoxes[idxA], bB = checkBoxes[idxB];
@@ -4591,17 +4716,7 @@
             $('#warn').innerHTML = w.length ? w.map(x => '<li class="warn-msg">' + x + '</li>').join('') : '<li class="ok-msg">Likely readable. ✓</li>';
             const fixBtn = $('#btn-fix-fit');
             if (fixBtn) {
-                fixBtn.onclick = () => {
-                    S.pos = Z();
-                    S.jit = J();
-                    S.gap = 1;
-                    S.bs = 1;
-                    S.ts = 1;
-                    if (S.al) S.al = AL();
-                    updatePosControls();
-                    render();
-                    push();
-                };
+                fixBtn.onclick = () => resetLayoutToDefaults();
             }
         }
 
@@ -4740,18 +4855,20 @@
                 if (hasTarget) {
                     if (/^p\d+$/.test(target)) label = `Photo ${target.slice(1)} Placement`;
                     else if (/^d\d+$/.test(target)) label = `Decoration (${target.toUpperCase()})`;
+                    else if (target === 'q' && !(S.qr && S.qr.show)) label = 'QR Code (Hidden — enable in Photo & QR)';
                     else label = titles[target] || 'Item Placement';
                 }
                 titleEl.textContent = label;
                 titleEl.style.opacity = hasTarget ? '1' : '0.6';
             }
 
-            // Update Alignment Buttons (active state & disabled)
+            // Update Alignment Buttons (only enabled for text blocks t, i, m)
+            const isTextTarget = hasTarget && ['t', 'i', 'm'].includes(target);
             const defaultAl = [0, 0, 1, 2][(S.lay || 0) % 4];
-            const curAl = (hasTarget && S.al && S.al[target] !== undefined && S.al[target] !== null) ? S.al[target] : defaultAl;
+            const curAl = (isTextTarget && S.al && S.al[target] !== undefined && S.al[target] !== null) ? S.al[target] : defaultAl;
             document.querySelectorAll('#pos-align-group .align-btn').forEach(btn => {
-                btn.classList.toggle('active', hasTarget && +btn.dataset.align === curAl);
-                btn.disabled = !hasTarget;
+                btn.classList.toggle('active', isTextTarget && +btn.dataset.align === curAl);
+                btn.disabled = !isTextTarget;
             });
 
             // Update Item-Specific Controls container
@@ -4778,10 +4895,13 @@
                 rotInput.value = jit;
             }
 
-            ['reset-x', 'reset-y', 'reset-rot', 'nudge-up', 'nudge-down', 'nudge-left', 'nudge-right', 'pos-reset-item', 'layer-fwd', 'layer-back', 'layer-cx', 'layer-cy', 'layer-dup', 'layer-del'].forEach(id => {
+            ['reset-x', 'reset-y', 'reset-rot', 'nudge-up', 'nudge-down', 'nudge-left', 'nudge-right', 'pos-reset-item', 'layer-fwd', 'layer-back', 'layer-cx', 'layer-cy'].forEach(id => {
                 const el = $('#' + id);
                 if (el) el.disabled = !hasTarget;
             });
+            const isRemovable = hasTarget && (/^d\d+$/.test(target) || /^p\d+$/.test(target));
+            if ($('#layer-dup')) $('#layer-dup').disabled = !isRemovable;
+            if ($('#layer-del')) $('#layer-del').disabled = !isRemovable;
 
             const posXVal = $('#pos-x-val'), posYVal = $('#pos-y-val'), rotVal = $('#pos-rot-val');
             if (posXVal) posXVal.textContent = hasTarget ? ((pos[0] > 0 ? '+' : '') + Math.round(pos[0]) + ' px') : '—';
@@ -4856,6 +4976,18 @@
                 const d = S.density !== undefined ? S.density : 0.5;
                 densSlider.value = d;
                 densVal.textContent = d < 0.35 ? 'Quiet' : (d > 0.65 ? 'Loud' : 'Balanced');
+            }
+
+            // Decoration Color & Text Overrides
+            const isDecorTarget = hasTarget && /^d\d+$/.test(target);
+            const decorGroup = $('#pos-decor-group');
+            if (decorGroup) decorGroup.style.display = isDecorTarget ? 'block' : 'none';
+            if (isDecorTarget) {
+                const dcEnt = getTargetEntry(target);
+                if ($('#pos-decor-color') && dcEnt) $('#pos-decor-color').value = dcEnt.colorRole || 'b';
+                const showTxt = dcEnt && dcEnt.kind === 'proc' && (dcEnt.styleType === 'stamp' || dcEnt.styleType === 'sticker');
+                if ($('#pos-decor-text-wrap')) $('#pos-decor-text-wrap').style.display = showTxt ? 'block' : 'none';
+                if ($('#pos-decor-text') && dcEnt) $('#pos-decor-text').value = dcEnt.text || (dcEnt.styleType === 'stamp' ? 'RSVP' : '');
             }
 
             // Per-Text-Group Typography & Micro-Typography Overrides
@@ -5011,10 +5143,24 @@
             updateUndoRedo();
         };
 
+        function saveAssetsToStorage() {
+            try {
+                const phMap = {};
+                Object.entries(PH).forEach(([k, v]) => { if (/^p\d+$/.test(k) && v && v.src) phMap[k] = v.src; });
+                localStorage.flp_all = JSON.stringify(phMap);
+            } catch (e) { }
+            try {
+                const dcMap = {};
+                Object.entries(DECORS).forEach(([k, v]) => { if (/^d\d+$/.test(k) && v && v.src) dcMap[k] = v.src; });
+                localStorage.fld_all = JSON.stringify(dcMap);
+            } catch (e) { }
+        }
+
         function setPhoto(src, slotId = 'p1') {
             if (!PH[slotId]) PH[slotId] = { src: '', img: null };
             PH[slotId].src = src;
             if (slotId === 'p1') PH.src = src;
+            saveAssetsToStorage();
             if (!src) {
                 PH[slotId].img = null;
                 if (slotId === 'p1') PH.img = null;
@@ -5033,6 +5179,7 @@
         function setDecorImage(id, src) {
             if (!DECORS[id]) DECORS[id] = { src: '', img: null };
             DECORS[id].src = src;
+            saveAssetsToStorage();
             if (!src) {
                 DECORS[id].img = null;
                 render();
@@ -5136,6 +5283,25 @@
 
         $('#st').innerHTML = Object.entries(ST).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('');
         $('#fo').innerHTML = PR.map((p, i) => `<option value="${i}">${p[0]} + ${p[1]}</option>`).join('');
+        if ($('#pos-decor-color')) {
+            $('#pos-decor-color').onchange = () => {
+                if (!activeTarget || !/^d\d+$/.test(activeTarget)) return;
+                const dcEnt = getTargetEntry(activeTarget);
+                if (dcEnt) dcEnt.colorRole = $('#pos-decor-color').value;
+                render();
+                push();
+            };
+        }
+        if ($('#pos-decor-text')) {
+            $('#pos-decor-text').oninput = () => {
+                if (!activeTarget || !/^d\d+$/.test(activeTarget)) return;
+                const dcEnt = getTargetEntry(activeTarget);
+                if (dcEnt) dcEnt.text = $('#pos-decor-text').value;
+                render();
+                sv();
+            };
+            $('#pos-decor-text').onchange = push;
+        }
         if ($('#pos-font')) {
             const uniqueFonts = [...new Set(PR.flat())];
             $('#pos-font').innerHTML = '<option value="">(Inherit pairing)</option>' + uniqueFonts.map(f => `<option value="${f}">${f}</option>`).join('');
@@ -5303,10 +5469,12 @@
         // Position & Nudge Sliders & Buttons
         document.querySelectorAll('#pos-target-tabs .target-tab').forEach(btn => {
             btn.onclick = () => {
-                if (activeTarget === btn.dataset.target) {
+                const rawTarget = btn.dataset.target;
+                const resolved = rawTarget === 'p' ? (activePhotoId || 'p1') : rawTarget;
+                if (activeTarget === resolved) {
                     activeTarget = null;
                 } else {
-                    activeTarget = btn.dataset.target;
+                    activeTarget = resolved;
                 }
                 updatePosControls();
                 render();
@@ -5453,6 +5621,25 @@
             $('#density-slider').onchange = push;
         }
 
+        if ($('#pos-decor-color')) {
+            $('#pos-decor-color').onchange = () => {
+                if (!activeTarget || !/^d\d+$/.test(activeTarget)) return;
+                const dcEnt = getTargetEntry(activeTarget);
+                if (dcEnt) dcEnt.colorRole = $('#pos-decor-color').value;
+                render();
+                push();
+            };
+        }
+        if ($('#pos-decor-text')) {
+            $('#pos-decor-text').oninput = () => {
+                if (!activeTarget || !/^d\d+$/.test(activeTarget)) return;
+                const dcEnt = getTargetEntry(activeTarget);
+                if (dcEnt) dcEnt.text = $('#pos-decor-text').value;
+                render();
+                sv();
+            };
+            $('#pos-decor-text').onchange = push;
+        }
         if ($('#pos-font')) {
             $('#pos-font').onchange = () => {
                 if (!activeTarget || !['t', 'i', 'm'].includes(activeTarget)) return;
@@ -5516,7 +5703,7 @@
             };
         }
 
-        $('#btn-auto-fit').onclick = () => {
+        function resetLayoutToDefaults() {
             S.pos = Z();
             S.jit = J();
             S.gap = 1;
@@ -5525,10 +5712,12 @@
             S.is = 1;
             S.ms = 1;
             if (S.al) S.al = AL();
+            (S.photos || []).forEach(ph => { ph.x = 0; ph.y = 0; ph.rot = 0; });
             updatePosControls();
             render();
             push();
-        };
+        }
+        $('#btn-auto-fit').onclick = () => resetLayoutToDefaults();
 
         document.querySelectorAll('.nudge-step').forEach(btn => {
             btn.onclick = () => {
@@ -5784,13 +5973,18 @@
             },
             jit() {
                 // Scatter & tilt copy and photo elements only (non-background)
-                ['t', 'i', 'm', 'p'].forEach(k => {
-                    const cur = S.jit[k];
+                const rollAngle = cur => {
                     let next;
                     do {
                         next = Math.round((Math.random() - 0.5) * 12 * 2) / 2;
-                    } while (Math.abs(next - cur) < 1.5);
-                    S.jit[k] = next;
+                    } while (Math.abs(next - (cur || 0)) < 1.5);
+                    return next;
+                };
+                ['t', 'i', 'm', 'p'].forEach(k => {
+                    S.jit[k] = rollAngle(S.jit[k]);
+                });
+                (S.photos || []).forEach((ph, idx) => {
+                    ph.rot = idx === 0 ? S.jit.p : rollAngle(ph.rot);
                 });
             },
             bg() {
@@ -6059,8 +6253,10 @@
             const curY = dg.box.y + dyOffset;
             const bw = dg.box.w, bh = dg.box.h;
 
-            const xTargets = [W / 2, W * 0.08, W * 0.92];
-            const yTargets = [H / 2, H * 0.052, H * 0.948];
+            const dens = S.density !== undefined ? S.density : 0.5;
+            const mMult = 1.45 - dens * 0.90;
+            const xTargets = [W / 2, W * 0.08 * mMult, W * (1 - 0.08 * mMult)];
+            const yTargets = [H / 2, H * 0.052 * mMult, H * (1 - 0.052 * mMult)];
             B.forEach(b => {
                 if (b.k === k) return;
                 xTargets.push(b.x, b.x + b.w / 2, b.x + b.w);
@@ -6070,30 +6266,35 @@
             let snapX = rawPosX, snapY = rawPosY;
             const thresh = 6;
             const xEdges = [curX, curX + bw / 2, curX + bw];
+            let bestDx = thresh + 1, bestTx = null;
             for (const tx of xTargets) {
-                let hit = false;
                 for (const ex of xEdges) {
-                    if (Math.abs(ex - tx) <= thresh) {
-                        snapX += Math.round(tx - ex);
-                        snapGuides.x.push(tx);
-                        hit = true;
-                        break;
+                    const d = tx - ex;
+                    if (Math.abs(d) <= thresh && Math.abs(d) < Math.abs(bestDx)) {
+                        bestDx = d;
+                        bestTx = tx;
                     }
                 }
-                if (hit) break;
             }
+            if (bestTx !== null) {
+                snapX += Math.round(bestDx);
+                snapGuides.x.push(bestTx);
+            }
+
             const yEdges = [curY, curY + bh / 2, curY + bh];
+            let bestDy = thresh + 1, bestTy = null;
             for (const ty of yTargets) {
-                let hit = false;
                 for (const ey of yEdges) {
-                    if (Math.abs(ey - ty) <= thresh) {
-                        snapY += Math.round(ty - ey);
-                        snapGuides.y.push(ty);
-                        hit = true;
-                        break;
+                    const d = ty - ey;
+                    if (Math.abs(d) <= thresh && Math.abs(d) < Math.abs(bestDy)) {
+                        bestDy = d;
+                        bestTy = ty;
                     }
                 }
-                if (hit) break;
+            }
+            if (bestTy !== null) {
+                snapY += Math.round(bestDy);
+                snapGuides.y.push(bestTy);
             }
             return [snapX, snapY];
         }
@@ -6103,6 +6304,7 @@
             const h = [...B].reverse().find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
             if (h) {
                 activeTarget = h.k;
+                if ($('#sec-pos')) $('#sec-pos').open = true;
                 if (/^p\d+$/.test(h.k)) {
                     activePhotoId = h.k;
                     updatePhotoSlotTabs();
@@ -6160,7 +6362,18 @@
         }
 
         addEventListener('resize', render);
-        try { const p = localStorage.flp; if (p) setPhoto(p); } catch (e) { }
+        try {
+            const pAll = localStorage.flp_all ? JSON.parse(localStorage.flp_all) : null;
+            if (pAll && Object.keys(pAll).length) {
+                Object.entries(pAll).forEach(([pid, src]) => setPhoto(src, pid));
+            } else if (localStorage.flp) {
+                setPhoto(localStorage.flp, 'p1');
+            }
+        } catch (e) { }
+        try {
+            const dAll = localStorage.fld_all ? JSON.parse(localStorage.fld_all) : null;
+            if (dAll) Object.entries(dAll).forEach(([did, src]) => setDecorImage(did, src));
+        } catch (e) { }
         try {
             const q = localStorage.flq;
             if (q) setQR(q);
