@@ -719,6 +719,11 @@
             box-shadow: 0 0 0 2px var(--acc);
         }
 
+        textarea {
+            min-height: 38px;
+            resize: vertical;
+        }
+
         input[type=range] {
             padding: 0;
             height: 24px;
@@ -781,9 +786,24 @@
         .date-input-row input[type="date"] {
             width: 38px;
             min-width: 38px;
-            padding: 6px 4px;
+            height: 38px;
+            padding: 0;
+            color: transparent;
             cursor: pointer;
             flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-input-row input[type="date"]::-webkit-datetime-edit {
+            display: none;
+        }
+
+        .date-input-row input[type="date"]::-webkit-calendar-picker-indicator {
+            margin: 0;
+            padding: 8px;
+            cursor: pointer;
         }
 
         .seed-row {
@@ -1265,6 +1285,46 @@
                                 <button type="button" class="nudge-step" data-step="16">16px</button>
                             </div>
                         </div>
+
+                        <!-- Per-Text-Group Typography & Micro-Typography Overrides -->
+                        <div id="pos-typo-group"
+                            style="margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--fg);display:none;">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                                <label style="margin:0;font-size:12px;">Font family
+                                    <select id="pos-font" style="margin-top:3px;"></select>
+                                </label>
+                                <label style="margin:0;font-size:12px;">Case
+                                    <select id="pos-case" style="margin-top:3px;">
+                                        <option value="style">Style Default</option>
+                                        <option value="asTyped">As Typed</option>
+                                        <option value="uppercase">UPPERCASE</option>
+                                        <option value="lowercase">lowercase</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="pos-control-row">
+                                <div class="pos-control-label">
+                                    <span>Letter spacing</span>
+                                    <div class="pos-val-group">
+                                        <span id="pos-ls-val" class="pos-val">0 px</span>
+                                        <button type="button" class="btn-micro" id="reset-ls"
+                                            title="Reset letter spacing">0</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="pos-ls" min="-2" max="12" step="0.5" value="0">
+                            </div>
+                            <div class="pos-control-row">
+                                <div class="pos-control-label">
+                                    <span>Line height</span>
+                                    <div class="pos-val-group">
+                                        <span id="pos-lh-val" class="pos-val">Auto</span>
+                                        <button type="button" class="btn-micro" id="reset-lh"
+                                            title="Reset line height to Auto">Auto</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="pos-lh" min="0.8" max="2.0" step="0.05" value="1.25">
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Layout Flow & Auto-Fit Card -->
@@ -1275,6 +1335,13 @@
                                 title="Automatically space and fit all text on canvas"
                                 style="background:var(--acc);color:#fff;border-color:var(--fg);">✨ Auto-Fit &amp;
                                 Space</button>
+                        </div>
+                        <div class="pos-control-row" style="margin-top: 6px;">
+                            <div class="pos-control-label">
+                                <span>Density (Quiet → Loud)</span>
+                                <span id="density-val" class="pos-val">Balanced</span>
+                            </div>
+                            <input type="range" id="density-slider" min="0" max="1" step="0.05" value="0.5">
                         </div>
                         <div class="pos-control-row" style="margin-top: 6px;">
                             <div class="pos-control-label">
@@ -1312,7 +1379,8 @@
                     <hr style="border:none;border-top:1.5px dashed var(--fg);opacity:0.25;margin:14px 0;">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
                         <span style="font-size:13px;font-weight:700;">QR Code</span>
-                        <label style="margin:0;display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+                        <label
+                            style="margin:0;display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
                             <input type="checkbox" id="qr-show"> Show on flyer
                         </label>
                     </div>
@@ -1320,7 +1388,8 @@
                         <input type="text" id="qr-text" placeholder="https://... or @venmo-handle">
                     </label>
                     <div class="bar" style="margin-top: 6px;">
-                        <label class="btn">Upload QR image<input type="file" id="qr-file" accept="image/png,image/svg+xml,image/jpeg,image/*" hidden></label>
+                        <label class="btn">Upload QR image<input type="file" id="qr-file"
+                                accept="image/png,image/svg+xml,image/jpeg,image/*" hidden></label>
                         <button type="button" id="qr-rm">Clear QR</button>
                     </div>
                     <label>QR size<input type="range" id="qs" min=".4" max="2.2" step=".05" value="1"></label>
@@ -1506,7 +1575,7 @@
                     addr: 'e.g. 418 Alder St, Apt 2',
                     sell: 'One concrete line (e.g. Chili on the stove. Dessert around nine.)',
                     details: 'One item per line (e.g. — Please bring a dessert)',
-                    perks: 'Concrete perks only (e.g. Free tacos for volunteers)',
+                    perks: 'Specifics beat hype: "Woodstove lit. Cider mulling."',
                     hidden: 'Parking, kids, plus-ones, wrap time',
                     rsvp: 'Next step: text, email, link'
                 }
@@ -1553,7 +1622,7 @@
                 labels: {
                     title: 'Title of Work (in italics)',
                     host: 'Artist / Host',
-                    date: 'Date & Year of Creation',
+                    date: 'Date & Year',
                     time: 'Viewing Hours',
                     venue: 'Gallery / Institution',
                     addr: 'Room / Wing / Address',
@@ -1904,6 +1973,10 @@
         const Z = () => ({ t: [0, 0], i: [0, 0], m: [0, 0], p: [0, 0], q: [0, 0] });
         const J = () => ({ t: 0, i: 0, m: 0, p: 0, q: 0 });
         const AL = () => ({ t: null, i: null, m: null });
+        const FG = () => ({ t: null, i: null, m: null });
+        const TT = () => ({ t: 'style', i: 'style', m: 'style' });
+        const LS = () => ({ t: 0, i: 0, m: 0 });
+        const LH = () => ({ t: null, i: null, m: null });
 
         let S = {
             format: 'freeform',
@@ -1916,12 +1989,17 @@
             ts: 1,
             bs: 1,
             gap: 1,
+            density: 0.5,
             lay: 0,
             tex: 'grain',
             seed: 7,
             jit: J(),
             pos: Z(),
             al: AL(),
+            fontGroup: FG(),
+            textTransform: TT(),
+            letterSpacing: LS(),
+            lineHeight: LH(),
             ps: 1,
             photoBlend: 'ink',
             qr: { show: false, x: 0, y: 0, s: 1, text: '' },
@@ -1931,6 +2009,7 @@
         };
 
         let PH = {}, QR = { src: '', img: null }, hist = [], hi = -1, FL = {}, B = [];
+        let lastDrawStats = { minTextSize: 999, titleSize: 0, bodyMaxSize: 0, borderCount: 0, maxEffectsPerEl: 0 };
         let activeTarget = null;
         let currentNudgeStep = 4;
 
@@ -1941,7 +2020,12 @@
                 if (!S.format) S.format = 'freeform';
                 if (S.bs === undefined) S.bs = 1;
                 if (S.gap === undefined) S.gap = 1;
+                if (S.density === undefined) S.density = 0.5;
                 if (!S.al) S.al = AL();
+                if (!S.fontGroup) S.fontGroup = FG();
+                if (!S.textTransform) S.textTransform = TT();
+                if (!S.letterSpacing) S.letterSpacing = LS();
+                if (!S.lineHeight) S.lineHeight = LH();
                 if (!S.pos) S.pos = Z();
                 if (!S.pos.q) S.pos.q = [0, 0];
                 if (!S.jit) S.jit = J();
@@ -2288,12 +2372,17 @@
             c.globalAlpha = 1;
             c.globalCompositeOperation = 'source-over';
 
-            const [pa, a, b] = S.pal, r = rng(S.seed + 1), st = S.style, L = LAY[S.lay], f = S.f, [tf, bf] = PR[S.font], mw = W * .84, bx = [];
+            const [pa, a, b] = S.pal, r = rng(S.seed + 1), st = S.style, L = LAY[S.lay], f = S.f, [tf, bf] = PR[S.font], bx = [];
+            const dens = S.density !== undefined ? S.density : 0.5;
+            const densOffset = (dens - 0.5) * 2; // -1 (Quiet) to +1 (Loud)
+            const mw = W * (0.84 + densOffset * 0.08);
+            const marginMult = 1 - densOffset * 0.28;
             const baseDim = Math.min(W, H * 0.88);
-            let bodyScale = (S.bs || 1);
-            let titleScale = (S.ts || 1);
-            let gapScale = (S.gap || 1);
+            let bodyScale = (S.bs || 1) * (1 + densOffset * 0.08);
+            let titleScale = (S.ts || 1) * (1 + densOffset * 0.08);
+            let gapScale = (S.gap || 1) * (1 - densOffset * 0.22);
             const fmt = S.format || 'freeform';
+            lastDrawStats = { minTextSize: 999, titleSize: 0, bodyMaxSize: 0, borderCount: 0, maxEffectsPerEl: st === 'clip' ? 1 : 0 };
 
             // Base Paper
             c.fillStyle = pa;
@@ -2421,7 +2510,43 @@
             }
 
             // Shared typography formatting and line wrapping
-            const F = (w, s, fam) => { c.font = `${w} ${s}px "${fam}", sans-serif`; };
+            const groupFont = (gk, fallback) => (S.fontGroup && S.fontGroup[gk]) || fallback;
+            const applyCase = (str, gk, styleDefaultUpper) => {
+                const mode = (S.textTransform && S.textTransform[gk]) || 'style';
+                const s = String(str || '');
+                if (mode === 'uppercase') return s.toUpperCase();
+                if (mode === 'lowercase') return s.toLowerCase();
+                if (mode === 'asTyped') return s;
+                return styleDefaultUpper ? s.toUpperCase() : s;
+            };
+            const applyLS = (gk) => {
+                const ls = (S.letterSpacing && S.letterSpacing[gk]) || 0;
+                if ('letterSpacing' in c) c.letterSpacing = ls + 'px';
+            };
+            const drawTextLS = (str, x, y, gk) => {
+                const ls = (S.letterSpacing && S.letterSpacing[gk]) || 0;
+                if (!ls || 'letterSpacing' in c) {
+                    c.fillText(str, x, y);
+                    return;
+                }
+                const chars = Array.from(String(str || ''));
+                const totalW = chars.reduce((acc, ch) => acc + c.measureText(ch).width, 0) + Math.max(0, chars.length - 1) * ls;
+                let cx = x;
+                if (c.textAlign === 'center') cx -= totalW / 2;
+                else if (c.textAlign === 'right') cx -= totalW;
+                const prevAlign = c.textAlign;
+                c.textAlign = 'left';
+                for (const ch of chars) {
+                    c.fillText(ch, cx, y);
+                    cx += c.measureText(ch).width + ls;
+                }
+                c.textAlign = prevAlign;
+            };
+            const F = (w, s, fam, gk) => {
+                c.font = `${w} ${s}px "${fam}", sans-serif`;
+                if (gk) applyLS(gk);
+                if (s > 0 && s < lastDrawStats.minTextSize) lastDrawStats.minTextSize = s;
+            };
             const wrap = (t, w) => {
                 const o = [];
                 for (const p of String(t || '').split('\n')) {
@@ -3740,17 +3865,22 @@
                 }
 
                 // 1. Pre-calculate Title
-                let tt = st == 'print' ? (f.title || '').toUpperCase() : (f.title || '');
+                const tfGroup = groupFont('t', tf);
+                const bfInfo = groupFont('i', bf);
+                const tfCopy = groupFont('m', tf);
+                const bfCopy = groupFont('m', bf);
+                const titleStepMult = (S.lineHeight && S.lineHeight.t) || 0.98;
+                let tt = applyCase(f.title || '', 't', st == 'print');
                 let ts = baseDim * 0.145 * titleScale;
-                F(S.tw, ts, tf);
+                F(S.tw, ts, tfGroup, 't');
                 let titleLines = tt ? wrap(tt, mw) : [];
                 const maxTitleH = Math.max(H * 0.32, H * 0.30 * Math.max(1, titleScale * 1.35));
-                while ((titleLines.length * ts * 0.98 > maxTitleH || titleLines.some(l => c.measureText(l).width > mw * 1.04)) && ts > 16) {
+                while ((titleLines.length * ts * titleStepMult > maxTitleH || titleLines.some(l => c.measureText(l).width > mw * 1.04)) && ts > 16) {
                     ts *= 0.95;
-                    F(S.tw, ts, tf);
+                    F(S.tw, ts, tfGroup, 't');
                     titleLines = wrap(tt, mw);
                 }
-                let th = titleLines.length ? titleLines.length * ts * 0.98 : 0;
+                let th = titleLines.length ? titleLines.length * ts * titleStepMult : 0;
 
                 // 2. Pre-calculate Info block
                 const infoList = [
@@ -3759,38 +3889,40 @@
                     ['Host', f.host]
                 ].filter(([_, v]) => Boolean(v));
 
+                const infoLhMult = (S.lineHeight && S.lineHeight.i) ? (S.lineHeight.i / (48 / 38)) : 1;
                 let infoHeaderAdv = Math.max(12, baseDim * 0.034 * bodyScale);
-                let infoLineAdv = Math.max(16, baseDim * 0.046 * bodyScale);
-                let infoItemGap = Math.max(6, baseDim * 0.016 * bodyScale);
+                let infoLineAdv = Math.max(16, baseDim * 0.048 * bodyScale * infoLhMult);
+                let infoItemGap = Math.max(6, baseDim * 0.015 * bodyScale);
                 let ih = 0;
                 const measuredInfo = [];
-                F(S.bw, Math.max(14, baseDim * 0.038 * bodyScale), bf);
+                F(S.bw, Math.max(14, baseDim * 0.038 * bodyScale), bfInfo, 'i');
                 for (const [l, v] of infoList) {
-                    const lines = wrap(v, mw);
+                    const lines = wrap(applyCase(v, 'i', false), mw);
                     measuredInfo.push({ label: l, valLines: lines });
                     ih += infoHeaderAdv + lines.length * infoLineAdv + infoItemGap;
                 }
 
                 // 3. Pre-calculate Copy / Details block
+                const copyLhMult = (S.lineHeight && S.lineHeight.m) || 1.30;
                 const copyList = [];
-                if (f.sell) copyList.push({ t: f.sell, sz: Math.max(14, baseDim * 0.042 * bodyScale), w: S.bw, fam: tf, col: a });
-                if (f.details) copyList.push({ t: f.details.split('\n').filter(Boolean).map(x => '— ' + x).join('\n'), sz: Math.max(12, baseDim * 0.034 * bodyScale), w: S.bw, fam: bf, col: a });
-                if (f.perks) copyList.push({ t: f.perks, sz: Math.max(12, baseDim * 0.034 * bodyScale), w: S.bw, fam: bf, col: a });
-                if (f.hidden) copyList.push({ t: f.hidden, sz: Math.max(11, baseDim * 0.028 * bodyScale), w: 400, fam: bf, col: a });
-                if (f.rsvp) copyList.push({ t: 'Next: ' + f.rsvp, sz: Math.max(13, baseDim * 0.035 * bodyScale), w: 700, fam: bf, col: b });
+                if (f.sell) copyList.push({ t: applyCase(f.sell, 'm', false), sz: Math.max(14, baseDim * 0.042 * bodyScale), w: S.bw, fam: tfCopy, col: a });
+                if (f.details) copyList.push({ t: applyCase(f.details.split('\n').filter(Boolean).map(x => '— ' + x).join('\n'), 'm', false), sz: Math.max(12, baseDim * 0.034 * bodyScale), w: S.bw, fam: bfCopy, col: a });
+                if (f.perks) copyList.push({ t: applyCase(f.perks, 'm', false), sz: Math.max(12, baseDim * 0.034 * bodyScale), w: S.bw, fam: bfCopy, col: a });
+                if (f.hidden) copyList.push({ t: applyCase(f.hidden, 'm', false), sz: Math.max(11, baseDim * 0.028 * bodyScale), w: 400, fam: bfCopy, col: a });
+                if (f.rsvp) copyList.push({ t: applyCase('Next: ' + f.rsvp, 'm', false), sz: Math.max(13, baseDim * 0.035 * bodyScale), w: 700, fam: bfCopy, col: b });
 
                 let mh = 0;
                 for (const item of copyList) {
-                    F(item.w, item.sz, item.fam);
+                    F(item.w, item.sz, item.fam, 'm');
                     item.lines = wrap(item.t, mw);
-                    item.stepH = item.sz * 1.28;
+                    item.stepH = item.sz * copyLhMult;
                     item.padH = item.sz * 0.30;
                     mh += item.lines.length * item.stepH + item.padH;
                 }
 
                 // 4. Dynamic Auto-Fit Calculation
-                const topMargin = Math.max(26, H * 0.052);
-                const botMargin = Math.max(26, H * 0.052);
+                const topMargin = Math.max(20, H * 0.052 * marginMult);
+                const botMargin = Math.max(20, H * 0.052 * marginMult);
                 const availH = H - topMargin - botMargin;
                 let totH = th + ih + mh;
 
@@ -3807,14 +3939,20 @@
                     mh = 0;
                     for (const item of copyList) {
                         item.sz *= fitRatio;
-                        F(item.w, item.sz, item.fam);
+                        F(item.w, item.sz, item.fam, 'm');
                         item.lines = wrap(item.t, mw);
-                        item.stepH = item.sz * 1.28;
+                        item.stepH = item.sz * copyLhMult;
                         item.padH = item.sz * 0.30;
                         mh += item.lines.length * item.stepH + item.padH;
                     }
                     totH = th + ih + mh;
                 }
+
+                lastDrawStats.titleSize = tt ? ts : 0;
+                lastDrawStats.bodyMaxSize = Math.max(
+                    Math.max(9, baseDim * 0.035 * bodyScale),
+                    ...copyList.map(it => it.sz)
+                );
 
                 const remainingSpace = Math.max(0, availH - totH);
                 const baseBlockGap = Math.max(6, (remainingSpace / 2.6) * gapScale);
@@ -3831,14 +3969,14 @@
 
                 // Render Title block (t)
                 blk('t', () => {
-                    F(S.tw, ts, tf);
+                    F(S.tw, ts, tfGroup, 't');
                     titleLines.forEach((l, i) => {
                         if (st == 'clip') {
                             c.fillStyle = b;
-                            c.fillText(l, 3, i * ts * .98 + 3);
+                            drawTextLS(l, 3, i * ts * titleStepMult + 3, 't');
                         }
                         c.fillStyle = a;
-                        c.fillText(l, 0, i * ts * .98);
+                        drawTextLS(l, 0, i * ts * titleStepMult, 't');
                     });
                     return th;
                 });
@@ -3847,14 +3985,14 @@
                 blk('i', () => {
                     let y = 0;
                     measuredInfo.forEach(({ label, valLines }) => {
-                        F(700, Math.max(9, baseDim * 0.023 * bodyScale), bf);
+                        F(700, Math.max(9, baseDim * 0.023 * bodyScale), bfInfo, 'i');
                         c.fillStyle = b;
-                        c.fillText(label.toUpperCase(), 0, y);
+                        drawTextLS(applyCase(label, 'i', true), 0, y, 'i');
                         y += infoHeaderAdv;
-                        F(S.bw, Math.max(9, baseDim * 0.035 * bodyScale), bf);
+                        F(S.bw, Math.max(9, baseDim * 0.035 * bodyScale), bfInfo, 'i');
                         c.fillStyle = a;
                         valLines.forEach(t => {
-                            c.fillText(t, 0, y);
+                            drawTextLS(t, 0, y, 'i');
                             y += infoLineAdv;
                         });
                         y += infoItemGap;
@@ -3866,10 +4004,10 @@
                 blk('m', () => {
                     let y = 0;
                     copyList.forEach(it => {
-                        F(it.w, Math.max(9, it.sz), it.fam);
+                        F(it.w, Math.max(9, it.sz), it.fam, 'm');
                         c.fillStyle = it.col;
                         it.lines.forEach(l => {
-                            c.fillText(l, 0, y);
+                            drawTextLS(l, 0, y, 'm');
                             y += it.stepH;
                         });
                         y += it.padH;
@@ -4079,6 +4217,45 @@
             if (/good vibes|great people|good times|fun hangs|you.?re invited to a/i.test(all)) w.push('Copy lint: say what happens instead of announcing the vibe.');
             if (/!!/.test(all)) w.push('Copy lint: stacked exclamation marks.');
             if ((S.f.details || S.f.perks) && !S.f.rsvp) w.push('No next step yet. How should people reply?');
+
+            // Extended Readability & Quality Guards (Milestone 3.4)
+            const baseDim = Math.min(W, H * 0.88);
+            if (lastDrawStats.minTextSize < 0.015 * baseDim) {
+                w.push('Some text is very small for print/phone legibility.');
+            }
+            if (lastDrawStats.titleSize > 0 && lastDrawStats.bodyMaxSize > 0 && lastDrawStats.titleSize < lastDrawStats.bodyMaxSize) {
+                w.push('Title is smaller than body text; consider increasing Title size.');
+            }
+            // Bounding-box collision detection among text/QR blocks
+            const elLabels = { t: 'Title', i: 'Info', m: 'Details', q: 'QR' };
+            const checkBoxes = bx.filter(x => x.k !== 'p' && x.w > 0 && x.h > 0);
+            for (let idxA = 0; idxA < checkBoxes.length; idxA++) {
+                for (let idxB = idxA + 1; idxB < checkBoxes.length; idxB++) {
+                    const bA = checkBoxes[idxA], bB = checkBoxes[idxB];
+                    if (bA.x < bB.x + bB.w - 4 && bA.x + bA.w > bB.x + 4 && bA.y < bB.y + bB.h - 4 && bA.y + bA.h > bB.y + 4) {
+                        w.push(`${elLabels[bA.k] || bA.k} overlaps ${elLabels[bB.k] || bB.k}.`);
+                    }
+                }
+            }
+            if (lastDrawStats.maxEffectsPerEl > 1) w.push('Style guard: multiple effects applied to a single text element.');
+            if (lastDrawStats.borderCount > 2) w.push('Style guard: more than two container borders applied.');
+
+            // Extended Copy-Lint: repeated theme words, multiple sign-offs, abstract-noun lists
+            const stopWords = new Set(['there', 'their', 'about', 'would', 'could', 'should', 'where', 'which', 'bring', 'please', 'around', 'every', 'welcome', 'night', 'event', 'street']);
+            const wordCounts = {};
+            (all.toLowerCase().match(/\b[a-z]{5,}\b/g) || []).forEach(wd => {
+                if (!stopWords.has(wd)) wordCounts[wd] = (wordCounts[wd] || 0) + 1;
+            });
+            const repeated = Object.entries(wordCounts).find(([, cnt]) => cnt >= 4);
+            if (repeated) w.push(`Copy lint: "${repeated[0]}" is repeated ${repeated[1]} times.`);
+            const signOffs = all.match(/\b(see you there|cheers|warmly|can't wait to see you|hope to see you)\b/gi);
+            if (signOffs && signOffs.length > 1) w.push('Copy lint: more than one sign-off phrase.');
+            if (S.f.details) {
+                const abstractRe = /^(community|connection|inspiration|energy|magic|creativity|empowerment|mindfulness|wellness|vibes)$/i;
+                const detailLines = S.f.details.split('\n').map(l => l.trim()).filter(Boolean);
+                const abstractCount = detailLines.filter(l => abstractRe.test(l)).length;
+                if (abstractCount >= 3) w.push('Copy lint: bulleted abstract-noun list — swap for concrete details.');
+            }
             $('#warn').innerHTML = w.length ? w.map(x => '<li class="warn-msg">' + x + '</li>').join('') : '<li class="ok-msg">Likely readable. ✓</li>';
             const fixBtn = $('#btn-fix-fit');
             if (fixBtn) {
@@ -4097,9 +4274,11 @@
         }
 
         function ensure() {
-            const k = S.font + '|' + S.tw + '|' + S.bw;
+            const extra = Object.values(S.fontGroup || {}).filter(Boolean);
+            const fams = [...new Set([...PR[S.font], ...extra])];
+            const k = fams.join(',') + '|' + S.tw + '|' + S.bw;
             if (!FL[k]) {
-                FL[k] = Promise.all(PR[S.font].flatMap(n => [S.tw, S.bw].map(w => document.fonts.load(w + ' 20px "' + n + '"')))).catch(() => 0);
+                FL[k] = Promise.all(fams.flatMap(n => [S.tw, S.bw].map(w => document.fonts.load(w + ' 20px "' + n + '"')))).catch(() => 0);
                 FL[k].then(render);
             }
             return FL[k];
@@ -4223,11 +4402,33 @@
                 }
             }
 
-            // Update Gap Slider & Readout (always enabled)
+            // Update Gap & Density Sliders (always enabled)
             const gapSlider = $('#gap-slider'), gapVal = $('#gap-val');
             if (gapSlider && gapVal) {
                 gapSlider.value = S.gap || 1;
                 gapVal.textContent = (S.gap || 1).toFixed(2) + 'x';
+            }
+            const densSlider = $('#density-slider'), densVal = $('#density-val');
+            if (densSlider && densVal) {
+                const d = S.density !== undefined ? S.density : 0.5;
+                densSlider.value = d;
+                densVal.textContent = d < 0.35 ? 'Quiet' : (d > 0.65 ? 'Loud' : 'Balanced');
+            }
+
+            // Per-Text-Group Typography & Micro-Typography Overrides
+            const isTextGroup = hasTarget && (target === 't' || target === 'i' || target === 'm');
+            const typoGroup = $('#pos-typo-group');
+            if (typoGroup) typoGroup.style.display = isTextGroup ? 'block' : 'none';
+            if (isTextGroup) {
+                const pf = $('#pos-font'), pc = $('#pos-case'), pls = $('#pos-ls'), plsv = $('#pos-ls-val'), plh = $('#pos-lh'), plhv = $('#pos-lh-val');
+                if (pf) pf.value = (S.fontGroup && S.fontGroup[target]) || '';
+                if (pc) pc.value = (S.textTransform && S.textTransform[target]) || 'style';
+                const lsVal = (S.letterSpacing && S.letterSpacing[target]) || 0;
+                if (pls) pls.value = lsVal;
+                if (plsv) plsv.textContent = (lsVal > 0 ? '+' : '') + lsVal + ' px';
+                const lhVal = S.lineHeight ? S.lineHeight[target] : null;
+                if (plh) plh.value = lhVal !== null && lhVal !== undefined ? lhVal : (target === 't' ? 0.98 : (target === 'i' ? 1.26 : 1.30));
+                if (plhv) plhv.textContent = lhVal !== null && lhVal !== undefined ? lhVal.toFixed(2) : 'Auto';
             }
         }
 
@@ -4463,6 +4664,10 @@
 
         $('#st').innerHTML = Object.entries(ST).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('');
         $('#fo').innerHTML = PR.map((p, i) => `<option value="${i}">${p[0]} + ${p[1]}</option>`).join('');
+        if ($('#pos-font')) {
+            const uniqueFonts = [...new Set(PR.flat())];
+            $('#pos-font').innerHTML = '<option value="">(Inherit pairing)</option>' + uniqueFonts.map(f => `<option value="${f}">${f}</option>`).join('');
+        }
         $('#tex').innerHTML = TEXTURES.map(t => `<option value="${t.id}">${t.n}</option>`).join('');
 
         document.querySelectorAll('i[data-d]').forEach(i => {
@@ -4568,7 +4773,7 @@
         const seedCopy = $('#seed-copy');
         if (seedCopy) {
             seedCopy.onclick = () => {
-                if (navigator.clipboard) navigator.clipboard.writeText(String(S.seed)).catch(() => {});
+                if (navigator.clipboard) navigator.clipboard.writeText(String(S.seed)).catch(() => { });
                 seedCopy.textContent = 'Copied!';
                 setTimeout(() => { seedCopy.textContent = 'Copy'; }, 1200);
             };
@@ -4734,6 +4939,80 @@
             sv();
         };
         $('#gap-slider').onchange = push;
+
+        if ($('#density-slider')) {
+            $('#density-slider').oninput = () => {
+                const d = +$('#density-slider').value;
+                S.density = d;
+                if ($('#density-val')) $('#density-val').textContent = d < 0.35 ? 'Quiet' : (d > 0.65 ? 'Loud' : 'Balanced');
+                render();
+                sv();
+            };
+            $('#density-slider').onchange = push;
+        }
+
+        if ($('#pos-font')) {
+            $('#pos-font').onchange = () => {
+                if (!activeTarget || !['t', 'i', 'm'].includes(activeTarget)) return;
+                if (!S.fontGroup) S.fontGroup = FG();
+                S.fontGroup[activeTarget] = $('#pos-font').value || null;
+                render();
+                push();
+            };
+        }
+        if ($('#pos-case')) {
+            $('#pos-case').onchange = () => {
+                if (!activeTarget || !['t', 'i', 'm'].includes(activeTarget)) return;
+                if (!S.textTransform) S.textTransform = TT();
+                S.textTransform[activeTarget] = $('#pos-case').value;
+                render();
+                push();
+            };
+        }
+        if ($('#pos-ls')) {
+            $('#pos-ls').oninput = () => {
+                if (!activeTarget || !['t', 'i', 'm'].includes(activeTarget)) return;
+                if (!S.letterSpacing) S.letterSpacing = LS();
+                const v = +$('#pos-ls').value;
+                S.letterSpacing[activeTarget] = v;
+                if ($('#pos-ls-val')) $('#pos-ls-val').textContent = (v > 0 ? '+' : '') + v + ' px';
+                render();
+                sv();
+            };
+            $('#pos-ls').onchange = push;
+        }
+        if ($('#reset-ls')) {
+            $('#reset-ls').onclick = () => {
+                if (!activeTarget || !['t', 'i', 'm'].includes(activeTarget)) return;
+                if (!S.letterSpacing) S.letterSpacing = LS();
+                S.letterSpacing[activeTarget] = 0;
+                updatePosControls();
+                render();
+                push();
+            };
+        }
+        if ($('#pos-lh')) {
+            $('#pos-lh').oninput = () => {
+                if (!activeTarget || !['t', 'i', 'm'].includes(activeTarget)) return;
+                if (!S.lineHeight) S.lineHeight = LH();
+                const v = +$('#pos-lh').value;
+                S.lineHeight[activeTarget] = v;
+                if ($('#pos-lh-val')) $('#pos-lh-val').textContent = v.toFixed(2);
+                render();
+                sv();
+            };
+            $('#pos-lh').onchange = push;
+        }
+        if ($('#reset-lh')) {
+            $('#reset-lh').onclick = () => {
+                if (!activeTarget || !['t', 'i', 'm'].includes(activeTarget)) return;
+                if (!S.lineHeight) S.lineHeight = LH();
+                S.lineHeight[activeTarget] = null;
+                updatePosControls();
+                render();
+                push();
+            };
+        }
 
         $('#btn-auto-fit').onclick = () => {
             S.pos = Z();
@@ -5008,6 +5287,11 @@
                 if (!S.pos.q) S.pos.q = [0, 0];
                 if (S.jit.q === undefined) S.jit.q = 0;
                 if (!S.qr) S.qr = { show: false, x: 0, y: 0, s: 1, text: '' };
+                if (S.density === undefined) S.density = 0.5;
+                if (!S.fontGroup) S.fontGroup = FG();
+                if (!S.textTransform) S.textTransform = TT();
+                if (!S.letterSpacing) S.letterSpacing = LS();
+                if (!S.lineHeight) S.lineHeight = LH();
                 if (!look) {
                     setPhoto(j.photo || '');
                     if (j.qrSrc) setQR(j.qrSrc);
