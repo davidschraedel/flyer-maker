@@ -1,56 +1,50 @@
 # Flyer Maker
 
-A browser-based flyer and invite maker for events that should look like a person made them, not an AI chatbot.
+Single-file, zero-dependency HTML5 Canvas flyer and document generator.
 
-Most generated invites share the same tells: neon palettes, confetti, clip-art icons on every line, every inch filled, and copy that announces the vibe instead of showing it. Flyer Maker is built to avoid those. It gives the user real design constraints, plenty of control, and a little controlled randomness, so the user can fix a typo or move one word without regenerating the whole thing or opening a full design suite.
+## Run
 
-## Principles
+No build step or package manager required. Open `index.html` directly in a modern browser, or serve the directory over HTTP:
 
-- **Commit to a style.** Each style is a real rule set (palette logic, type pairing, texture, layout, procedural ornaments), not a skin.
-- **Hierarchy first.** One thing is clearly biggest, and the rest steps down.
-- **Whitespace on purpose.** Empty space is a design tool.
-- **Show, don't tell.** The example copy models specific details over adjectives ("Chili on the stove. Dessert around nine.").
-- **Answer the hidden questions.** Parking, plus-ones, kids, when it ends, and an easy next step.
-- **The user stays in control.** Styles set defaults, but every color, font, weight, tilt, and position can be overridden.
+```sh
+python3 -m http.server 8000
+```
 
-## Features
+## Capabilities
 
-### Content & Typography
-- **Structured event copy**: Editable title, host, date and time, venue, address, selling line, things to bring, perks, hidden-question notes, and next step.
-- **Six starting design styles**: Riso two-ink, Swiss grid, 2020 minimalist, Clip-art Deluxe, Old printer, and Zine collage.
-- **Type pairings & weights**: 5 curated pairings (Bricolage Grotesque, Fraunces, Space Grotesk, Space Mono, Archivo, Syne) with adjustable title weight (300–900), body weight (300–700), title size scale (20%–160%), and body text size scale (50%–150%).
-- **Curated color palettes**: 16 high-contrast classic palettes + procedural harmonic color generation, with manual color pickers for paper and inks.
-- **Tactile textures**: Grain, halftone dots, coarse fiber, vintage paper, subtle grid, or clean ink.
+- **Styles & Palettes**: 14 design styles (Riso, Swiss, Minimalist, Clip-art, Old Printer, Zine, Quiet Editorial, Mid-Century Print, Painted & Photocopied, Bauhaus, Cinematic, Stick-Figure Sign Holder, Rave '95, 90s Internet Cat), 32 curated palettes + procedural generation, 12 Google Font pairings, and 8 texture overlays.
+- **Document Formats**: 41 formats—Freeform, Class Note, Museum Wall Label, Call Sheet, Classifieds, Opening Crawl, Billing Block, Held Sign/Phone, and 33 real-world document layouts (tear-off tabs, redacted files, race bibs, menus, man pages, etc.)—each with tailored field hints and keyed example copy.
+- **Layout & Typography**: Direct canvas drag, scale, and tilt; per-element alignment, font, casing, letter-spacing, and line-height overrides; layout density, auto-fit spacing, and layer reordering.
+- **Media & Randomization**: Multi-photo and decoration uploads, Riso ink/opaque blend modes, QR code slot, and per-control shuffle dice with locks and deterministic background seeds.
+- **Checks & Export**: Live WCAG contrast and overflow lint, Story safe-zone guides, 1-ink B&W preview, `.json` recipe save/load, and PNG export (`1080px`, `1600px`, and 300 DPI print).
 
-### Precision Placement & Spacing
-- **Direct canvas manipulation**: Click and drag title, info, copy, or photo right on the flyer preview with touch support for phones.
-- **Visual element selection**: Interactive bounding box indicators with corner grips and badge. Click empty flyer space, the stage background, toggle a tab, or press `Escape` to unselect.
-- **Granular sliders**: Dedicated X and Y coordinate sliders with quick-zero resets.
-- **Tilt & angle control**: Tilt any element from -20° to +20° to give layouts hand-pasted character.
-- **D-Pad nudging**: Step buttons (↑, ↓, ←, →) with 4px fine and 16px coarse increments.
-- **Alignment controls**: Quick Left, Center, or Right alignment per element or across the flyer.
-- **Vertical rhythm**: Block gap multiplier (0.2x–2.0x) and a 1-click **Auto-Fit & Space** tool to naturally distribute content.
+## Project Structure
 
-### Controlled Randomness
-- **4-way shuffle grid**:
-  - **Layout**: Cycle composition structures and text anchor placements.
-  - **Texture**: Roll texture overlays.
-  - **Scatter & Tilt**: Randomize element angles and scatter for copy and photo only, keeping background decor intact.
-  - **Background Decor**: Randomize procedural background ornaments (riso ink circles, zine tape and squiggles, clip-art starbursts) without disturbing text layout or photo positions.
-- **Per-control dice**: Quick randomizers for color palette, font pairing, and example copy.
+- `index.html` — Complete application (UI, state management, Canvas 2D renderer, and PNG exporter).
+- `flyer-maker-icon.svg` — App icon / favicon.
+- `ai/` — Planning roadmaps and backlog notes.
 
-### Photos & Imagery
-- **Photo uploads**: Add, reposition, scale (30%–180%), and tilt photos directly on the flyer.
-- **Style-aware blend modes**: Switch between translucent **Riso Ink Blend** (multiply pass overlapping background inks) and solid **Opaque Cutout** when working in the Riso style.
+## Architecture (`index.html`)
 
-### Formats, Safety & Export
-- **Canvas sizes**: Poster (4:5), Square (1:1), Story (9:16), and Letter (Print), with an optional Story safe-zone guide.
-- **Readability guard & copy lint**: Live WCAG contrast checks and canvas overflow alerts that guide without blocking.
-- **Undo, redo & autosave**: Full history with `Cmd/Ctrl+Z` shortcuts and automatic local storage persistence.
-- **High-resolution export**: Instant PNG export at web sizes (1080px, 1600px) and print-ready 300 DPI (2550px).
-- **Recipe files**: Save complete flyer recipes (`.json`) to recreate a design exactly, or load "look only" to apply a saved visual style to new event words.
-- **Theme support**: Dark and light modes with system preference auto-detection.
+- **State & Persistence**: Central `S` state object (`migrateState()` handles schema upgrades) with an 80-step undo/redo stack. Autosaves to `localStorage` (`fl` for state, `flp_all` / `fld_all` / `flq` for uploaded image data URLs, `theme` for UI theme). Complete designs can be exported/imported as portable `.json` recipe files.
+- **Registries**:
+  - `ST` (14 style presets), `PL` (32 palettes), `PR` (12 Google Font pairings), `TEXTURES` (8 canvas overlays).
+  - `FORMATS`, `EX_FORMATS`, and `DOC_FORMAT_DEFS` (41 document formats with keyed example pools, field labels, and hints).
+- **Rendering**: `draw(c, W, H, k, pv, forceOneInk)` renders the active style and format onto a 2D canvas, supporting direct drag/tilt manipulation, layer ordering (`S.layers`), WCAG contrast/overflow linting, Story safe-zone guides, and 1-ink B&W thresholding.
+- **Export**: Client-side PNG export at `1080px`, `1600px`, and 300 DPI print widths (`1500px` for 5×7", `2400px` for 4:5 Poster / 1:1 Square, `2550px` for Letter).
 
-## Privacy
+## Keyboard Shortcuts
 
-Everything runs locally in the browser. Text, photos, and recipes stay on device and are never transmitted to an external server. Web fonts load from Google Fonts.
+- `Cmd/Ctrl + Z` / `Cmd/Ctrl + Shift + Z` — Undo / Redo
+- `Arrow keys` — Nudge selected layer by 4px (`Shift + Arrow` for 16px)
+- `Backspace` / `Delete` — Remove selected photo or decoration layer
+- `Escape` — Deselect active layer
+
+## Extending
+
+- **Add a style**: Add a palette in `PL` (optional), font pairing in `PR` (optional), entry in `ST`, and ornament/layout handling in `draw()`.
+- **Add a document format**: Add an entry to `DOC_FORMAT_DEFS` (auto-registers into `FORMATS` and `EX_FORMATS`), add its ID to `FORMAT_GROUPS` for the `#fmt-select` dropdown, and add its renderer branch in `drawDocFormat()`.
+
+## External Requests
+
+All rendering, image processing, and persistence run locally in the browser. Google Fonts are loaded via `<link>` in `index.html`.
